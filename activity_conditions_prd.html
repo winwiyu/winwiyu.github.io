@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>活动参与条件（B1–B4）需求与原型</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;color:#333;background:#f0f2f5}
+  .topnav{position:sticky;top:0;z-index:10;background:#001529;display:flex;align-items:center;padding:0 20px;height:48px}
+  .topnav h1{color:#fff;font-size:15px;font-weight:600;margin-right:32px}
+  .topnav button{background:none;border:none;color:#bbb;font-size:13px;padding:0 16px;height:48px;cursor:pointer;border-bottom:2px solid transparent}
+  .topnav button.on{color:#fff;border-bottom-color:#1890ff}
+  .view{display:none}.view.on{display:block}
+
+  /* ---------- 需求文档 ---------- */
+  .doc{max-width:980px;margin:24px auto;background:#fff;padding:36px 48px;border-radius:6px;font-size:14px;line-height:1.75}
+  .doc h2{font-size:22px;margin-bottom:6px}
+  .doc .meta{color:#888;font-size:12px;margin-bottom:24px}
+  .doc h3{font-size:16px;margin:28px 0 10px;padding-left:10px;border-left:4px solid #1890ff}
+  .doc p,.doc li{margin:4px 0}
+  .doc ul,.doc ol{padding-left:22px}
+  .doc table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+  .doc th,.doc td{border:1px solid #e8e8e8;padding:8px 10px;text-align:left;vertical-align:top}
+  .doc th{background:#fafafa;font-weight:600}
+  .tag{display:inline-block;padding:0 6px;border-radius:3px;font-size:12px;line-height:20px}
+  .p0{background:#fff1f0;color:#cf1322;border:1px solid #ffa39e}
+  .p1{background:#e6f7ff;color:#096dd9;border:1px solid #91d5ff}
+  .tbd{background:#fffbe6;color:#ad6800;border:1px solid #ffe58f}
+  .note{background:#f6f8fa;border-radius:4px;padding:10px 14px;margin:10px 0;color:#555}
+
+  /* ---------- 后台原型 ---------- */
+  .admin{display:flex;min-height:calc(100vh - 48px)}
+  .side{width:150px;background:#fff;border-right:1px solid #e8e8e8;flex-shrink:0}
+  .side .grp{padding:9px 10px;font-weight:600;background:#f5f7fa;border-bottom:1px solid #eee}
+  .side .grp.cur{background:#e6f0fb;color:#1890ff}
+  .side .it{padding:8px 10px 8px 22px;font-size:11px;color:#444;position:relative}
+  .side .it::before{content:"▸";position:absolute;left:10px;color:#666}
+  .side .it.cur{background:#e6f0fb;font-weight:600}
+  .main{flex:1;padding:14px;overflow:auto}
+  .crumb{margin-bottom:8px;color:#666}
+  .tabs{display:flex;gap:4px;margin-bottom:10px}
+  .tabs span{border:1px solid #d9d9d9;background:#fff;padding:3px 8px;font-size:11px}
+  .tabs span.on{background:#1890ff;color:#fff;border-color:#1890ff}
+  .card{background:#fff;border:1px solid #e8e8e8;padding:16px 18px}
+  .ptabs{display:flex;border-bottom:1px solid #e8e8e8;margin:-16px -18px 14px}
+  .ptabs span{padding:10px 18px;color:#666}
+  .ptabs span.on{color:#1890ff;border-bottom:2px solid #1890ff}
+  .row{display:flex;align-items:center;margin:10px 0;gap:8px;flex-wrap:wrap}
+  .lbl{width:92px;text-align:right;color:#333;flex-shrink:0}
+  .lbl .req{color:#f5222d;margin-right:2px}
+  input.ip{border:1px solid #d9d9d9;border-radius:3px;height:26px;padding:0 8px;font-size:12px;width:130px}
+  input.ip.s{width:64px}
+  input.ip:disabled{background:#f5f5f5;color:#bbb}
+  .range{border:1px solid #d9d9d9;border-radius:3px;height:26px;display:flex;align-items:center;padding:0 10px;gap:16px;color:#555}
+  label.rd,label.ck{display:inline-flex;align-items:center;gap:4px;margin-right:14px;cursor:pointer}
+  .blue{color:#1890ff}
+  .btn{background:#1890ff;color:#fff;border:none;border-radius:3px;padding:5px 12px;font-size:12px}
+  .btn.g{background:#fff;color:#333;border:1px solid #d9d9d9}
+  .sec{font-weight:700;font-size:13px;margin:16px 0 8px;display:flex;align-items:center;gap:6px}
+  .sec i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#1890ff;color:#fff;font-size:9px;text-align:center;line-height:12px;font-style:normal}
+  .cat{color:#f5222d;margin:12px 0 4px}
+  .rw{display:flex;align-items:center;gap:6px;margin:4px 0;flex-wrap:nowrap}
+  .rw b{color:#1890ff;font-weight:600;white-space:nowrap}
+  .rw input{border:1px solid #d9d9d9;height:24px;padding:0 6px;width:92px;font-size:11px}
+  .vip{border-top:1px solid #eee;padding:10px 0;color:#bbb;display:flex;align-items:center;gap:10px}
+  .vip.open{color:#333}
+  .vip.off{color:#ccc;background:repeating-linear-gradient(45deg,#fafafa,#fafafa 6px,#f3f3f3 6px,#f3f3f3 12px)}
+  .vip .offtag{display:none;font-size:11px;color:#fa8c16;border:1px solid #ffd591;background:#fff7e6;padding:0 6px;border-radius:3px}
+  .vip.off .offtag{display:inline-block}
+  .vipbody.off{opacity:.35;pointer-events:none}
+
+  /* 新增区块 */
+  .newblk{position:relative;border:2px dashed #ff4d4f;background:#fffbf0;border-radius:4px;padding:14px 16px 10px;margin:16px 0}
+  .newblk .newtag{position:absolute;top:-11px;left:12px;background:#ff4d4f;color:#fff;font-size:11px;padding:1px 8px;border-radius:3px}
+  .newblk .hint{color:#8c8c8c;margin:0 0 8px}
+  .cond{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+  .cond .nm{width:96px;font-weight:600}
+  .cond .pri{font-size:10px}
+  .badge{display:inline-block;width:16px;height:16px;border-radius:50%;background:#ff4d4f;color:#fff;font-size:10px;text-align:center;line-height:16px;font-weight:700}
+  .vipck{display:inline-flex;gap:2px;flex-wrap:wrap}
+  .vipck label{border:1px solid #d9d9d9;background:#fff;padding:2px 8px;border-radius:3px;cursor:pointer;display:inline-flex;gap:3px;align-items:center}
+  .vipck.dis label{background:#f5f5f5;color:#bbb;cursor:not-allowed}
+  .warn{color:#f5222d;font-size:11px;display:none}
+  .anno{margin-top:12px;background:#fff;border:1px solid #ffccc7;border-radius:4px;padding:10px 14px;font-size:12px;line-height:1.8}
+  .anno b{color:#cf1322}
+
+  /* 左原型 右说明 */
+  .split{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;padding:14px;align-items:start}
+  .split .main{padding:0;overflow:auto}
+  .spec{position:sticky;top:62px;background:#fff;border:1px solid #e8e8e8;border-radius:4px;max-height:calc(100vh - 76px);overflow:auto;font-size:12.5px;line-height:1.7}
+  .spec h4{font-size:14px;padding:12px 16px;border-bottom:1px solid #eee;background:#fafafa;position:sticky;top:0}
+  .spec .it2{padding:10px 16px;border-bottom:1px dashed #eee}
+  .spec .it2 .t{font-weight:700;display:flex;align-items:center;gap:6px;margin-bottom:4px}
+  .spec ul{padding-left:18px;color:#555}
+  .spec li{margin:2px 0}
+  .spec .ex{color:#888}
+  .rw input{width:74px}
+
+  /* 列表页 */
+  .filter{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .filter select{border:1px solid #d9d9d9;height:26px;width:120px;font-size:12px;border-radius:3px;background:#fff}
+  .tblwrap{overflow-x:auto;border:1px solid #e8e8e8}
+  table.lt{border-collapse:collapse;font-size:11px;min-width:1500px;width:100%}
+  table.lt th{background:#fafafa;font-weight:600;color:#555;padding:9px 6px;border:1px solid #eee;white-space:nowrap}
+  table.lt td{padding:8px 6px;border:1px solid #eee;text-align:center;color:#444}
+  table.lt tr:hover td{background:#f5faff}
+  .thumbs{display:flex;gap:4px;justify-content:center;align-items:center}
+  .thumbs span{display:inline-block;width:34px;height:20px;line-height:20px;background:#f0f0f0;color:#999;font-size:10px;border-radius:2px}
+  .lk{color:#1890ff;margin:0 4px;cursor:pointer}
+  .st-off{color:#f5222d}.st-on{color:#52c41a}
+  th.newcol{background:#fff1f0!important;color:#cf1322!important;border:2px dashed #ff4d4f!important;position:relative}
+  th.newcol .nt{display:block;font-size:10px;font-weight:400;margin-top:2px}
+  td.newcol{background:#fffbf0;border-left:2px dashed #ff4d4f!important;border-right:2px dashed #ff4d4f!important;text-align:left!important;min-width:150px}
+  tr:last-child td.newcol{border-bottom:2px dashed #ff4d4f!important}
+  .cc{display:block;white-space:nowrap;line-height:1.8}
+  .cc em{font-style:normal;color:#888}
+  .cc.none{color:#bbb}
+
+  /* 弹窗类原型 */
+  .stage{background:rgba(0,0,0,.45);padding:24px;border-radius:4px}
+  .modal{background:#fff;border-radius:4px;max-width:760px;margin:0 auto;box-shadow:0 6px 24px rgba(0,0,0,.2)}
+  .modal .mh{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font-size:14px;border-bottom:1px solid #f0f0f0}
+  .modal .mh .x{color:#999;cursor:pointer}
+  .modal .mb{padding:14px 24px}
+  .modal .mf{text-align:center;padding:10px 0 20px;display:flex;justify-content:center;gap:40px}
+  .modal .lbl{width:120px}
+  .modal input.ip.w{width:420px}
+  .modal textarea{border:1px solid #d9d9d9;border-radius:3px;width:420px;height:34px;font-size:12px;padding:4px 8px}
+  .modal select{border:1px solid #d9d9d9;height:26px;width:240px;font-size:12px;border-radius:3px;background:#fff;color:#999}
+  .upl{display:flex;flex-direction:column;gap:3px}
+  .upl small{color:#666;font-size:11px}.upl small.r{color:#f5222d}
+  .ff{display:inline-block;width:280px;height:26px;background:#f5f7fa;border:1px solid #e8e8e8;border-radius:3px;margin-left:12px}
+  .modal .newblk{margin:14px 0 14px 0}
+  .ver{display:inline-flex;border:1px solid #1890ff;border-radius:3px;overflow:hidden;margin-bottom:10px}
+  .ver button{border:none;background:#fff;color:#1890ff;padding:5px 16px;font-size:12px;cursor:pointer}
+  .ver button.on{background:#1890ff;color:#fff}
+  .strike{text-decoration:line-through;color:#bbb}
+  .rmtag{font-size:10px;color:#fa8c16;border:1px solid #ffd591;background:#fff7e6;padding:0 4px;border-radius:3px;margin-left:2px}
+  .tgl{display:inline-block;width:30px;height:16px;border-radius:8px;background:#1890ff;position:relative;vertical-align:middle}
+  .tgl::after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+  .imgbox{border:1px solid #d9d9d9;border-radius:4px;padding:10px 14px;display:flex;align-items:center;gap:16px;width:520px}
+  .imgbox span.pic{width:46px;height:46px;border-radius:4px;background:linear-gradient(135deg,#ffd666,#ff7a45);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+  .stepper{display:inline-flex;border:1px solid #d9d9d9;border-radius:3px}
+  .stepper span{width:26px;text-align:center;line-height:26px;background:#fafafa;color:#666}
+  .stepper input{border:none;border-left:1px solid #d9d9d9;border-right:1px solid #d9d9d9;width:90px;text-align:center;font-size:12px}
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <h1>活动参与条件（B1–B4）</h1>
+  <button class="on" data-v="p1">原型一：新消费活动</button>
+  <button data-v="p2">原型二：盈利活动</button>
+  <button data-v="p3">原型三：盈利活动列表</button>
+  <button data-v="p4">原型四：轮播图</button>
+  <button data-v="p5">原型五：活动图素材</button>
+  <button data-v="p6">原型六：弹窗素材</button>
+  <button data-v="p7">原型七：广告位</button>
+  <button data-v="p8">原型八：首页浮窗</button>
+</div>
+
+<!-- ================= 原型一：新消费活动 ================= -->
+<div class="view on" id="p1">
+<div class="split">
+  <div class="main">
+    <div class="crumb">位置 › 专项活动 › 新消费活动</div>
+    <div class="card">
+      <div class="ptabs"><span class="on">活动设置</span><span>活动记录</span></div>
+      <div class="row"><span class="lbl">活动名称:</span><input class="ip" style="width:180px" value="新消費活動__活動名稱"></div>
+      <div class="row"><span class="lbl">活动时间:</span><div class="range"><span>2026-03-03 00:00:00</span>~<span>2030-03-19 23:59:59</span></div></div>
+      <div class="row"><span class="lbl">活动状态:</span><label class="rd blue"><input type="radio" name="s1" checked>开启</label><label class="rd"><input type="radio" name="s1">关闭</label></div>
+
+      <!-- 新增：参与条件 -->
+      <div class="newblk" data-scope="p1">
+        <span class="newtag">新增 · 参与条件</span>
+        <p class="hint">不勾选表示不限制；勾选多个条件时需同时满足。不符合条件的用户看不到该活动，也无法参与。</p>
+        <div class="cond"><span class="badge">1</span><label class="ck"><input type="checkbox" class="c-en">注册天数</label>
+          <input class="ip s" type="number" min="1" placeholder="最小" disabled> 天 ≤ 注册天数 ≤ <input class="ip s" type="number" min="1" placeholder="最大" disabled> 天<span class="warn">最小值不能大于最大值</span></div>
+        <div class="cond"><span class="badge">2</span><label class="ck"><input type="checkbox" class="c-en">首存后天数</label>
+          首存后第 <input class="ip s" type="number" min="1" placeholder="X" disabled> 天 ~ 第 <input class="ip s" type="number" min="1" placeholder="Y" disabled> 天<span class="warn">最小值不能大于最大值</span></div>
+        <div class="cond"><span class="badge">3</span><label class="ck"><input type="checkbox" class="c-en c-vip" checked>VIP 等级</label>
+          <span class="vipck"><label><input type="checkbox" class="v-all">全选</label><label><input type="checkbox" class="v" value="0" checked>VIP0</label><label><input type="checkbox" class="v" value="1" checked>VIP1</label><label><input type="checkbox" class="v" value="2" checked>VIP2</label><label><input type="checkbox" class="v" value="3">VIP3</label><label><input type="checkbox" class="v" value="4">VIP4</label><label><input type="checkbox" class="v" value="5">VIP5</label><label><input type="checkbox" class="v" value="6">VIP6</label></span><span class="warn v-warn">请至少选择一个 VIP 等级</span></div>
+        <div class="cond"><span class="badge">4</span><label class="ck"><input type="checkbox" class="c-en">未投注天数</label>
+          未投注天数 ≥ <input class="ip s" type="number" min="1" placeholder="N" disabled> 天</div>
+      </div>
+
+      <div class="row"><span class="lbl">返水配置:</span><span class="badge">5</span></div>
+      <div class="viplist" data-scope="p1">
+        <div class="vip open" data-v="0"><span>VIP0</span><span class="offtag">不参与</span></div>
+        <div class="vipbody" data-v="0">
+          <label class="ck blue"><input type="checkbox" checked>套用至其他等级（仅套用到已选等级）</label>
+          <div class="cat">Slot:</div>
+          <div class="rw"><b>有效投注>=</b><input value="1"><b>奖励金额:</b><input value="0.22"><b>% 上限金额:</b><input value="88888"><b>奖励积分:</b><input value="1"><b>% 上限积分:</b><input value="900"><button class="btn">新增</button></div>
+          <div class="rw"><b>有效投注>=</b><input value="200"><b>奖励金额:</b><input value="1.33"><b>% 上限金额:</b><input value="4545"><b>奖励积分:</b><input value="20"><b>% 上限积分:</b><input value="122"><button class="btn g">删除</button></div>
+          <div class="rw"><b>有效投注>=</b><input value="500"><b>奖励金额:</b><input value="4"><b>% 上限金额:</b><input value="90000"><b>奖励积分:</b><input value="3"><b>% 上限积分:</b><input value="700021"><button class="btn g">删除</button></div>
+          <div class="cat">Live:</div>
+          <div class="rw"><b>有效投注>=</b><input value="1"><b>奖励金额:</b><input value="5"><b>% 上限金额:</b><input value="8000"><b>奖励积分:</b><input value="3"><b>% 上限积分:</b><input value="1000"><button class="btn">新增</button></div>
+          <div class="cat">Sport:</div>
+          <div class="rw"><b>有效投注>=</b><input value="100"><b>奖励金额:</b><input value="6"><b>% 上限金额:</b><input value="12221"><b>奖励积分:</b><input value="4"><b>% 上限积分:</b><input value="4554"><button class="btn">新增</button></div>
+          <div class="cat">Mini:</div>
+          <div class="rw"><b>有效投注>=</b><input value="5"><b>奖励金额:</b><input value="7"><b>% 上限金额:</b><input value="90005"><b>奖励积分:</b><input value="55"><b>% 上限积分:</b><input value="4457"><button class="btn">新增</button></div>
+        </div>
+        <div class="vip" data-v="1"><span>VIP1</span><span class="offtag">不参与</span></div>
+        <div class="vip" data-v="2"><span>VIP2</span><span class="offtag">不参与</span></div>
+        <div class="vip" data-v="3"><span>VIP3</span><span class="offtag">不参与</span></div>
+        <div class="vip" data-v="4"><span>VIP4</span><span class="offtag">不参与</span></div>
+        <div class="vip" data-v="5"><span>VIP5</span><span class="offtag">不参与</span></div>
+        <div class="vip" data-v="6"><span>VIP6</span><span class="offtag">不参与</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="spec">
+      <h4>说明 · 新消费活动</h4>
+      <div class="it2"><div class="t">页面位置</div><ul><li>专项活动 › 新消费活动 › 活动设置</li><li>在「活动状态」下方、「返水配置」上方新增「参与条件」区块（红框）</li><li>交互：勾选「VIP 等级」并选择等级后，下方返水配置中未选中的等级实时置灰，并标「不参与」；取消勾选后恢复</li></ul></div>
+      <div class="it2"><div class="t"><span class="badge">1</span>注册天数</div>
+        <ul><li>配置：勾选后填最小天数、最大天数，可只填一个</li><li>规则：注册当天算第 1 天，最小值 ≤ 注册天数 ≤ 最大值</li></ul></div>
+      <div class="it2"><div class="t"><span class="badge">2</span>首存后天数</div>
+        <ul><li>配置：勾选后填第 X 天 ~ 第 Y 天</li><li>规则：首存当天算第 1 天，落在区间内即符合</li><li>没有首存的用户一律不符合</li></ul></div>
+      <div class="it2"><div class="t"><span class="badge">3</span>VIP 等级</div>
+        <ul><li>配置：勾选后多选 VIP 等级，支持全选；等级列表读取系统现有 VIP 配置</li><li>规则：用户当前 VIP 等级在勾选范围内；升降级后下次进入页面即生效</li><li>上线前过渡：不参加的等级把奖励比例或笔数设为 0</li></ul></div>
+      <div class="it2"><div class="t"><span class="badge">4</span>未投注天数</div>
+        <ul><li>配置：勾选后填 ≥ N 天</li><li>规则：距最后一笔有效投注 ≥ N 天即符合；从未投注过的用户不符合</li></ul></div>
+      <div class="it2"><div class="t"><span class="badge">5</span>VIP 等级与奖励配置联动</div>
+        <ul><li>勾选 VIP 等级后，奖励配置里没选中的等级折叠置灰，标「不参与」</li><li>保存时不校验这些等级；已填数据保留，重新勾选后恢复</li><li>「套用至其他等级」只套用到已选等级</li><li>取消勾选 VIP 等级后全部恢复</li></ul></div>
+      <div class="it2"><div class="t">通用规则</div>
+        <ul><li>不勾选 = 不限制；勾选多个条件需同时满足</li><li>不符合条件的用户看不到该活动，也无法参与</li></ul></div>
+  </aside>
+</div>
+</div>
+
+<!-- ================= 原型二：盈利活动 ================= -->
+<div class="view" id="p2">
+<div class="split">
+  <div class="main">
+    <div class="crumb">位置 › 盈利活动</div>
+    <div class="card">
+      <button class="btn">返回列表</button>
+      <div class="sec"><i>!</i>基本信息配置</div>
+      <div class="row"><span class="lbl"><span class="req">*</span>是否显示首页</span><label class="rd blue"><input type="radio" name="h" checked>是</label><label class="rd"><input type="radio" name="h">否</label></div>
+      <div class="row"><span class="lbl"><span class="req">*</span>活动名称</span><input class="ip" style="width:180px" value="ok-负盈利活动-日活动-手动领"></div>
+      <div class="row"><span class="lbl"><span class="req">*</span>活动时间</span><div class="range"><span>2024-12-01 00:00:00</span>~<span>2030-01-31 23:59:59</span></div></div>
+      <div class="row"><span class="lbl">显示时间</span><div class="range"><span>2024-12-01 00:00:00</span>~<span>2031-01-31 23:59:59</span></div></div>
+      <div class="row"><span class="lbl"><span class="req">*</span>领取方式</span><label class="rd blue"><input type="radio" name="l" checked>手动领取</label><label class="rd"><input type="radio" name="l">自动发放</label></div>
+      <div class="row"><span class="lbl"><span class="req">*</span>发放方式</span><label class="rd blue"><input type="radio" name="f" checked>审核发放</label><label class="rd"><input type="radio" name="f">自动到账</label></div>
+      <div class="row"><span class="lbl"><span class="req">*</span>发放周期</span><label class="rd"><input type="radio" checked disabled>日</label><label class="rd"><input type="radio" disabled>周</label><label class="rd"><input type="radio" disabled>月</label></div>
+      <div class="row"><span class="lbl"><span class="req">*</span>活动状态</span><label class="rd blue"><input type="radio" name="st" checked>开启</label><label class="rd"><input type="radio" name="st">关闭</label></div>
+      <div class="row"><span class="lbl">活动类型</span>
+        <label class="ck"><input type="checkbox">正盈利活动</label><label class="ck"><input type="checkbox">消费活动</label><label class="ck"><input type="checkbox">新用户首充</label><label class="ck"><input type="checkbox">每日首充</label><label class="ck"><input type="checkbox">负盈利活动</label><label class="ck"><input type="checkbox">周卡活动</label><label class="ck"><input type="checkbox">预约活动</label><label class="ck"><input type="checkbox">vip返水加码活动</label><label class="ck"><input type="checkbox">每日特别返水</label><label class="ck"><input type="checkbox">充值活动</label><label class="ck"><input type="checkbox">OK排行版</label><label class="ck"><input type="checkbox">体育活动</label></div>
+      <div class="row"><span class="lbl">活动类型</span><label class="rd"><input type="radio" checked disabled>负盈利</label><label class="rd"><input type="radio" disabled>正盈利</label></div>
+      <div class="row"><span class="lbl"><span class="req">*</span>奖励页排序</span><input class="ip" value="0"></div>
+
+      <!-- 新增：参与条件 -->
+      <div class="sec"><i>!</i>参与条件配置</div>
+      <div class="newblk" data-scope="p2" style="margin-top:6px">
+        <span class="newtag">新增 · 参与条件</span>
+        <p class="hint">不勾选表示不限制；勾选多个条件时需同时满足。不符合条件的用户看不到该活动，也无法参与。</p>
+        <div class="cond"><span class="badge">1</span><label class="ck"><input type="checkbox" class="c-en" checked>注册天数</label>
+          <input class="ip s" type="number" min="1" placeholder="最小" value="8"> 天 ≤ 注册天数 ≤ <input class="ip s" type="number" min="1" placeholder="最大"> 天<span class="warn">最小值不能大于最大值</span></div>
+        <div class="cond"><span class="badge">2</span><label class="ck"><input type="checkbox" class="c-en">首存后天数</label>
+          首存后第 <input class="ip s" type="number" min="1" placeholder="X" disabled> 天 ~ 第 <input class="ip s" type="number" min="1" placeholder="Y" disabled> 天<span class="warn">最小值不能大于最大值</span></div>
+        <div class="cond"><span class="badge">3</span><label class="ck"><input type="checkbox" class="c-en c-vip">VIP 等级</label>
+          <span class="vipck"><label><input type="checkbox" class="v-all">全选</label><label><input type="checkbox" class="v" value="0">VIP0</label><label><input type="checkbox" class="v" value="1">VIP1</label><label><input type="checkbox" class="v" value="2">VIP2</label><label><input type="checkbox" class="v" value="3">VIP3</label><label><input type="checkbox" class="v" value="4">VIP4</label><label><input type="checkbox" class="v" value="5">VIP5</label><label><input type="checkbox" class="v" value="6">VIP6</label></span><span class="warn v-warn">请至少选择一个 VIP 等级</span></div>
+        <div class="cond"><span class="badge">4</span><label class="ck"><input type="checkbox" class="c-en">未投注天数</label>
+          未投注天数 ≥ <input class="ip s" type="number" min="1" placeholder="N" disabled> 天</div>
+      </div>
+
+      <div class="sec"><i>!</i>奖励配置 <span class="badge">5</span></div>
+      <div class="viplist" data-scope="p2" style="max-width:560px">
+        <div class="vip open" data-v="0"><span>VIP0</span><span class="offtag">不参与</span></div>
+        <div class="vipbody" data-v="0">
+          <label class="ck blue"><input type="checkbox" checked>套用至其他等级（仅套用到已选等级）</label>
+          <div class="rw" style="margin:8px 0"><button class="btn">新增</button><span style="color:#f5222d;font-size:11px">Tips：领取方式为手动领取时，将在系统时间的周期结束后 00:00 自动统计完成后，玩家才可以申请领取上一周期的奖励</span></div>
+          <div class="rw"><b>金额>=</b><input value="500"><b>奖励金额:</b><input value="1.17"><b>% 上限金额:</b><input value="11.41"><button class="btn g">删除</button></div>
+          <div class="rw"><b>金额>=</b><input value="50000"><b>奖励金额:</b><input value="1.32"><b>% 上限金额:</b><input value="500.12"><button class="btn g">删除</button></div>
+          <div class="rw"><b>金额>=</b><input value="80000"><b>奖励金额:</b><input value="1.61"><b>% 上限金额:</b><input value="800.31"><button class="btn g">删除</button></div>
+          <div class="rw"><b>金额>=</b><input value="1000000"><b>奖励金额:</b><input value="1.32"><b>% 上限金额:</b><input value="1000.14"><button class="btn g">删除</button></div>
+        </div>
+        <div class="vip" data-v="1"><span>VIP1</span><span class="offtag">不参与</span></div>
+        <div class="vip" data-v="2"><span>VIP2</span><span class="offtag">不参与</span></div>
+        <div class="vip" data-v="3"><span>VIP3</span><span class="offtag">不参与</span></div>
+        <div class="vip" data-v="4"><span>VIP4</span><span class="offtag">不参与</span></div>
+        <div class="vip" data-v="5"><span>VIP5</span><span class="offtag">不参与</span></div>
+        <div class="vip" data-v="6"><span>VIP6</span><span class="offtag">不参与</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="spec">
+      <h4>说明 · 盈利活动</h4>
+      <div class="it2"><div class="t">页面位置</div><ul><li>专项活动 › 盈利活动 › 编辑</li><li>在「基本信息配置」和「奖励配置」之间新增「参与条件配置」区块（红框）</li><li>需同时在「显示时间」内且符合参与条件才展示</li><li>交互：勾选某个条件后，对应输入框才可编辑；取消勾选后输入框置灰，已填内容不参与校验</li><li>每日存款活动复用同一组件，位置相同</li></ul></div>
+      <div class="it2"><div class="t"><span class="badge">1</span>注册天数</div>
+        <ul><li>配置：勾选后填最小天数、最大天数，可只填一个</li><li>规则：注册当天算第 1 天，最小值 ≤ 注册天数 ≤ 最大值</li></ul></div>
+      <div class="it2"><div class="t"><span class="badge">2</span>首存后天数</div>
+        <ul><li>配置：勾选后填第 X 天 ~ 第 Y 天</li><li>规则：首存当天算第 1 天，落在区间内即符合</li><li>没有首存的用户一律不符合</li></ul></div>
+      <div class="it2"><div class="t"><span class="badge">3</span>VIP 等级</div>
+        <ul><li>配置：勾选后多选 VIP 等级，支持全选；等级列表读取系统现有 VIP 配置</li><li>规则：用户当前 VIP 等级在勾选范围内；升降级后下次进入页面即生效</li><li>上线前过渡：不参加的等级把奖励比例或笔数设为 0</li></ul></div>
+      <div class="it2"><div class="t"><span class="badge">4</span>未投注天数</div>
+        <ul><li>配置：勾选后填 ≥ N 天</li><li>规则：距最后一笔有效投注 ≥ N 天即符合；从未投注过的用户不符合</li></ul></div>
+      <div class="it2"><div class="t"><span class="badge">5</span>VIP 等级与奖励配置联动</div>
+        <ul><li>勾选 VIP 等级后，奖励配置里没选中的等级折叠置灰，标「不参与」</li><li>保存时不校验这些等级；已填数据保留，重新勾选后恢复</li><li>「套用至其他等级」只套用到已选等级</li><li>取消勾选 VIP 等级后全部恢复</li></ul></div>
+      <div class="it2"><div class="t">通用规则</div>
+        <ul><li>不勾选 = 不限制；勾选多个条件需同时满足</li><li>不符合条件的用户看不到该活动，也无法参与</li></ul></div>
+  </aside>
+</div>
+</div>
+
+<!-- ================= 原型三：盈利活动列表 ================= -->
+<div class="view" id="p3">
+<div class="split">
+  <div class="main">
+    <div class="crumb">位置 › 专项活动 › 盈利活动</div>
+    <div class="card">
+      <div class="ptabs"><span class="on">活动列表</span><span>活动统计</span></div>
+      <div class="filter">活动名称：<input class="ip" style="width:160px" placeholder="请输入名称">活动状态：<select><option>全部</option></select>活动类型：<select><option>全部</option></select><button class="btn">搜索</button><span style="flex:1"></span><button class="btn">创建活动</button></div>
+      <div class="tblwrap"><table class="lt">
+        <tr><th>活动编号</th><th>活动名称</th><th>内容标题文字</th><th>活动类型</th><th class="newcol">参与条件配置<span class="nt">新增</span></th><th>活动内容</th><th>标题图片</th><th>弹窗图片</th><th>首页图片(移动端用)</th><th>内容图片</th><th>活动开始时间</th><th>活动结束时间</th><th>创建时间</th><th>创建人</th><th>状态</th><th>操作</th></tr>
+<tr><td>139</td><td>ok-正盈利活动-日活动-手动领取-自动发放-日活动-All厂商 <span class="blue">+</span></td><td>正盈利活动-内容标题文字 <span class="blue">+</span></td><td>正盈利</td><td class="newcol"><span class="cc none">不限</span></td><td>&lt;p&gt;正盈利活动-活... <span class="blue">+</span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td>2026-03-01 00:00:00</td><td>2030-04-30 23:59:59</td><td>2024-12-30 06:06:52</td><td>olivia</td><td class="st-off">关闭</td><td style="white-space:nowrap"><span class="lk">修改</span><span class="lk">活动报表</span></td></tr>
+<tr><td>140</td><td>ok-负盈利活动-日活动-手动领取-自动发放 <span class="blue">+</span></td><td>负盈利活动-内容标题文字 <span class="blue">+</span></td><td>负盈利</td><td class="newcol"><span class="cc"><em>注册天数：</em>≥8 天</span></td><td>&lt;p&gt;负盈利活动-活... <span class="blue">+</span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td>2024-12-01 00:00:00</td><td>2030-01-31 23:59:59</td><td>2024-12-30 06:12:21</td><td>olivia</td><td class="st-on">开启</td><td style="white-space:nowrap"><span class="lk">修改</span><span class="lk">活动报表</span></td></tr>
+<tr><td>159</td><td>OKFUN Weekly Loss Rebate <span class="blue">+</span></td><td>OKFUN Weekly Loss Rebate <span class="blue">+</span></td><td>负盈利</td><td class="newcol"><span class="cc"><em>VIP 等级：</em>VIP2–3</span></td><td>&lt;div data-... <span class="blue">+</span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td>2026-04-03 00:00:00</td><td>2026-04-30 23:59:59</td><td>2025-08-04 16:31:53</td><td>Skylar_test</td><td class="st-off">关闭</td><td style="white-space:nowrap"><span class="lk">修改</span><span class="lk">活动报表</span></td></tr>
+<tr><td>167</td><td>正盈利活动测1_0827 <span class="blue">+</span></td><td>盈利活动测1_0827 我是内容标题文字 <span class="blue">+</span></td><td>正盈利</td><td class="newcol"><span class="cc"><em>注册天数：</em>≥8 天</span><span class="cc"><em>VIP 等级：</em>VIP0–2</span></td><td>&lt;p&gt;盈利活动测1_... <span class="blue">+</span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td>2025-08-27 00:00:00</td><td>2025-08-29 23:59:59</td><td>2025-08-27 16:05:52</td><td>Mingtest1</td><td class="st-off">关闭</td><td style="white-space:nowrap"><span class="lk">修改</span><span class="lk">活动报表</span></td></tr>
+<tr><td>168</td><td>负盈利活动测1_0827 <span class="blue">+</span></td><td>负盈利活动测1_0827 <span class="blue">+</span></td><td>负盈利</td><td class="newcol"><span class="cc"><em>首存后天数：</em>第 1–7 天</span></td><td>&lt;p&gt;负盈利活动测1... <span class="blue">+</span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td>2025-12-01 00:00:00</td><td>2026-04-30 23:59:59</td><td>2025-08-27 16:13:08</td><td>Mingtest1</td><td class="st-off">关闭</td><td style="white-space:nowrap"><span class="lk">修改</span><span class="lk">活动报表</span></td></tr>
+<tr><td>169</td><td>负盈利活动测2_0827 <span class="blue">+</span></td><td>123 <span class="blue">+</span></td><td>负盈利</td><td class="newcol"><span class="cc"><em>未投注天数：</em>≥15 天</span></td><td>&lt;p&gt;123&lt;/p&gt;... <span class="blue">+</span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td>2025-08-27 00:00:00</td><td>2025-08-29 23:59:59</td><td>2025-08-27 18:43:29</td><td>Mingtest1</td><td class="st-off">关闭</td><td style="white-space:nowrap"><span class="lk">修改</span><span class="lk">活动报表</span></td></tr>
+<tr><td>171</td><td>正盈利 <span class="blue">+</span></td><td>正盈利活动 <span class="blue">+</span></td><td>正盈利</td><td class="newcol"><span class="cc none">不限</span></td><td>&lt;p&gt;正盈利活动&lt;/... <span class="blue">+</span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td>2025-10-31 00:00:00</td><td>2026-03-31 23:59:59</td><td>2025-09-18 15:25:32</td><td>jobe1234</td><td class="st-off">关闭</td><td style="white-space:nowrap"><span class="lk">修改</span><span class="lk">活动报表</span></td></tr>
+<tr><td>186</td><td>tttt <span class="blue">+</span></td><td>fgnnfgn <span class="blue">+</span></td><td>负盈利</td><td class="newcol"><span class="cc"><em>注册天数：</em>≤7 天</span></td><td>&lt;p&gt;ngnf&lt;/p... <span class="blue">+</span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td>2026-01-05 00:00:00</td><td>2026-01-06 23:59:59</td><td>2026-01-05 16:30:53</td><td>jayAdmin</td><td class="st-off">关闭</td><td style="white-space:nowrap"><span class="lk">修改</span><span class="lk">活动报表</span></td></tr>
+<tr><td>190</td><td>test111 <span class="blue">+</span></td><td>11 <span class="blue">+</span></td><td>负盈利</td><td class="newcol"><span class="cc"><em>注册天数：</em>8–30 天</span><span class="cc"><em>首存后天数：</em>第 1–7 天</span><span class="cc"><em>VIP 等级：</em>VIP0–2、VIP5</span><span class="cc"><em>未投注天数：</em>≥15 天</span></td><td>&lt;p&gt;11&lt;/p&gt;... <span class="blue">+</span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td><span class="thumbs"><span>PC</span><span>手机</span></span></td><td>2026-01-01 00:00:00</td><td>2026-02-28 23:59:59</td><td>2026-01-06 14:15:35</td><td>yaleee</td><td class="st-off">关闭</td><td style="white-space:nowrap"><span class="lk">修改</span><span class="lk">活动报表</span></td></tr>
+      </table></div>
+    </div>
+  </div>
+  <aside class="spec">
+      <h4>说明 · 盈利活动列表</h4>
+      <div class="it2"><div class="t">页面位置</div><ul><li>专项活动 › 盈利活动 › 活动列表</li><li>在「活动类型」右侧新增一列「参与条件配置」（红框）</li></ul></div>
+      <div class="it2"><div class="t">显示内容</div><ul><li>展示该活动在编辑页「参与条件配置」中已勾选的条件</li><li>每个条件占一行，格式为「条件名：取值」</li><li>固定顺序：注册天数 → 首存后天数 → VIP 等级 → 未投注天数</li><li>只显示已勾选的条件，未勾选的不显示</li><li>一个条件都没勾选时显示「不限」（灰色）</li></ul></div>
+      <div class="it2"><div class="t">取值格式</div><ul>
+        <li>注册天数：只填最小值显示「≥X 天」；只填最大值显示「≤Y 天」；都填显示「X–Y 天」</li>
+        <li>首存后天数：显示「第 X–Y 天」；只填一个值时同上，显示「≥第 X 天」或「≤第 Y 天」</li>
+        <li>VIP 等级：连续等级合并为区间，如「VIP0–2」；不连续的用顿号分隔，如「VIP0–2、VIP5」；全选显示「全部等级」</li>
+        <li>未投注天数：显示「≥N 天」</li></ul></div>
+  </aside>
+</div>
+</div>
+
+<!-- ================= 轮播图 ================= -->
+<div class="view" id="p4">
+<div class="split">
+  <div class="main">
+    <div class="crumb">位置 › 轮播图素材管理</div>
+<div class="ver"><button class="on" data-t="pc">PC版</button><button data-t="h5">H5版</button></div>
+    <div class="stage"><div class="modal"><div class="mh"><span><span data-pc="新增OKGames PC版轮播图" data-h5="新增OKGames H5版轮播图">新增OKGames PC版轮播图</span></span><span class="x">×</span></div>
+      <div class="mb">
+<div class="row"><span class="lbl"><span class="req">*</span>排序:</span><input class="ip w"></div>
+<div class="row"><span class="lbl">标题:</span><textarea></textarea></div>
+<div class="row"><span class="lbl">摘要:</span><textarea></textarea></div>
+<div class="row"><span class="lbl"><span class="req">*</span>图片:</span><span class="upl"><span><button class="btn">📄 选择文件</button><span class="ff"></span></span><small>只能上传jpg/png/gif/webp文件，且不超过2MB</small></span></div>
+<div class="row"><span class="lbl">跳转链接:</span><input class="ip w"></div>
+<div class="row"><span class="lbl"><span class="req">*</span>币种:</span><select><option>选择币别</option></select></div>
+<div class="row"><span class="lbl"><span class="req">*</span>语系:</span><select><option>选择语系</option></select></div>
+<div class="row"><span class="lbl">默认显示:</span><span class="upl"><select style="color:#333"><option>否</option></select><small>一个币别只能有一个默认显示</small></span></div>
+<div class="row"><span class="lbl">兴趣爱好归属:</span><label class="ck blue"><input type="checkbox" checked>未选择兴趣/未登录</label><label class="ck blue"><input type="checkbox" checked>Slot</label><label class="ck blue"><input type="checkbox" checked>Casino</label><label class="ck blue"><input type="checkbox" checked>Perya</label></div>
+<div class="row"><span class="lbl">送审版本是否隐藏:</span><label class="rd"><input type="radio" name="a1">是</label><label class="rd blue"><input type="radio" name="a1" checked>否</label></div>
+<div class="row"><span class="lbl">是否隐藏:</span><label class="rd"><input type="radio" name="a2">是</label><label class="rd blue"><input type="radio" name="a2" checked>否</label></div>
+<div class="row"><span class="lbl">用户标签展示:</span><select><option>用户标签展示</option></select></div>
+<div class="newblk" data-scope="p4">
+        <span class="newtag">新增 · 参与条件配置</span>
+        <p class="hint">不勾选表示不限制；勾选多个条件时需同时满足。不符合条件的用户看不到该轮播图。</p>
+        <div class="cond login"><span class="nm" style="width:auto">登录状态：</span><label class="ck"><input type="checkbox" class="lg-all" checked>全部</label><label class="ck"><input type="checkbox" class="lg" value="out" checked>未登录</label><label class="ck"><input type="checkbox" class="lg" value="in" checked>已登录</label><span class="ex" style="color:#999">勾选「已登录」后，以下条件对已登录用户生效</span></div>
+        <div class="condwrap">
+        <div class="cond"><span class="badge">1</span><label class="ck"><input type="checkbox" class="c-en">注册天数</label>
+          <input class="ip s" type="number" min="1" placeholder="最小"> 天 ≤ 注册天数 ≤ <input class="ip s" type="number" min="1" placeholder="最大"> 天<span class="warn">最小值不能大于最大值</span></div>
+        <div class="cond"><span class="badge">2</span><label class="ck"><input type="checkbox" class="c-en">首存后天数</label>
+          首存后第 <input class="ip s" type="number" min="1" placeholder="X"> 天 ~ 第 <input class="ip s" type="number" min="1" placeholder="Y"> 天<span class="warn">最小值不能大于最大值</span></div>
+        <div class="cond"><span class="badge">3</span><label class="ck"><input type="checkbox" class="c-en c-vip">VIP 等级</label>
+          <span class="vipck"><label><input type="checkbox" class="v-all">全选</label><label><input type="checkbox" class="v" value="0">VIP0</label><label><input type="checkbox" class="v" value="1">VIP1</label><label><input type="checkbox" class="v" value="2">VIP2</label><label><input type="checkbox" class="v" value="3">VIP3</label><label><input type="checkbox" class="v" value="4">VIP4</label><label><input type="checkbox" class="v" value="5">VIP5</label><label><input type="checkbox" class="v" value="6">VIP6</label></span><span class="warn v-warn">请至少选择一个 VIP 等级</span></div>
+        <div class="cond"><span class="badge">4</span><label class="ck"><input type="checkbox" class="c-en">未投注天数</label>
+          未投注天数 ≥ <input class="ip s" type="number" min="1" placeholder="N"> 天</div></div>
+      </div>
+<div class="row"><span class="lbl"><span class="req">*</span>Google验证码:</span><input class="ip w"></div>
+      </div><div class="mf"><button class="btn">确 定</button></div></div></div>
+  </div>
+  <aside class="spec">
+      <h4>说明 · 轮播图</h4>
+<div class="it2"><div class="t">页面位置</div><ul><li>活动配置 › 轮播图素材管理 › 新增 / 编辑轮播图（PC版、H5版）</li><li>在「用户标签展示」下方、「Google验证码」上方新增「参与条件配置」区块（红框）</li></ul></div><div class="it2"><div class="t">PC 与 H5</div><ul><li>PC 版、H5 版是两条独立的轮播图，各自配置参与条件，互不影响</li></ul></div><div class="it2"><div class="t">条件规则</div><ul>
+        <li><span class="badge">1</span> 注册天数：注册当天算第 1 天，最小值 ≤ 注册天数 ≤ 最大值</li>
+        <li><span class="badge">2</span> 首存后天数：首存当天算第 1 天；没有首存的用户不符合</li>
+        <li><span class="badge">3</span> VIP 等级：用户当前等级在勾选范围内</li>
+        <li><span class="badge">4</span> 未投注天数：距最后一笔有效投注 ≥ N 天；从未投注过的用户不符合</li>
+        <li>不勾选 = 不限制；多个条件需同时满足</li></ul></div><div class="it2"><div class="t">登录状态</div><ul>
+        
+        <li>登录状态：全部 / 未登录 / 已登录，复选，默认全部勾选；「全部」= 同时勾选未登录和已登录</li><li>未登录、已登录分开配置：勾选「未登录」表示未登录用户可见；勾选「已登录」表示已登录用户可见</li><li>注册天数、首存后天数、VIP 等级、未投注天数只对已登录用户生效，勾选「已登录」后才可配置；只勾「未登录」时置灰</li><li>例：同时勾选未登录、已登录，并配置 VIP0–2 → 未登录用户可见，已登录用户只有 VIP0–2 可见</li></ul></div>
+  </aside>
+</div>
+</div>
+<!-- ================= 活动图素材 ================= -->
+<div class="view" id="p5">
+<div class="split">
+  <div class="main">
+    <div class="crumb">位置 › 活动图素材管理 › 奖励页列表</div>
+<div class="ver"><button class="on" data-t="pc">PC版</button><button data-t="h5">H5版</button></div>
+    <div class="stage"><div class="modal"><div class="mh"><span><span data-pc="新增PC素材" data-h5="新增H5素材">新增PC素材</span></span><span class="x">×</span></div>
+      <div class="mb">
+<div class="row"><span class="lbl"><span class="req">*</span><span data-pc="标题" data-h5="标题">标题</span>:</span><input class="ip" style="width:320px"> <label class="ck"><input type="checkbox">每日返水</label></div>
+<div class="row"><span class="lbl"><span class="req">*</span>奖励列表图:</span><span class="upl"><span><button class="btn">📄 选择文件</button><span class="ff"></span></span><small>只能上传jpg/png/gif/webp文件，且不超过2MB</small><span class="pc-only"><small class="r">建议尺寸 1368×560</small></span></span></div>
+<div class="row"><span class="lbl"><span class="req">*</span>排序:</span><input class="ip w"></div>
+<div class="row"><span class="lbl">弹窗图片:</span><span class="upl"><span><button class="btn">📄 选择文件</button><span class="ff"></span></span><small>只能上传jpg/png/gif/webp文件，且不超过2MB</small><small class="r">PC: 800*600 H5: 640*118</small></span></div>
+<div class="row"><span class="lbl">首页图片(移动端用):</span><span class="upl"><span><button class="btn">📄 选择文件</button><span class="ff"></span></span><small>只能上传jpg/png/gif/webp文件，且不超过2MB</small></span></div>
+<div class="row"><span class="lbl">首页浮窗设置:</span><label class="rd"><input type="radio" name="b1">开启</label><label class="rd blue"><input type="radio" name="b1" checked>关闭</label></div>
+<div class="row"><span class="lbl">浮窗图片:</span><span class="upl"><span><button class="btn">📄 选择文件</button><span class="ff"></span></span><small>只能上传jpg/png/gif/webp文件，且不超过2MB</small></span></div>
+<div class="row"><span class="lbl"><span class="req">*</span>首页浮窗排序:</span><input class="ip w" value="999"></div>
+<div class="row"><span class="lbl">活动类型:</span><label class="ck"><input type="checkbox">正盈利活动</label><label class="ck"><input type="checkbox">消费活动</label><label class="ck"><input type="checkbox">新用户首充</label><label class="ck"><input type="checkbox">每日首充</label><label class="ck"><input type="checkbox">负盈利活动</label><label class="ck"><input type="checkbox">周卡活动</label><label class="ck"><input type="checkbox">预约活动</label><label class="ck"><input type="checkbox">vip返水加码活动</label><label class="ck"><input type="checkbox">每日特别返水</label><label class="ck"><input type="checkbox">充值活动</label><label class="ck"><input type="checkbox">OK排行版</label><label class="ck"><input type="checkbox">体育活动</label></div>
+<div class="row"><span class="lbl">待领取提示关联:</span><label class="rd blue"><input type="radio" name="b2" checked>无</label><label class="rd"><input type="radio" name="b2">每日特别返水</label><label class="rd"><input type="radio" name="b2">每日返水加码</label></div>
+<div class="row"><span class="lbl">推荐游戏:</span><button class="btn">选择游戏</button></div>
+<div class="row"><span class="lbl">是否显示首页:</span><label class="rd blue"><input type="radio" name="b3" checked>是</label><label class="rd"><input type="radio" name="b3">否</label></div>
+<div class="row"><span class="lbl">状态:</span><label class="rd blue"><input type="radio" name="b4" checked>开启</label><label class="rd"><input type="radio" name="b4">关闭</label></div>
+<div class="newblk" data-scope="p5">
+        <span class="newtag">新增 · 参与条件配置</span>
+        <p class="hint">不勾选表示不限制；勾选多个条件时需同时满足。不符合条件的用户看不到该活动素材（奖励列表卡片、弹窗、首页图、浮窗）。</p>
+        <div class="cond login"><span class="nm" style="width:auto">登录状态：</span><label class="ck"><input type="checkbox" class="lg-all" checked>全部</label><label class="ck"><input type="checkbox" class="lg" value="out" checked>未登录</label><label class="ck"><input type="checkbox" class="lg" value="in" checked>已登录</label><span class="ex" style="color:#999">勾选「已登录」后，以下条件对已登录用户生效</span></div>
+        <div class="condwrap">
+        <div class="cond"><span class="badge">1</span><label class="ck"><input type="checkbox" class="c-en">注册天数</label>
+          <input class="ip s" type="number" min="1" placeholder="最小"> 天 ≤ 注册天数 ≤ <input class="ip s" type="number" min="1" placeholder="最大"> 天<span class="warn">最小值不能大于最大值</span></div>
+        <div class="cond"><span class="badge">2</span><label class="ck"><input type="checkbox" class="c-en">首存后天数</label>
+          首存后第 <input class="ip s" type="number" min="1" placeholder="X"> 天 ~ 第 <input class="ip s" type="number" min="1" placeholder="Y"> 天<span class="warn">最小值不能大于最大值</span></div>
+        <div class="cond"><span class="badge">3</span><label class="ck"><input type="checkbox" class="c-en c-vip">VIP 等级</label>
+          <span class="vipck"><label><input type="checkbox" class="v-all">全选</label><label><input type="checkbox" class="v" value="0">VIP0</label><label><input type="checkbox" class="v" value="1">VIP1</label><label><input type="checkbox" class="v" value="2">VIP2</label><label><input type="checkbox" class="v" value="3">VIP3</label><label><input type="checkbox" class="v" value="4">VIP4</label><label><input type="checkbox" class="v" value="5">VIP5</label><label><input type="checkbox" class="v" value="6">VIP6</label></span><span class="warn v-warn">请至少选择一个 VIP 等级</span></div>
+        <div class="cond"><span class="badge">4</span><label class="ck"><input type="checkbox" class="c-en">未投注天数</label>
+          未投注天数 ≥ <input class="ip s" type="number" min="1" placeholder="N"> 天</div></div>
+      </div>
+<div class="row"><span class="lbl">跳转方式:</span><label class="rd blue"><input type="radio" name="b5" checked>文本/图片</label><label class="rd"><input type="radio" name="b5">跳转链接</label><label class="rd"><input type="radio" name="b5">图片</label></div>
+<div class="row"><span class="lbl">内容标题文字:</span><textarea></textarea></div>
+      </div><div class="mf"><button class="btn">确 定</button></div></div></div>
+  </div>
+  <aside class="spec">
+      <h4>说明 · 活动图素材</h4>
+<div class="it2"><div class="t">页面位置</div><ul><li>活动配置 › 活动图素材管理 › 奖励页列表 › 新增 / 编辑素材（PC版活动素材、H5版活动素材）</li><li>在「状态」下方、「跳转方式」上方新增「参与条件配置」区块（红框）</li></ul></div><div class="it2"><div class="t">PC 与 H5</div><ul><li>PC 版、H5 版是两条独立的素材，各自配置参与条件，互不影响</li></ul></div><div class="it2"><div class="t">条件规则</div><ul>
+        <li><span class="badge">1</span> 注册天数：注册当天算第 1 天，最小值 ≤ 注册天数 ≤ 最大值</li>
+        <li><span class="badge">2</span> 首存后天数：首存当天算第 1 天；没有首存的用户不符合</li>
+        <li><span class="badge">3</span> VIP 等级：用户当前等级在勾选范围内</li>
+        <li><span class="badge">4</span> 未投注天数：距最后一笔有效投注 ≥ N 天；从未投注过的用户不符合</li>
+        <li>不勾选 = 不限制；多个条件需同时满足</li></ul></div><div class="it2"><div class="t">登录状态</div><ul>
+        
+        <li>登录状态：全部 / 未登录 / 已登录，复选，默认全部勾选；「全部」= 同时勾选未登录和已登录</li><li>未登录、已登录分开配置：勾选「未登录」表示未登录用户可见；勾选「已登录」表示已登录用户可见</li><li>注册天数、首存后天数、VIP 等级、未投注天数只对已登录用户生效，勾选「已登录」后才可配置；只勾「未登录」时置灰</li><li>例：同时勾选未登录、已登录，并配置 VIP0–2 → 未登录用户可见，已登录用户只有 VIP0–2 可见</li></ul></div>
+  </aside>
+</div>
+</div>
+<!-- ================= 弹窗素材 ================= -->
+<div class="view" id="p6">
+<div class="split">
+  <div class="main">
+    <div class="crumb">位置 › 活动图素材管理 › 弹窗活动 › 首页弹窗</div>
+<div class="ver"><button class="on" data-t="pc">PC版</button><button data-t="h5">H5版</button></div>
+    <div class="stage"><div class="modal"><div class="mh"><span><span data-pc="新增PC弹窗活动素材图" data-h5="新增H5弹窗活动素材图">新增PC弹窗活动素材图</span></span><span class="x">×</span></div>
+      <div class="mb">
+<div class="row"><span class="lbl"><span class="req">*</span>排序:</span><input class="ip w"></div>
+<div class="row"><span class="lbl">标题:</span><input class="ip w"></div>
+<div class="row"><span class="lbl">显示开始日期:</span><input class="ip" placeholder="显示开始日期"> <span style="margin-left:24px">显示结束日期:</span> <input class="ip" placeholder="显示结束日期"></div>
+<div class="row"><span class="lbl"><span class="req">*</span>标题图片:</span><span class="upl"><span><button class="btn">📄 选择文件</button><span class="ff"></span></span><span class="h5-only" style="display:none"><small class="r">建议尺寸:724*1160</small></span></span></div>
+<div class="row"><span class="lbl">跳转链接:</span><input class="ip w"></div>
+<div class="row"><span class="lbl">App跳转链接:</span><input class="ip w" placeholder="* 必须输入完整链接地址"></div>
+<div class="row"><span class="lbl"><span class="req">*</span>语系:</span><select><option>选择语系</option></select></div>
+<div class="row"><span class="lbl">弹窗条件:</span><label class="ck"><input type="checkbox">全部</label><label class="ck"><input type="checkbox">未登录</label><label class="ck"><input type="checkbox">全部已登录</label><label class="ck strike"><input type="checkbox" disabled>登录后且注册天数小于等于</label><label class="ck strike"><input type="checkbox" disabled>登录后且注册天数大于等于</label><span class="rmtag">移除，改用参与条件·注册天数</span></div>
+<div class="newblk" data-scope="p6">
+        <span class="newtag">新增 · 参与条件配置</span>
+        <p class="hint">不勾选表示不限制；勾选多个条件时需同时满足。不符合条件的用户看不到该弹窗。</p>
+        <div class="cond"><span class="badge">1</span><label class="ck"><input type="checkbox" class="c-en">注册天数</label>
+          <input class="ip s" type="number" min="1" placeholder="最小"> 天 ≤ 注册天数 ≤ <input class="ip s" type="number" min="1" placeholder="最大"> 天<span class="warn">最小值不能大于最大值</span></div>
+        <div class="cond"><span class="badge">2</span><label class="ck"><input type="checkbox" class="c-en">首存后天数</label>
+          首存后第 <input class="ip s" type="number" min="1" placeholder="X"> 天 ~ 第 <input class="ip s" type="number" min="1" placeholder="Y"> 天<span class="warn">最小值不能大于最大值</span></div>
+        <div class="cond"><span class="badge">3</span><label class="ck"><input type="checkbox" class="c-en c-vip">VIP 等级</label>
+          <span class="vipck"><label><input type="checkbox" class="v-all">全选</label><label><input type="checkbox" class="v" value="0">VIP0</label><label><input type="checkbox" class="v" value="1">VIP1</label><label><input type="checkbox" class="v" value="2">VIP2</label><label><input type="checkbox" class="v" value="3">VIP3</label><label><input type="checkbox" class="v" value="4">VIP4</label><label><input type="checkbox" class="v" value="5">VIP5</label><label><input type="checkbox" class="v" value="6">VIP6</label></span><span class="warn v-warn">请至少选择一个 VIP 等级</span></div>
+        <div class="cond"><span class="badge">4</span><label class="ck"><input type="checkbox" class="c-en">未投注天数</label>
+          未投注天数 ≥ <input class="ip s" type="number" min="1" placeholder="N"> 天</div>
+      </div>
+<div class="row"><span class="lbl"><span class="req">*</span>Google验证码:</span><input class="ip w"></div>
+      </div><div class="mf"><button class="btn">确 定</button></div></div></div>
+  </div>
+  <aside class="spec">
+      <h4>说明 · 弹窗素材</h4>
+<div class="it2"><div class="t">页面位置</div><ul><li>活动配置 › 活动图素材管理 › 弹窗活动 › 新增 / 编辑弹窗素材（PC版、H5版）</li><li>在「弹窗条件」下方、「Google验证码」上方新增「参与条件配置」区块（红框）</li></ul></div><div class="it2"><div class="t">PC 与 H5</div><ul><li>PC 版、H5 版是两条独立的弹窗素材，各自配置参与条件，互不影响</li></ul></div><div class="it2"><div class="t">条件规则</div><ul>
+        <li><span class="badge">1</span> 注册天数：注册当天算第 1 天，最小值 ≤ 注册天数 ≤ 最大值</li>
+        <li><span class="badge">2</span> 首存后天数：首存当天算第 1 天；没有首存的用户不符合</li>
+        <li><span class="badge">3</span> VIP 等级：用户当前等级在勾选范围内</li>
+        <li><span class="badge">4</span> 未投注天数：距最后一笔有效投注 ≥ N 天；从未投注过的用户不符合</li>
+        <li>不勾选 = 不限制；多个条件需同时满足</li></ul></div><div class="it2"><div class="t">与「弹窗条件」合并</div><ul>
+        <li>「登录后且注册天数小于等于 / 大于等于」两个选项移除，改用参与条件里的注册天数</li>
+        <li>「全部 / 未登录 / 全部已登录」保留</li>
+        <li>弹窗条件选了「全部」或「未登录」时，参与条件整块置灰不可勾选（未登录用户无法判断条件）</li>
+        <li>已有弹窗的注册天数配置，迁移为「全部已登录」+ 参与条件·注册天数</li></ul></div>
+  </aside>
+</div>
+</div>
+<!-- ================= 广告位 ================= -->
+<div class="view" id="p7">
+<div class="split">
+  <div class="main">
+    <div class="crumb">位置 › 活动图素材管理 › 广告位</div>
+<div class="ver"><button class="on" data-t="pc">PC版</button><button data-t="h5">H5版</button></div>
+    <div class="stage"><div class="modal"><div class="mh"><span><span data-pc="新增PC广告位" data-h5="新增H5广告位">新增PC广告位</span></span><span class="x">×</span></div>
+      <div class="mb">
+<div class="row"><span class="lbl"><span class="req">*</span>排序:</span><input class="ip w"></div>
+<div class="row"><span class="lbl"><span class="req">*</span>标题:</span><input class="ip w"></div>
+<div class="row"><span class="lbl"><span class="req">*</span>位置:</span><select><option>选择位置</option></select></div>
+<div class="row"><span class="lbl"><span class="req">*</span>广告图片:</span><span class="upl"><span><button class="btn">☁ 选择文件</button></span><small class="r">只能上传jpg/png/gif/webp文件，且不超过2MB</small><small class="r">PC: 800*600 H5: 640*118</small></span></div>
+<div class="row"><span class="lbl">跳转链接:</span><input class="ip w"></div>
+<div class="row"><span class="lbl">App跳转链接:</span><input class="ip w" placeholder="* 必须输入完整链接地址"></div>
+<div class="row"><span class="lbl">币种:</span><select><option>选择币别</option></select></div>
+<div class="row"><span class="lbl"><span class="req">*</span>语系:</span><select><option>选择语系</option></select></div>
+<div class="row"><span class="lbl">状态:</span>关闭 <span class="tgl"></span> <span class="blue">开启</span></div>
+<div class="newblk" data-scope="p7">
+        <span class="newtag">新增 · 参与条件配置</span>
+        <p class="hint">不勾选表示不限制；勾选多个条件时需同时满足。不符合条件的用户看不到该广告。</p>
+        <div class="cond login"><span class="nm" style="width:auto">登录状态：</span><label class="ck"><input type="checkbox" class="lg-all" checked>全部</label><label class="ck"><input type="checkbox" class="lg" value="out" checked>未登录</label><label class="ck"><input type="checkbox" class="lg" value="in" checked>已登录</label><span class="ex" style="color:#999">勾选「已登录」后，以下条件对已登录用户生效</span></div>
+        <div class="condwrap">
+        <div class="cond"><span class="badge">1</span><label class="ck"><input type="checkbox" class="c-en">注册天数</label>
+          <input class="ip s" type="number" min="1" placeholder="最小"> 天 ≤ 注册天数 ≤ <input class="ip s" type="number" min="1" placeholder="最大"> 天<span class="warn">最小值不能大于最大值</span></div>
+        <div class="cond"><span class="badge">2</span><label class="ck"><input type="checkbox" class="c-en">首存后天数</label>
+          首存后第 <input class="ip s" type="number" min="1" placeholder="X"> 天 ~ 第 <input class="ip s" type="number" min="1" placeholder="Y"> 天<span class="warn">最小值不能大于最大值</span></div>
+        <div class="cond"><span class="badge">3</span><label class="ck"><input type="checkbox" class="c-en c-vip">VIP 等级</label>
+          <span class="vipck"><label><input type="checkbox" class="v-all">全选</label><label><input type="checkbox" class="v" value="0">VIP0</label><label><input type="checkbox" class="v" value="1">VIP1</label><label><input type="checkbox" class="v" value="2">VIP2</label><label><input type="checkbox" class="v" value="3">VIP3</label><label><input type="checkbox" class="v" value="4">VIP4</label><label><input type="checkbox" class="v" value="5">VIP5</label><label><input type="checkbox" class="v" value="6">VIP6</label></span><span class="warn v-warn">请至少选择一个 VIP 等级</span></div>
+        <div class="cond"><span class="badge">4</span><label class="ck"><input type="checkbox" class="c-en">未投注天数</label>
+          未投注天数 ≥ <input class="ip s" type="number" min="1" placeholder="N"> 天</div></div>
+      </div>
+<div class="row"><span class="lbl"><span class="req">*</span>谷歌验证码:</span><input class="ip w"></div>
+      </div><div class="mf"><button class="btn g">取 消</button><button class="btn">确 定</button></div></div></div>
+  </div>
+  <aside class="spec">
+      <h4>说明 · 广告位</h4>
+<div class="it2"><div class="t">页面位置</div><ul><li>活动配置 › 活动图素材管理 › 广告位 › 新增 / 编辑广告位（PC广告位、H5广告位）</li><li>在「状态」下方、「谷歌验证码」上方新增「参与条件配置」区块（红框）</li></ul></div><div class="it2"><div class="t">PC 与 H5</div><ul><li>PC 版、H5 版是两条独立的广告位，各自配置参与条件，互不影响</li></ul></div><div class="it2"><div class="t">条件规则</div><ul>
+        <li><span class="badge">1</span> 注册天数：注册当天算第 1 天，最小值 ≤ 注册天数 ≤ 最大值</li>
+        <li><span class="badge">2</span> 首存后天数：首存当天算第 1 天；没有首存的用户不符合</li>
+        <li><span class="badge">3</span> VIP 等级：用户当前等级在勾选范围内</li>
+        <li><span class="badge">4</span> 未投注天数：距最后一笔有效投注 ≥ N 天；从未投注过的用户不符合</li>
+        <li>不勾选 = 不限制；多个条件需同时满足</li></ul></div><div class="it2"><div class="t">登录状态</div><ul>
+        
+        <li>登录状态：全部 / 未登录 / 已登录，复选，默认全部勾选；「全部」= 同时勾选未登录和已登录</li><li>未登录、已登录分开配置：勾选「未登录」表示未登录用户可见；勾选「已登录」表示已登录用户可见</li><li>注册天数、首存后天数、VIP 等级、未投注天数只对已登录用户生效，勾选「已登录」后才可配置；只勾「未登录」时置灰</li><li>例：同时勾选未登录、已登录，并配置 VIP0–2 → 未登录用户可见，已登录用户只有 VIP0–2 可见</li></ul></div>
+  </aside>
+</div>
+</div>
+<!-- ================= 首页浮窗 ================= -->
+<div class="view" id="p8">
+<div class="split">
+  <div class="main">
+    <div class="crumb">位置 › 专项活动 › vip返水加码活动 › 首页浮窗设置</div>
+    <div class="card">
+      <div class="ptabs"><span>优惠活动</span><span>优惠活动统计</span><span class="on">首页浮窗设置</span></div>
+      <div class="sec"><i>!</i>首页浮窗设置</div>
+<div class="row"><span class="lbl"><span class="req">*</span>首页浮窗设置:</span><label class="rd blue"><input type="radio" name="c1" checked>开启</label><label class="rd"><input type="radio" name="c1">关闭</label></div>
+<div class="row"><span class="lbl"><span class="req">*</span>PC图片:</span><button class="btn">☁ 选择文件</button></div>
+<div class="imgbox"><span class="pic">VIP<br>DAILY</span>pc_image</div>
+<div class="row"><span class="lbl"><span class="req">*</span>移动端图片:</span><button class="btn">☁ 选择文件</button></div>
+<div class="imgbox"><span class="pic">VIP<br>DAILY</span>mobile_image</div>
+<div style="color:#888;font-size:11px;margin:6px 0">图片格式：png、bmp、jpg、gif、webp；大小限制5MB内</div>
+<div class="row"><span class="lbl"><span class="req">*</span>首页展示排序:</span><span class="stepper"><span>−</span><input value="6008"><span>+</span></span></div>
+<div class="newblk" data-scope="p8">
+        <span class="newtag">新增 · 参与条件配置</span>
+        <p class="hint">不勾选表示不限制；勾选多个条件时需同时满足。不符合条件的用户看不到该首页浮窗（PC 和移动端）。</p>
+        <div class="cond login"><span class="nm" style="width:auto">登录状态：</span><label class="ck"><input type="checkbox" class="lg-all" checked>全部</label><label class="ck"><input type="checkbox" class="lg" value="out" checked>未登录</label><label class="ck"><input type="checkbox" class="lg" value="in" checked>已登录</label><span class="ex" style="color:#999">勾选「已登录」后，以下条件对已登录用户生效</span></div>
+        <div class="condwrap">
+        <div class="cond"><span class="badge">1</span><label class="ck"><input type="checkbox" class="c-en">注册天数</label>
+          <input class="ip s" type="number" min="1" placeholder="最小"> 天 ≤ 注册天数 ≤ <input class="ip s" type="number" min="1" placeholder="最大"> 天<span class="warn">最小值不能大于最大值</span></div>
+        <div class="cond"><span class="badge">2</span><label class="ck"><input type="checkbox" class="c-en">首存后天数</label>
+          首存后第 <input class="ip s" type="number" min="1" placeholder="X"> 天 ~ 第 <input class="ip s" type="number" min="1" placeholder="Y"> 天<span class="warn">最小值不能大于最大值</span></div>
+        <div class="cond"><span class="badge">3</span><label class="ck"><input type="checkbox" class="c-en c-vip">VIP 等级</label>
+          <span class="vipck"><label><input type="checkbox" class="v-all">全选</label><label><input type="checkbox" class="v" value="0">VIP0</label><label><input type="checkbox" class="v" value="1">VIP1</label><label><input type="checkbox" class="v" value="2">VIP2</label><label><input type="checkbox" class="v" value="3">VIP3</label><label><input type="checkbox" class="v" value="4">VIP4</label><label><input type="checkbox" class="v" value="5">VIP5</label><label><input type="checkbox" class="v" value="6">VIP6</label></span><span class="warn v-warn">请至少选择一个 VIP 等级</span></div>
+        <div class="cond"><span class="badge">4</span><label class="ck"><input type="checkbox" class="c-en">未投注天数</label>
+          未投注天数 ≥ <input class="ip s" type="number" min="1" placeholder="N"> 天</div></div>
+      </div>
+<button class="btn">保存</button>
+    </div>
+  </div>
+  <aside class="spec">
+      <h4>说明 · 首页浮窗</h4>
+<div class="it2"><div class="t">页面位置</div><ul><li>专项活动 › vip返水加码活动 › 首页浮窗设置</li><li>在「首页展示排序」下方、「保存」上方新增「参与条件配置」区块（红框）</li></ul></div>
+      <div class="it2"><div class="t">PC 与 H5</div><ul><li>这一页同时配置 PC 图片和移动端图片，参与条件对 PC 和 H5 同时生效</li><li>有首页浮窗设置的其他活动页面，同样新增该区块</li></ul></div><div class="it2"><div class="t">条件规则</div><ul>
+        <li><span class="badge">1</span> 注册天数：注册当天算第 1 天，最小值 ≤ 注册天数 ≤ 最大值</li>
+        <li><span class="badge">2</span> 首存后天数：首存当天算第 1 天；没有首存的用户不符合</li>
+        <li><span class="badge">3</span> VIP 等级：用户当前等级在勾选范围内</li>
+        <li><span class="badge">4</span> 未投注天数：距最后一笔有效投注 ≥ N 天；从未投注过的用户不符合</li>
+        <li>不勾选 = 不限制；多个条件需同时满足</li></ul></div><div class="it2"><div class="t">登录状态</div><ul>
+        
+        <li>登录状态：全部 / 未登录 / 已登录，复选，默认全部勾选；「全部」= 同时勾选未登录和已登录</li><li>未登录、已登录分开配置：勾选「未登录」表示未登录用户可见；勾选「已登录」表示已登录用户可见</li><li>注册天数、首存后天数、VIP 等级、未投注天数只对已登录用户生效，勾选「已登录」后才可配置；只勾「未登录」时置灰</li><li>例：同时勾选未登录、已登录，并配置 VIP0–2 → 未登录用户可见，已登录用户只有 VIP0–2 可见</li></ul></div>
+  </aside>
+</div>
+</div>
+
+<script>
+// 视图切换
+document.querySelectorAll('.topnav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.topnav button').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');document.getElementById(b.dataset.v).classList.add('on');window.scrollTo(0,0);
+});
+
+document.querySelectorAll('.newblk').forEach(blk=>{
+  const scope=blk.dataset.scope;
+  const list=document.querySelector('.viplist[data-scope="'+scope+'"]');
+  const vipEn=blk.querySelector('.c-vip');
+  const vs=[...blk.querySelectorAll('.v')];
+  const all=blk.querySelector('.v-all');
+  const vipBox=blk.querySelector('.vipck');
+
+  function syncVip(){
+    const on=vipEn.checked;
+    vipBox.classList.toggle('dis',!on);
+    vs.forEach(v=>v.disabled=!on);all.disabled=!on;
+    all.checked=vs.every(v=>v.checked);
+    const sel=vs.filter(v=>v.checked).map(v=>v.value);
+    blk.querySelector('.v-warn').style.display=(on&&sel.length===0)?'inline':'none';
+    if(list)list.querySelectorAll('.vip,.vipbody').forEach(el=>{
+      el.classList.toggle('off',on&&!sel.includes(el.dataset.v));
+    });
+  }
+  blk.querySelectorAll('.cond:not(.login)').forEach(c=>{
+    const en=c.querySelector('.c-en');
+    const ips=[...c.querySelectorAll('input.ip')];
+    const warn=c.querySelector('.warn:not(.v-warn)');
+    function chk(){
+      if(ips.length===2&&warn){
+        const a=+ips[0].value,b=+ips[1].value;
+        warn.style.display=(en.checked&&ips[0].value&&ips[1].value&&a>b)?'inline':'none';
+      }
+    }
+    en.addEventListener('change',()=>{ips.forEach(i=>i.disabled=!en.checked);chk();if(en.classList.contains('c-vip'))syncVip();});
+    ips.forEach(i=>i.addEventListener('input',chk));
+    ips.forEach(i=>i.disabled=!en.checked);
+  });
+  vs.forEach(v=>v.addEventListener('change',syncVip));
+  all.addEventListener('change',()=>{vs.forEach(v=>v.checked=all.checked);syncVip();});
+  syncVip();
+});
+
+document.querySelectorAll('.ver').forEach(v=>{
+  const view=v.closest('.view');
+  v.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    v.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    const t=b.dataset.t;
+    view.querySelectorAll('[data-pc]').forEach(e=>e.textContent=e.dataset[t]);
+    view.querySelectorAll('.pc-only').forEach(e=>e.style.display=t==='pc'?'':'none');
+    view.querySelectorAll('.h5-only').forEach(e=>e.style.display=t==='h5'?'':'none');
+  });
+});
+// 弹窗条件：选全部/未登录时参与条件置灰
+(function(){
+  const v=document.getElementById('p6');const blk=v.querySelector('.newblk');
+  const cks=[...v.querySelectorAll('.row .ck input:not([disabled])')].slice(0,3);
+  function sync(){const off=cks[0].checked||cks[1].checked;blk.style.opacity=off?.4:1;blk.style.pointerEvents=off?'none':'';}
+  cks.forEach(c=>c.addEventListener('change',sync));
+})();
+
+document.querySelectorAll('.cond.login').forEach(r=>{
+  const wrap=r.parentElement.querySelector('.condwrap');
+  const all=r.querySelector('.lg-all'),lg=[...r.querySelectorAll('.lg')],inn=r.querySelector('.lg[value=in]');
+  function sync(){all.checked=lg.every(x=>x.checked);const off=!inn.checked;
+    wrap.style.opacity=off?.4:1;wrap.style.pointerEvents=off?'none':'';}
+  all.addEventListener('change',()=>{lg.forEach(x=>x.checked=all.checked);sync();});
+  lg.forEach(x=>x.addEventListener('change',sync));sync();
+});
+</script>
+</body>
+</html>
