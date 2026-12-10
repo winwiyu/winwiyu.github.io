@@ -538,7 +538,8 @@
 <div class="view" id="p8">
 <div class="split">
   <div class="main">
-    <div class="crumb">位置 › 专项活动 › vip返水加码活动 › 首页浮窗设置</div>
+    <div class="crumb" id="p8crumb">位置 › 专项活动 › vip返水加码活动 › 首页浮窗设置</div>
+    <div class="ver actsw"><button class="on" data-a="vip返水加码活动">vip返水加码活动</button><button data-a="存款奖励活动">存款奖励活动</button><button data-a="挑战赛活动">挑战赛活动</button></div>
     <div class="card">
       <div class="ptabs"><span>优惠活动</span><span>优惠活动统计</span><span class="on">首页浮窗设置</span></div>
       <div class="sec"><i>!</i>首页浮窗设置</div>
@@ -568,7 +569,7 @@
   </div>
   <aside class="spec">
       <h4>说明 · 首页浮窗</h4>
-<div class="it2"><div class="t">页面位置</div><ul><li>专项活动 › vip返水加码活动 › 首页浮窗设置</li><li>在「首页展示排序」下方、「保存」上方新增「参与条件配置」区块（红框）</li></ul></div>
+<div class="it2"><div class="t">页面位置</div><ul><li class="p8loc">专项活动 › vip返水加码活动 › 首页浮窗设置</li><li>vip返水加码活动、存款奖励活动、挑战赛活动的首页浮窗设置页，均新增同样的「参与条件配置」区块（原型上方可切换查看）</li><li>在「首页展示排序」下方、「保存」上方新增「参与条件配置」区块（红框）</li></ul></div>
       <div class="it2"><div class="t">PC 与 H5</div><ul><li>这一页同时配置 PC 图片和移动端图片，参与条件对 PC 和 H5 同时生效</li></ul></div><div class="it2"><div class="t">条件规则</div><ul>
         <li><span class="badge">1</span> 注册天数：注册当天算第 1 天，最小值 ≤ 注册天数 ≤ 最大值</li>
         <li><span class="badge">2</span> 首存后天数：首存当天算第 1 天；没有首存的用户不符合</li>
@@ -627,7 +628,7 @@ document.querySelectorAll('.newblk').forEach(blk=>{
   syncVip();
 });
 
-document.querySelectorAll('.ver').forEach(v=>{
+document.querySelectorAll('.ver:not(.actsw)').forEach(v=>{
   const view=v.closest('.view');
   v.querySelectorAll('button').forEach(b=>b.onclick=()=>{
     v.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
@@ -635,6 +636,14 @@ document.querySelectorAll('.ver').forEach(v=>{
     view.querySelectorAll('[data-pc]').forEach(e=>e.textContent=e.dataset[t]);
     view.querySelectorAll('.pc-only').forEach(e=>e.style.display=t==='pc'?'':'none');
     view.querySelectorAll('.h5-only').forEach(e=>e.style.display=t==='h5'?'':'none');
+  });
+});
+document.querySelectorAll('.actsw').forEach(v=>{
+  v.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    v.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    const a=b.dataset.a,loc='专项活动 › '+a+' › 首页浮窗设置';
+    document.getElementById('p8crumb').textContent='位置 › '+loc;
+    document.querySelectorAll('.p8loc').forEach(e=>e.textContent=loc);
   });
 });
 // 弹窗条件：选全部/未登录时参与条件置灰
