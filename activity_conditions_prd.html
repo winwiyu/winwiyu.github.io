@@ -158,7 +158,6 @@
   <button data-v="p6">原型六：弹窗素材</button>
   <button data-v="p7">原型七：广告位</button>
   <button data-v="p8">原型八：首页浮窗</button>
-  <button data-v="p9">原型九：存款/挑战赛浮窗</button>
 </div>
 
 <!-- ================= 原型一：新消费活动 ================= -->
@@ -570,52 +569,6 @@
   <aside class="spec">
       <h4>说明 · 首页浮窗</h4>
 <div class="it2"><div class="t">页面位置</div><ul><li>专项活动 › vip返水加码活动 › 首页浮窗设置</li><li>在「首页展示排序」下方、「保存」上方新增「参与条件配置」区块（红框）</li></ul></div>
-      <div class="it2"><div class="t">PC 与 H5</div><ul><li>这一页同时配置 PC 图片和移动端图片，参与条件对 PC 和 H5 同时生效</li></ul></div><div class="it2"><div class="t">条件规则</div><ul>
-        <li><span class="badge">1</span> 注册天数：注册当天算第 1 天，最小值 ≤ 注册天数 ≤ 最大值</li>
-        <li><span class="badge">2</span> 首存后天数：首存当天算第 1 天；没有首存的用户不符合</li>
-        <li><span class="badge">3</span> VIP 等级：用户当前等级在勾选范围内</li>
-        <li><span class="badge">4</span> 未投注天数：距最后一笔有效投注 ≥ N 天；从未投注过的用户不符合</li>
-        <li>不勾选 = 不限制；多个条件需同时满足</li></ul></div><div class="it2"><div class="t">登录状态</div><ul>
-        
-        <li>登录状态：全部 / 未登录 / 已登录，复选，默认全部勾选；「全部」= 同时勾选未登录和已登录</li><li>未登录、已登录分开配置：勾选「未登录」表示未登录用户可见；勾选「已登录」表示已登录用户可见</li><li>注册天数、首存后天数、VIP 等级、未投注天数只对已登录用户生效，勾选「已登录」后才可配置；只勾「未登录」时置灰</li><li>例：同时勾选未登录、已登录，并配置 VIP0–2 → 未登录用户可见，已登录用户只有 VIP0–2 可见</li></ul></div>
-  </aside>
-</div>
-</div>
-<!-- ================= 存款奖励/挑战赛首页浮窗 ================= -->
-<div class="view" id="p9">
-<div class="split">
-  <div class="main">
-    <div class="crumb">位置 › 专项活动 › 存款奖励活动 / 挑战赛活动 › 首页浮窗设置</div>
-    <div class="card">
-      <div class="ptabs"><span>优惠活动</span><span>优惠活动统计</span><span class="on">首页浮窗设置</span></div>
-      <div class="sec"><i>!</i>首页浮窗设置</div>
-<div class="row"><span class="lbl"><span class="req">*</span>首页浮窗设置:</span><label class="rd blue"><input type="radio" name="d1" checked>开启</label><label class="rd"><input type="radio" name="d1">关闭</label></div>
-<div class="row"><span class="lbl"><span class="req">*</span>PC图片:</span><button class="btn">☁ 选择文件</button></div>
-<div class="imgbox"><span class="pic">NEW<br>BONUS</span>pc_image</div>
-<div class="row"><span class="lbl"><span class="req">*</span>移动端图片:</span><button class="btn">☁ 选择文件</button></div>
-<div class="imgbox"><span class="pic">NEW<br>BONUS</span>mobile_image</div>
-<div style="color:#888;font-size:11px;margin:6px 0">图片格式：png、bmp、jpg、gif、webp；大小限制5MB内</div>
-<div class="row"><span class="lbl"><span class="req">*</span>首页展示排序:</span><span class="stepper"><span>−</span><input value="6004"><span>+</span></span></div>
-<div class="newblk" data-scope="p9">
-        <span class="newtag">新增 · 参与条件配置</span>
-        <p class="hint">不勾选表示不限制；勾选多个条件时需同时满足。不符合条件的用户看不到该首页浮窗（PC 和移动端）。</p>
-        <div class="cond login"><span class="nm" style="width:auto">登录状态：</span><label class="ck"><input type="checkbox" class="lg-all" checked>全部</label><label class="ck"><input type="checkbox" class="lg" value="out" checked>未登录</label><label class="ck"><input type="checkbox" class="lg" value="in" checked>已登录</label><span class="ex" style="color:#999">勾选「已登录」后，以下条件对已登录用户生效</span></div>
-        <div class="condwrap">
-        <div class="cond"><span class="badge">1</span><label class="ck"><input type="checkbox" class="c-en">注册天数</label>
-          <input class="ip s" type="number" min="1" placeholder="最小"> 天 ≤ 注册天数 ≤ <input class="ip s" type="number" min="1" placeholder="最大"> 天<span class="warn">最小值不能大于最大值</span></div>
-        <div class="cond"><span class="badge">2</span><label class="ck"><input type="checkbox" class="c-en">首存后天数</label>
-          首存后第 <input class="ip s" type="number" min="1" placeholder="X"> 天 ~ 第 <input class="ip s" type="number" min="1" placeholder="Y"> 天<span class="warn">最小值不能大于最大值</span></div>
-        <div class="cond"><span class="badge">3</span><label class="ck"><input type="checkbox" class="c-en c-vip">VIP 等级</label>
-          <span class="vipck"><label><input type="checkbox" class="v-all">全选</label><label><input type="checkbox" class="v" value="0">VIP0</label><label><input type="checkbox" class="v" value="1">VIP1</label><label><input type="checkbox" class="v" value="2">VIP2</label><label><input type="checkbox" class="v" value="3">VIP3</label><label><input type="checkbox" class="v" value="4">VIP4</label><label><input type="checkbox" class="v" value="5">VIP5</label><label><input type="checkbox" class="v" value="6">VIP6</label></span><span class="warn v-warn">请至少选择一个 VIP 等级</span></div>
-        <div class="cond"><span class="badge">4</span><label class="ck"><input type="checkbox" class="c-en">未投注天数</label>
-          未投注天数 ≥ <input class="ip s" type="number" min="1" placeholder="N"> 天</div></div>
-      </div>
-<div style="text-align:right"><button class="btn" style="background:#fff;color:#333;border:1px solid #d9d9d9">重置</button> <button class="btn">保存</button></div>
-    </div>
-  </div>
-  <aside class="spec">
-      <h4>说明 · 存款奖励 / 挑战赛首页浮窗</h4>
-<div class="it2"><div class="t">页面位置</div><ul><li>专项活动 › 存款奖励活动 › 首页浮窗设置</li><li>专项活动 › 挑战赛活动 › 首页浮窗设置</li><li>在「首页展示排序」下方、「保存」上方新增「参与条件配置」区块（红框）</li></ul></div>
       <div class="it2"><div class="t">PC 与 H5</div><ul><li>这一页同时配置 PC 图片和移动端图片，参与条件对 PC 和 H5 同时生效</li></ul></div><div class="it2"><div class="t">条件规则</div><ul>
         <li><span class="badge">1</span> 注册天数：注册当天算第 1 天，最小值 ≤ 注册天数 ≤ 最大值</li>
         <li><span class="badge">2</span> 首存后天数：首存当天算第 1 天；没有首存的用户不符合</li>
