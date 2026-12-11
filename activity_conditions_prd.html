@@ -153,6 +153,9 @@
   .fi{display:inline-block;height:22px;border:1px solid #dcdfe6;border-radius:3px;padding:0 6px;line-height:20px;font-size:11px;color:#606266;box-sizing:border-box;background:#fff;text-align:left;vertical-align:middle}
   .rw{margin:4px 0;white-space:nowrap}.cfgs{overflow-x:auto;margin:8px 0 14px}
   .cfgh{font-weight:700;font-size:13px;margin:14px 0 8px;color:#303133}
+  .nb2{position:relative;border:2px dashed #ff4d4f;background:#fffbf0;border-radius:4px;padding:14px 16px 10px;margin:16px 0}
+  .nb2 .newtag{position:absolute;top:-11px;left:12px;background:#ff4d4f;color:#fff;font-size:11px;padding:1px 8px;border-radius:3px}
+  .nb2 .hint{color:#8c8c8c;margin:0 0 8px}
 </style>
 </head>
 <body>
@@ -621,7 +624,20 @@
       <div class="row"><span class="lbl" style="width:130px;white-space:nowrap">彩金所需流水倍数:</span><input class="ip w" value="1"> 倍</div>
       <div class="cfgs"><table class="cfgt"><thead><tr><th style="width:60px">Level</th><th style="width:170px"><span class="r">*</span> 有效投注(P)</th><th><span class="r">*</span> 奖励</th></tr></thead><tbody><tr><td class="dn">1</td><td style="text-align:left"><div style="color:#666;font-size:11px;margin-bottom:4px">最低有效投注金额:</div><span class="fi" style="width:100px">50</span></td><td style="text-align:left"><div style="display:flex;gap:60px"><div><div class="rw"><span class="fs" style="width:56px">现金<i>⌵</i></span><span class="fi" style="width:80px">10</span></div><div class="rw"><span class="fs" style="width:56px">免费投注<i>⌵</i></span><span class="fs" style="width:80px">百家乐 (ID: 3<i>⌵</i></span><span class="fi" style="width:56px">10</span></div><div class="rw"><span class="fs" style="width:56px">输返券<i>⌵</i></span><span class="fs" style="width:80px">请选择券<i>⌵</i></span><span class="fi" style="width:56px">数量</span></div></div><div><div class="rw"><span class="fs" style="width:56px">积分<i>⌵</i></span><span class="fi" style="width:80px">10</span></div><div class="rw"><span class="fs" style="width:56px">存送比例券<i>⌵</i></span><span class="fs" style="width:80px">请选择券<i>⌵</i></span><span class="fi" style="width:56px">数量</span></div></div></div></td></tr><tr><td class="dn">2</td><td style="text-align:left"><div style="color:#666;font-size:11px;margin-bottom:4px">最低有效投注金额:</div><span class="fi" style="width:100px">200</span></td><td style="text-align:left"><div style="display:flex;gap:60px"><div><div class="rw"><span class="fs" style="width:56px">现金<i>⌵</i></span><span class="fi" style="width:80px">20</span></div><div class="rw"><span class="fs" style="width:56px">免费投注<i>⌵</i></span><span class="fs" style="width:80px">VP超强力特色<i>⌵</i></span><span class="fi" style="width:56px">10</span></div></div><div><div class="rw"><span class="fs" style="width:56px">积分<i>⌵</i></span><span class="fi" style="width:80px">30</span></div><div class="rw"><span class="fs" style="width:56px">存送比例券<i>⌵</i></span><span class="fs" style="width:80px">请选择券<i>⌵</i></span><span class="fi" style="width:56px">数量</span></div></div></div></td></tr></tbody></table></div>
 
-      <button class="btn">保存</button>
+      <div class="cfgh">首页浮窗设置:</div>
+      <div class="row"><span class="lbl"><span class="req">*</span>首页浮窗设置:</span><label class="rd blue"><input type="radio" name="o2" checked>开启</label><label class="rd"><input type="radio" name="o2">关闭</label></div>
+      <div class="row"><span class="lbl"><span class="req">*</span>PC图片:</span><button class="btn">☁ 选择文件</button></div>
+      <div class="imgbox"><span class="pic">Reward<br>Challenge</span>pc_image</div>
+      <div class="row"><span class="lbl"><span class="req">*</span>移动端图片:</span><button class="btn">☁ 选择文件</button></div>
+      <div class="imgbox"><span class="pic">Reward<br>Challenge</span>mobile_image</div>
+      <div style="color:#888;font-size:11px;margin:6px 0">图片格式：png、bmp、jpg、gif、webp；大小限制5MB内</div>
+      <div class="row"><span class="lbl"><span class="req">*</span>首页展示排序:</span><input class="ip w" value="99999999"></div>
+      <div class="nb2" id="p9lg">
+        <span class="newtag">新增 · 登录状态</span>
+        <p class="hint">用于控制首页浮窗对哪些用户展示。</p>
+        <div class="cond" style="margin:0"><span class="nm" style="width:auto">登录状态：</span><label class="ck"><input type="checkbox" class="a" checked>全部</label><label class="ck"><input type="checkbox" class="g" checked>未登录</label><label class="ck"><input type="checkbox" class="g" checked>已登录</label></div>
+      </div>
+      <div style="text-align:right"><button class="btn" style="background:#fff;color:#333;border:1px solid #d9d9d9">重置</button> <button class="btn">保存</button></div>
     </div>
   </div>
   <aside class="spec">
@@ -632,7 +648,7 @@
       <li><span class="badge">2</span> 未投注天数：距最后一笔有效投注 ≥ N 天；从未投注过的用户不符合</li>
       <li>不勾选 = 不限制；多个条件需同时满足</li>
       <li>该活动只配置这两个条件，没有注册天数、首存后天数，也没有登录状态选项</li></ul></div>
-    <div class="it2"><div class="t">屏蔽用户</div><ul><li>活动开启时，由运营提供用户 ID，屏蔽这些不可以参与的用户</li></ul></div>
+    <div class="it2"><div class="t">首页浮窗</div><ul><li>新增「首页浮窗设置」：开启/关闭、PC 图片、移动端图片、首页展示排序</li><li>新增「登录状态」：全部 / 未登录 / 已登录，复选，默认全部勾选；「全部」= 同时勾选未登录和已登录</li><li>用于控制首页浮窗对哪些用户展示：勾选「未登录」，未登录用户可见；勾选「已登录」，已登录用户可见</li></ul></div><div class="it2"><div class="t">屏蔽用户</div><ul><li>活动开启时，由运营提供用户 ID，屏蔽这些不可以参与的用户</li></ul></div>
   </aside>
 </div>
 </div>
@@ -709,6 +725,8 @@ document.querySelectorAll('.cond.login').forEach(r=>{
   all.addEventListener('change',()=>{lg.forEach(x=>x.checked=all.checked);sync();});
   lg.forEach(x=>x.addEventListener('change',sync));sync();
 });
+(function(){const b=document.getElementById('p9lg'),a=b.querySelector('.a'),g=[...b.querySelectorAll('.g')];
+a.addEventListener('change',()=>g.forEach(x=>x.checked=a.checked));g.forEach(x=>x.addEventListener('change',()=>a.checked=g.every(y=>y.checked)));})();
 </script>
 </body>
 </html>
