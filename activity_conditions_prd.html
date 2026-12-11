@@ -74,6 +74,8 @@
   .newblk{position:relative;border:2px dashed #ff4d4f;background:#fffbf0;border-radius:4px;padding:14px 16px 10px;margin:16px 0}
   .newblk .newtag{position:absolute;top:-11px;left:12px;background:#ff4d4f;color:#fff;font-size:11px;padding:1px 8px;border-radius:3px}
   .newblk .hint{color:#8c8c8c;margin:0 0 8px}
+  .cond2{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+  .cond2 .nm{font-weight:600}
   .cond{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
   .cond .nm{width:96px;font-weight:600}
   .cond .pri{font-size:10px}
@@ -610,7 +612,8 @@
       <div class="row"><span class="lbl"></span><label class="ck"><input type="checkbox">已通过KYC用户可以参加</label></div>
       <div class="newblk" data-scope="p9">
         <span class="newtag">新增 · 参与条件配置</span>
-        <p class="hint">不勾选表示不限制；勾选多个条件时需同时满足。不符合条件的用户不能参与该活动。</p>
+        <p class="hint">不勾选表示不限制；勾选多个条件时需同时满足。不符合条件的用户不能参与该活动；登录状态只控制首页浮窗。</p>
+                <div class="cond2" id="p9lg"><span class="nm" style="width:auto">登录状态：</span><label class="ck"><input type="checkbox" class="a" checked>全部</label><label class="ck"><input type="checkbox" class="g" checked>未登录</label><label class="ck"><input type="checkbox" class="g" checked>已登录</label><span class="ex" style="color:#999">用于控制首页浮窗对哪些用户展示</span></div>
         <div class="condwrap">
         <div class="cond"><span class="badge">1</span><label class="ck"><input type="checkbox" class="c-en c-vip">VIP 等级</label>
           <span class="vipck"><label><input type="checkbox" class="v-all">全选</label><label><input type="checkbox" class="v" value="0">VIP0</label><label><input type="checkbox" class="v" value="1">VIP1</label><label><input type="checkbox" class="v" value="2">VIP2</label><label><input type="checkbox" class="v" value="3">VIP3</label><label><input type="checkbox" class="v" value="4">VIP4</label><label><input type="checkbox" class="v" value="5">VIP5</label><label><input type="checkbox" class="v" value="6">VIP6</label></span><span class="warn v-warn">请至少选择一个 VIP 等级</span></div>
@@ -635,11 +638,6 @@
       <div class="imgbox"><span class="pic">Reward<br>Challenge</span>mobile_image</div>
       <div style="color:#888;font-size:11px;margin:6px 0">图片格式：png、bmp、jpg、gif、webp；大小限制5MB内</div>
       <div class="row"><span class="lbl"><span class="req">*</span>首页展示排序:</span><input class="ip w" value="99999999"></div>
-      <div class="nb2" id="p9lg">
-        <span class="newtag">新增 · 登录状态</span>
-        <p class="hint">用于控制首页浮窗对哪些用户展示。</p>
-        <div class="cond" style="margin:0"><span class="nm" style="width:auto">登录状态：</span><label class="ck"><input type="checkbox" class="a" checked>全部</label><label class="ck"><input type="checkbox" class="g" checked>未登录</label><label class="ck"><input type="checkbox" class="g" checked>已登录</label></div>
-      </div>
       <div style="text-align:right"><button class="btn" style="background:#fff;color:#333;border:1px solid #d9d9d9">重置</button> <button class="btn">保存</button></div>
     </div>
   </div>
@@ -651,7 +649,7 @@
       <li><span class="badge">2</span> 未投注天数：距最后一笔有效投注 ≥ N 天；从未投注过的用户不符合</li>
       <li>不勾选 = 不限制；多个条件需同时满足</li>
       <li>该活动只配置这两个条件，没有注册天数、首存后天数，也没有登录状态选项</li></ul></div>
-    <div class="it2"><div class="t">首页浮窗</div><ul><li>新增「首页浮窗设置」：开启/关闭、PC 图片、移动端图片、首页展示排序</li><li>新增「登录状态」：全部 / 未登录 / 已登录，复选，默认全部勾选；「全部」= 同时勾选未登录和已登录</li><li>用于控制首页浮窗对哪些用户展示：勾选「未登录」，未登录用户可见；勾选「已登录」，已登录用户可见</li></ul></div><div class="it2"><div class="t">屏蔽用户</div><ul><li>活动开启时，由运营提供用户 ID，屏蔽这些不可以参与的用户</li></ul></div>
+    <div class="it2"><div class="t">首页浮窗</div><ul><li>新增「首页浮窗设置」：开启/关闭、PC 图片、移动端图片、首页展示排序</li><li>「登录状态」与 VIP 等级、未投注天数放在同一个「参与条件配置」红框里：全部 / 未登录 / 已登录，复选，默认全部勾选；「全部」= 同时勾选未登录和已登录</li><li>用于控制首页浮窗对哪些用户展示：勾选「未登录」，未登录用户可见；勾选「已登录」，已登录用户可见</li></ul></div><div class="it2"><div class="t">屏蔽用户</div><ul><li>活动开启时，由运营提供用户 ID，屏蔽这些不可以参与的用户</li></ul></div>
   </aside>
 </div>
 </div>
