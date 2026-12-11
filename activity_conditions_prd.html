@@ -263,10 +263,6 @@
       <div class="row"><span class="lbl">活动类型</span><label class="rd"><input type="radio" checked disabled>负盈利</label><label class="rd"><input type="radio" disabled>正盈利</label></div>
       <div class="row"><span class="lbl"><span class="req">*</span>奖励页排序</span><input class="ip" value="0"></div>
 
-      <div class="sec"><i>!</i>内容配置</div>
-      <div class="ver" id="p2tabs"><button class="on" data-t="pc">PC图片设置</button><button data-t="h5">手机端图片设置</button></div>
-      <div id="p2pc"><div class="row"><span class="lbl" style="width:120px">PC首页推荐展示图</span><button class="btn">📄 选择文件</button><span style="margin-left:14px;color:#555">仅支持图片文件：.PNG .JPG 图片大小不超过2MB</span></div><div class="row"><span class="lbl" style="width:120px">PC弹窗图片</span><button class="btn">📄 选择文件</button><span style="margin-left:14px;color:#555">仅支持图片文件：.PNG .JPG 图片大小不超过2MB</span></div><div class="row"><span class="lbl" style="width:120px">奖励列表图</span><button class="btn">📄 选择文件</button><span style="margin-left:14px;color:#555">仅支持图片文件：.PNG .JPG 图片大小不超过2MB</span></div><div style="margin:-4px 0 6px 130px;color:#c00;font-size:11px;font-weight:700">建议尺寸 1368×560</div><div class="row"><span class="lbl" style="width:120px">PC内容图片</span><button class="btn">📄 选择文件</button><span style="margin-left:14px;color:#555">仅支持图片文件：.PNG .JPG 图片大小不超过2MB</span></div></div><div id="p2h5" style="display:none"><div class="row"><span class="lbl" style="width:120px">手机端首页推荐展示图</span><button class="btn">📄 选择文件</button><span style="margin-left:14px;color:#555">仅支持图片文件：.PNG .JPG 图片大小不超过2MB</span></div><div class="row"><span class="lbl" style="width:120px">手机端弹窗图片</span><button class="btn">📄 选择文件</button><span style="margin-left:14px;color:#555">仅支持图片文件：.PNG .JPG 图片大小不超过2MB</span></div><div class="row"><span class="lbl" style="width:120px">手机端奖励列表图</span><button class="btn">📄 选择文件</button><span style="margin-left:14px;color:#555">仅支持图片文件：.PNG .JPG 图片大小不超过2MB</span></div><div class="row"><span class="lbl" style="width:120px">手机端内容图片</span><button class="btn">📄 选择文件</button><span style="margin-left:14px;color:#555">仅支持图片文件：.PNG .JPG 图片大小不超过2MB</span></div></div>
-
       <!-- 新增：参与条件 -->
       <div class="sec"><i>!</i>参与条件配置</div>
       <div class="newblk" data-scope="p2" style="margin-top:6px">
@@ -317,7 +313,7 @@
         <ul><li>配置：勾选后填 ≥ N 天</li><li>规则：距最后一笔有效投注 ≥ N 天即符合；从未投注过的用户不符合</li></ul></div>
       <div class="it2"><div class="t"><span class="badge">5</span>VIP 等级与奖励配置联动</div>
         <ul><li>勾选 VIP 等级后，奖励配置里没选中的等级折叠置灰，标「不参与」</li><li>保存时不校验这些等级；已填数据保留，重新勾选后恢复</li><li>「套用至其他等级」只套用到已选等级</li><li>取消勾选 VIP 等级后全部恢复</li></ul></div>
-      <div class="it2"><div class="t">内容配置</div><ul><li>在「基本信息配置」下方、「参与条件配置」上方增加「内容配置」，分 PC图片设置 / 手机端图片设置 两个页签</li><li>PC：首页推荐展示图、弹窗图片、奖励列表图（建议尺寸 1368×560）、内容图片；仅支持 PNG、JPG，大小不超过 2MB</li></ul></div><div class="it2"><div class="t">登录状态</div><ul><li>登录状态：全部 / 未登录 / 已登录，复选，默认全部勾选；「全部」= 同时勾选未登录和已登录</li><li>未登录、已登录分开配置：勾选「未登录」表示未登录用户可见；勾选「已登录」表示已登录用户可见</li><li>注册天数、首存后天数、VIP 等级、未投注天数只对已登录用户生效，勾选「已登录」后才可配置；只勾「未登录」时置灰</li><li>例：同时勾选未登录、已登录，并配置 VIP0–2 → 未登录用户可见，已登录用户只有 VIP0–2 可见</li></ul></div><div class="it2"><div class="t">通用规则</div>
+      <div class="it2"><div class="t">登录状态</div><ul><li>登录状态：全部 / 未登录 / 已登录，复选，默认全部勾选；「全部」= 同时勾选未登录和已登录</li><li>未登录、已登录分开配置：勾选「未登录」表示未登录用户可见；勾选「已登录」表示已登录用户可见</li><li>注册天数、首存后天数、VIP 等级、未投注天数只对已登录用户生效，勾选「已登录」后才可配置；只勾「未登录」时置灰</li><li>例：同时勾选未登录、已登录，并配置 VIP0–2 → 未登录用户可见，已登录用户只有 VIP0–2 可见</li></ul></div><div class="it2"><div class="t">通用规则</div>
         <ul><li>不勾选 = 不限制；勾选多个条件需同时满足</li><li>不符合条件的用户看不到该活动，也无法参与</li></ul></div>
   </aside>
 </div>
@@ -734,9 +730,6 @@ document.querySelectorAll('.cond.login').forEach(r=>{
 });
 (function(){const b=document.getElementById('p9lg'),a=b.querySelector('.a'),g=[...b.querySelectorAll('.g')];
 a.addEventListener('change',()=>g.forEach(x=>x.checked=a.checked));g.forEach(x=>x.addEventListener('change',()=>a.checked=g.every(y=>y.checked)));})();
-(function(){const t=document.getElementById('p2tabs');t.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-t.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-document.getElementById('p2pc').style.display=b.dataset.t==='pc'?'':'none';document.getElementById('p2h5').style.display=b.dataset.t==='h5'?'':'none';});})();
 </script>
 </body>
 </html>
