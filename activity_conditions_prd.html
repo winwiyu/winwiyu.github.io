@@ -158,6 +158,7 @@
   <button data-v="p6">原型六：弹窗素材</button>
   <button data-v="p7">原型七：广告位</button>
   <button data-v="p8">原型八：首页浮窗</button>
+  <button data-v="p9">原型九：老用户回归</button>
 </div>
 
 <!-- ================= 原型一：新消费活动 ================= -->
@@ -577,6 +578,44 @@
         <li>不勾选 = 不限制；多个条件需同时满足</li></ul></div><div class="it2"><div class="t">登录状态</div><ul>
         
         <li>登录状态：全部 / 未登录 / 已登录，复选，默认全部勾选；「全部」= 同时勾选未登录和已登录</li><li>未登录、已登录分开配置：勾选「未登录」表示未登录用户可见；勾选「已登录」表示已登录用户可见</li><li>注册天数、首存后天数、VIP 等级、未投注天数只对已登录用户生效，勾选「已登录」后才可配置；只勾「未登录」时置灰</li><li>例：同时勾选未登录、已登录，并配置 VIP0–2 → 未登录用户可见，已登录用户只有 VIP0–2 可见</li></ul></div>
+  </aside>
+</div>
+</div>
+
+<!-- ================= 老用户回归活动 ================= -->
+<div class="view" id="p9">
+<div class="split">
+  <div class="main">
+    <div class="crumb">位置 › 专项活动 › 老用户回归活动</div>
+    <div class="card">
+      <div class="ptabs"><span class="on">活动设置</span><span>老用户回归记录</span><span>领奖记录</span></div>
+      <div class="row"><span class="lbl"><span class="req">*</span>活动开关:</span><label class="rd blue"><input type="radio" name="o1" checked>开</label><label class="rd"><input type="radio" name="o1">关</label></div>
+      <div class="row"><span class="lbl"><span class="req">*</span>活动时间:</span><div class="range"><span>2026-10-01 00:00:00</span>~<span>2026-11-30 23:59:59</span></div></div>
+      <div class="row"><span class="lbl">未登录天数:</span><input class="ip w" value="1"> <span style="color:#999;font-size:11px">未登入天数不能超过90天</span></div>
+      <div class="row"><span class="lbl"></span><label class="ck"><input type="checkbox">已通过KYC用户可以参加</label></div>
+      <div class="newblk" data-scope="p9">
+        <span class="newtag">新增 · 参与条件配置</span>
+        <p class="hint">不勾选表示不限制；勾选多个条件时需同时满足。不符合条件的用户不能参与该活动。</p>
+        <div class="condwrap">
+        <div class="cond"><span class="badge">1</span><label class="ck"><input type="checkbox" class="c-en c-vip">VIP 等级</label>
+          <span class="vipck"><label><input type="checkbox" class="v-all">全选</label><label><input type="checkbox" class="v" value="0">VIP0</label><label><input type="checkbox" class="v" value="1">VIP1</label><label><input type="checkbox" class="v" value="2">VIP2</label><label><input type="checkbox" class="v" value="3">VIP3</label><label><input type="checkbox" class="v" value="4">VIP4</label><label><input type="checkbox" class="v" value="5">VIP5</label><label><input type="checkbox" class="v" value="6">VIP6</label></span><span class="warn v-warn">请至少选择一个 VIP 等级</span></div>
+        <div class="cond"><span class="badge">2</span><label class="ck"><input type="checkbox" class="c-en">未投注天数</label>
+          未投注天数 ≥ <input class="ip s" type="number" min="1" placeholder="N"> 天</div></div>
+        <p class="hint" style="margin:8px 0 0">说明：活动开启时，由运营提供用户 ID，屏蔽这些不可以参与的用户。</p>
+      </div>
+      <div style="color:#999;font-size:12px;margin:10px 0">签到配置、挑战赛配置：保持不变</div>
+      <button class="btn">保存</button>
+    </div>
+  </div>
+  <aside class="spec">
+    <h4>说明 · 老用户回归活动</h4>
+    <div class="it2"><div class="t">页面位置</div><ul><li>专项活动 › 老用户回归活动 › 活动设置</li><li>在「已通过KYC用户可以参加」下方、签到配置上方新增「参与条件配置」区块（红框）</li></ul></div>
+    <div class="it2"><div class="t">条件规则</div><ul>
+      <li><span class="badge">1</span> VIP 等级：用户当前等级在勾选范围内</li>
+      <li><span class="badge">2</span> 未投注天数：距最后一笔有效投注 ≥ N 天；从未投注过的用户不符合</li>
+      <li>不勾选 = 不限制；多个条件需同时满足</li>
+      <li>该活动只配置这两个条件，没有注册天数、首存后天数，也没有登录状态选项</li></ul></div>
+    <div class="it2"><div class="t">屏蔽用户</div><ul><li>活动开启时，由运营提供用户 ID，屏蔽这些不可以参与的用户</li></ul></div>
   </aside>
 </div>
 </div>
