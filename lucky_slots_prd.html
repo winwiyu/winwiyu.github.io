@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lucky Slots 老虎机 V1 PRD</title>
+<meta name="claude:search" content="A Chinese-language product requirements document for a three-reel virtual-points slot machine, with a clickable phone prototype on the left and the spec on the right. Readers can spin the reels, view the paytable, edit symbol probabilities and payouts in a mock admin panel that recalculates RTP and hit rate, and run a quick simulation. Also called a slot game PRD or slot machine spec.">
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: phone prototype on the left, Chinese spec on the right (stacks on narrow screens). Same visual language as the Mystery Blind Box PRD. */
+:root{
+  --page:#ffffff; --phone:#14173a; --panel:#f7f8fd; --line:#e3e6f3; --text:#1c2045; --muted:#5a6090;
+  --gold:#ffd23f; --gold-deep:#6b2a00; --pink:#ff6b8b; --pink-deep:#c4415f; --violet:#3a2e9c; --violet-2:#271f73; --violet-3:#4a3fb5;
+  --blue:#2350d8; --blue-2:#16308f; --blue-3:#1a3cb0; --red:#f2546a; --cream:#fff7f0; --ink-blue:#3446b8; --orange:#ffac1c; --coral:#ff5c5c;
+  --display:'Lilita One','Nunito',system-ui,sans-serif; --ui:'Nunito',system-ui,sans-serif; --cn:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--page);color:var(--text)}
+body{margin:0;font-family:var(--cn)}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;max-width:1240px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ---------- phone ---------- */
+.phone{position:relative;width:100%;max-width:390px;height:844px;flex:none;background:var(--phone);border-radius:32px;overflow:hidden;font-family:var(--ui);color:#fff;box-shadow:0 0 0 1px #d9dcf0,0 24px 60px rgba(20,23,58,.22);display:flex;flex-direction:column;gap:16px;padding:24px 16px}
+@media (min-width:900px){.phone{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}}
+.hdr{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px}
+.icon-btn{width:44px;height:44px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.icon-btn span{width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;background:#ff7a45}
+.title-pill{justify-self:center;height:40px;padding:0 20px;border-radius:20px;background:#ff5f7a;border:2px solid var(--gold);box-shadow:0 3px 0 #b8324d;display:flex;align-items:center}
+.title-pill h1{margin:0;font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:1px;color:var(--gold);text-shadow:0 2px 0 #b8324d;white-space:nowrap}
+
+.machine{background:var(--pink);border-radius:20px;padding:8px;box-shadow:0 6px 0 var(--pink-deep)}
+.machine-in{background:var(--violet);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:12px}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--violet-2);border-radius:12px;padding:4px;gap:4px}
+.tab{height:44px;border:0;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--display);font-size:16px;letter-spacing:1px;background:transparent;color:var(--gold);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--gold);color:var(--gold-deep);box-shadow:0 2px 0 #d39a00}
+.tab:disabled{cursor:not-allowed;opacity:.55}
+.tab[aria-selected="true"]:disabled{opacity:1}
+.stage{height:358px;display:flex;flex-direction:column}
+.view{height:100%;display:flex;flex-direction:column;gap:10px}
+
+/* reels */
+.cabinet{position:relative;background:linear-gradient(180deg,#ffe58a,#ffb935);border-radius:16px;padding:8px;box-shadow:inset 0 -4px 0 rgba(150,80,0,.35)}
+.reels{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#1a1440;border-radius:10px;padding:6px}
+.reel{position:relative;height:112px;border-radius:8px;overflow:hidden;background:linear-gradient(180deg,#d9d6ee 0%,#fff 22%,#fff 78%,#d9d6ee 100%)}
+.reel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,15,60,.35),transparent 24%,transparent 76%,rgba(20,15,60,.35));border-radius:8px}
+.strip{position:absolute;left:0;right:0;top:0;will-change:transform}
+.cell{height:112px;display:flex;align-items:center;justify-content:center}
+.payline{position:absolute;left:-2px;right:-2px;top:50%;height:3px;margin-top:-1.5px;background:rgba(255,60,90,.85);box-shadow:0 0 6px rgba(255,60,90,.8);border-radius:2px;pointer-events:none;z-index:2}
+.reel.win{box-shadow:0 0 0 3px #fff36b,0 0 18px 6px rgba(255,226,80,.85);animation:winGlow .5s ease-in-out infinite alternate;z-index:1}
+@keyframes winGlow{from{box-shadow:0 0 0 3px #fff36b,0 0 12px 3px rgba(255,226,80,.6)}to{box-shadow:0 0 0 4px #fff,0 0 26px 9px rgba(255,226,80,.95)}}
+.sym{width:72px;height:72px;display:flex;align-items:center;justify-content:center;font-size:56px;line-height:1;user-select:none}
+.sym.bar{width:76px;height:40px;border-radius:8px;background:#1c1c28;color:#fff;font-family:var(--display);font-size:24px;letter-spacing:2px;box-shadow:inset 0 0 0 3px #ffd23f}
+.sym.seven{font-family:var(--display);font-size:72px;color:#e8233f;text-shadow:0 3px 0 #7a0016,0 0 0 #000;-webkit-text-stroke:2px #7a0016}
+.sym.sm{width:28px;height:28px;font-size:22px}
+.sym.sm.bar{width:34px;height:18px;font-size:10px;letter-spacing:1px;border-radius:4px;box-shadow:inset 0 0 0 2px #ffd23f}
+.sym.sm.seven{font-size:28px;-webkit-text-stroke:1px #7a0016;text-shadow:0 1px 0 #7a0016}
+.sym.md{width:48px;height:48px;font-size:38px}
+.sym.md.bar{width:52px;height:28px;font-size:16px;border-radius:6px}
+.sym.md.seven{font-size:48px}
+
+.result{height:36px;border-radius:10px;background:var(--violet-2);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:17px;letter-spacing:1px;color:#c9c3ff}
+.result.win{background:var(--gold);color:var(--gold-deep)}
+.betbar{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center}
+.step{height:44px;border:0;border-radius:12px;background:var(--violet-3);color:#fff;font-family:var(--display);font-size:24px;cursor:pointer;box-shadow:0 3px 0 #2b2380}
+.step:disabled{opacity:.4;cursor:not-allowed}
+.betval{height:44px;border-radius:12px;background:#1a1440;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.betval small{font-size:11px;font-weight:800;color:#b9b3ee;letter-spacing:1px}
+.betval b{font-family:var(--display);font-weight:400;font-size:20px;color:var(--gold);font-variant-numeric:tabular-nums}
+.spin{height:60px;border:0;border-radius:14px;background:var(--coral);box-shadow:0 5px 0 #b33636;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.spin b{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:2px;color:#ffe34d;line-height:1}
+.spin span{font-size:12px;font-weight:800;color:#ffe0e0}
+.spin:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #b33636}
+.spin:disabled{cursor:not-allowed;filter:saturate(.55) brightness(.85)}
+
+/* paytable */
+.pay{height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px}
+.prow{display:flex;align-items:center;gap:10px;background:var(--violet-3);border-radius:10px;padding:6px 12px 6px 8px;min-height:44px}
+.prow .combo{display:flex;gap:2px;flex:none;width:96px;justify-content:center}
+.prow .nm{flex:1;min-width:0;font-size:13px;font-weight:800;line-height:1.2}
+.prow .nm small{display:block;font-size:11px;font-weight:700;color:#c9c3ff}
+.prow .mul{font-family:var(--display);font-size:18px;color:var(--gold);font-variant-numeric:tabular-nums}
+.prow.mix{background:#5b2f9e}
+.prow.top{background:#fff3f6;color:#3a1530;box-shadow:inset 0 0 0 2px var(--gold)}
+.prow.top .mul{color:#c2185b}.prow.top .nm small{color:#8a5070}
+.pay-note{font-size:11px;color:#b9b3ee;text-align:center;padding:4px 0}
+.grp{font-size:11px;font-weight:900;border-radius:6px;padding:2px 6px;background:#2a2270;color:#c9c3ff;width:96px;text-align:center}
+
+/* bottom */
+.bottom{background:var(--blue);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.pts{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:800}
+.pts span:last-child{color:var(--gold);font-variant-numeric:tabular-nums}
+.subtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--blue-2);border-radius:12px;padding:4px;gap:4px}
+.subtab{height:40px;border:0;border-radius:8px;background:transparent;font-weight:800;font-size:14px;cursor:pointer}
+.subtab[aria-selected="true"]{background:var(--gold);color:var(--gold-deep);font-weight:900}
+.feed{background:var(--blue-3);border-radius:8px;overflow-y:auto;height:108px}
+.feed .row,.feed .empty{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 8px;font-size:13px;font-weight:700}
+.feed .row.odd{background:rgba(255,255,255,.06)}
+.feed .fc{display:flex;gap:1px;flex:none}
+.feed .fn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.feed .fr{flex:none;font-variant-numeric:tabular-nums}
+.feed .fr.plus{color:var(--gold)}
+.feed .empty{justify-content:center;color:#c5cdfb;font-weight:600}
+.feed.ticker{overflow:hidden}
+.feed .track{animation:feedTick linear infinite}
+.feed.ticker:hover .track{animation-play-state:paused}
+@keyframes feedTick{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.feed .sym.sm{font-size:16px;width:20px;height:20px}
+.feed .sym.sm.bar{width:26px;height:14px;font-size:8px}
+.feed .sym.sm.seven{font-size:20px}
+
+/* overlays */
+.overlay{position:absolute;inset:0;background:rgba(6,8,28,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.pop{position:relative;width:280px;animation:popIn .32s cubic-bezier(.2,1.4,.4,1);z-index:1}
+.frame{border-radius:20px;padding:5px;background:linear-gradient(180deg,#ff6c86 0%,#d65fb0 45%,#3a56e0 100%);box-shadow:0 0 22px 4px rgba(255,108,134,.45),0 0 30px 6px rgba(58,86,224,.35)}
+.pop.fruit .frame{background:linear-gradient(180deg,#7be36b 0%,#ffcf3f 50%,#ff7a45 100%);box-shadow:0 0 26px 6px rgba(255,190,60,.55)}
+.pop.combo .frame{background:linear-gradient(180deg,#b28bff 0%,#5b6dff 50%,#1fc8ff 100%);box-shadow:0 0 26px 6px rgba(120,110,255,.6)}
+.pop.big .frame{background:linear-gradient(180deg,#fff3a6 0%,#ffcc33 40%,#ff7a00 100%);box-shadow:0 0 34px 10px rgba(255,200,40,.75)}
+.card{background:var(--cream);border-radius:16px;padding:20px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;color:#2a2a3a;text-align:center}
+.pop-title{font-family:var(--display);font-weight:400;font-size:28px;letter-spacing:1px;color:var(--red);line-height:1}
+.pop.fruit .pop-title{color:#e2620c}.pop.combo .pop-title{color:#4a3fd0}.pop.big .pop-title{font-size:34px;color:#d42a2a;text-shadow:0 2px 0 #ffd23f}
+.pop-sub{font-size:13px;font-weight:800;color:var(--ink-blue)}
+.pop-syms{display:flex;gap:8px;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 2px 8px rgba(40,40,90,.12)}
+.pop-mul{font-weight:900;font-size:14px;color:#6a6f99}
+.pop-pay{font-family:var(--display);font-size:30px;color:#17734a;font-variant-numeric:tabular-nums;line-height:1}
+.confirm{margin-top:4px;width:160px;height:44px;border:0;border-radius:22px;background:linear-gradient(180deg,#ff9a9a,#ff6d6d);box-shadow:0 3px 0 #4655c9;color:#fff;font-weight:800;font-size:17px;cursor:pointer}
+@keyframes popIn{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.burst{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;overflow:hidden}
+.burst .rays{position:absolute;width:640px;height:640px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,226,120,.42) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 0 14%,transparent 60%);mask:radial-gradient(circle,#000 0 14%,transparent 60%);animation:raysIn .5s ease-out both,raysSpin 14s linear infinite}
+.burst .glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,90,.45),rgba(255,120,150,.18) 45%,transparent 70%);animation:raysIn .5s ease-out both}
+.burst.fruit .glow{background:radial-gradient(circle,rgba(140,240,110,.45),rgba(255,170,60,.2) 45%,transparent 70%)}
+.burst.combo .glow{background:radial-gradient(circle,rgba(150,130,255,.5),rgba(40,190,255,.2) 45%,transparent 70%)}
+.burst.combo .rays{background:repeating-conic-gradient(from 0deg,rgba(170,160,255,.45) 0 7deg,transparent 7deg 20deg)}
+.confetti{position:absolute;left:50%;top:50%;width:8px;height:12px;margin:-6px 0 0 -4px;border-radius:2px;opacity:0;animation:confetti 1.6s var(--d) cubic-bezier(.12,.7,.35,1) forwards}
+@keyframes raysIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes raysSpin{to{rotate:360deg}}
+@keyframes confetti{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.5)}75%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1)}}
+.toast{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);background:rgba(10,12,40,.92);color:#fff;font-size:14px;font-weight:800;padding:10px 16px;border-radius:12px;z-index:20;white-space:nowrap}
+
+/* ---------- spec ---------- */
+.spec{flex:1 1 420px;max-width:680px;min-width:0;display:flex;flex-direction:column;color:var(--text)}
+.doc-head{display:flex;flex-direction:column;gap:14px;padding-bottom:24px}
+.eyebrow{font-family:var(--display);font-size:15px;letter-spacing:2px;color:#a66b00}
+.doc-head h2{margin:0;font-size:28px;font-weight:900;line-height:1.25;color:#14173a;text-wrap:balance}
+.doc-head p{margin:0;font-size:14px;line-height:1.75;color:#3a3f66;max-width:66ch}
+.doc-meta{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.doc-meta div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.doc-meta dt{font-size:12px;color:var(--muted)}
+.doc-meta dd{margin:2px 0 0;font-size:14px;font-weight:700}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{min-height:32px;padding:0 12px;border-radius:16px;background:#eef0fb;color:#1c2045;text-decoration:none;font-size:13px;font-weight:700;display:inline-flex;align-items:center}
+.toc a:hover{background:#e0e4f8}
+.sec{display:flex;flex-direction:column;gap:12px;padding-block:28px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.sec-hd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.sec h3{margin:0;font-size:19px;font-weight:900;display:flex;align-items:center;gap:10px;color:#14173a}
+.fid{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:8px;background:var(--gold);color:var(--gold-deep);font-family:var(--display);font-weight:400;font-size:15px;letter-spacing:1px}
+.sec p,.sec li{margin:0;font-size:14px;line-height:1.7;color:#3a3f66}
+.sec strong{color:#14173a}
+.spec h4{margin:6px 0 0;font-size:15px;font-weight:700;color:#14173a}
+.spec ol,.spec ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px}
+.demo{min-height:36px;padding:0 14px;border-radius:10px;border:1px solid #4f63d8;background:#4f63d8;color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+.demo:hover{background:#3f52c4}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tbl table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}
+.tbl th,.tbl td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);color:#2a2f55}
+.tbl th{color:var(--muted);font-weight:700;background:#f5f6fc}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tfoot td{font-weight:800;background:#fafbff}
+.tbl .nowrap td,.tbl .nowrap th{white-space:nowrap}
+.note{font-size:12.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:#fff3cf;color:#8a5a00}
+.callout{border-radius:12px;padding:14px 16px;background:#fff8e1;border:1px solid #f0d78a;color:#6b4a00;font-size:14px;line-height:1.8}
+.spec code{font-size:12.5px;background:#f5f6fc;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#3a2a7a}
+.live{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.live-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.live h4{margin:0}
+.chip{height:28px;padding:0 12px;border-radius:14px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;background:#eef0fb;color:var(--muted)}
+.chip i{width:8px;height:8px;border-radius:4px;background:currentColor}
+.chip[data-p="spin"]{background:#e1f0ff;color:#1d5fa8}.chip[data-p="stop"]{background:#fff3cf;color:#8a5a00}.chip[data-p="hold"]{background:#dcf7e9;color:#17734a}
+.tlx{position:relative;display:flex;flex-direction:column;gap:6px}
+.tl-row{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;font-size:12px;font-weight:700;color:var(--muted)}
+.tl-bar{position:relative;height:24px;border-radius:6px;background:#eef0fb;overflow:hidden}
+.tl-bar span{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden}
+.s-acc{background:#ffe3ea;color:#b4234a}.s-uni{background:#e1f0ff;color:#1d5fa8}.s-dec{background:#fff3cf;color:#8a5a00}.s-hold{background:#dcf7e9;color:#17734a}
+.needle{position:absolute;top:0;bottom:0;width:2px;background:#14173a;left:44px;opacity:0;pointer-events:none}
+.tl-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;padding-left:52px}
+
+/* admin mock */
+.adm{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px;display:flex;flex-direction:column;gap:12px;font-size:13px;color:#2a2f55}
+.adm h5{margin:0;font-size:13px;font-weight:900;color:#14173a}
+.adm input[type=number],.adm input[type=text]{height:32px;border:1px solid #d5d9ea;border-radius:6px;padding:0 8px;font:inherit;color:#1c2045;background:#fff;min-width:0;width:100%}
+.adm input:focus{outline:2px solid #4f63d8;outline-offset:0;border-color:#4f63d8}
+.adm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.adm-sym{display:grid;grid-template-columns:30px minmax(0,1fr) 84px;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.adm-sym .nm{font-weight:700;line-height:1.2}.adm-sym .nm small{display:block;color:var(--muted);font-weight:600;font-size:11px}
+.adm-pct{display:flex;align-items:center}.adm-pct input{border-radius:6px 0 0 6px!important}.adm-pct i{font-style:normal;height:32px;display:flex;align-items:center;padding:0 6px;border:1px solid #d5d9ea;border-left:0;border-radius:0 6px 6px 0;background:#f5f6fc;color:var(--muted)}
+.adm-sub{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-weight:600}
+.adm-sub b{color:#14173a;font-variant-numeric:tabular-nums}
+.adm-sub b.bad{color:#d23b53}
+.adm-pt{width:100%;border-collapse:collapse;min-width:480px}
+.adm-pt th,.adm-pt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.adm-pt th{font-size:12px;color:var(--muted);font-weight:700}
+.adm-pt td.num{text-align:right;font-variant-numeric:tabular-nums}
+.adm-pt input{width:72px!important}
+.adm-pt .cmb{display:flex;gap:2px;align-items:center}
+.adm-bets{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.adm-bets input{width:280px!important;max-width:100%}
+.adm-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:12px;border-top:1px solid var(--line)}
+.kpi{display:flex;flex-direction:column;gap:2px;padding:6px 12px;border-radius:8px;background:#f5f6fc;min-width:96px}
+.kpi small{font-size:11px;color:var(--muted);font-weight:700}
+.kpi b{font-size:17px;font-variant-numeric:tabular-nums;color:#14173a}
+.kpi.ok{background:#e6f7ee}.kpi.ok b{color:#17734a}
+.kpi.warn{background:#fff3cf}.kpi.warn b{color:#8a5a00}
+.kpi.bad{background:#ffe3ea}.kpi.bad b{color:#d23b53}
+.adm-msg{flex:1 1 200px;min-width:0;font-weight:600;line-height:1.5}
+.adm-msg.bad{color:#d23b53}.adm-msg.ok{color:#17734a}.adm-msg.warn{color:#8a5a00}
+.adm-btns{display:flex;gap:8px}
+.adm-save{height:34px;padding:0 18px;border:0;border-radius:8px;background:#4f63d8;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.adm-ghost{height:34px;padding:0 14px;border:1px solid #c9cde3;border-radius:8px;background:#fff;color:#3446b8;font:inherit;font-weight:700;cursor:pointer}
+.sim-out{font-variant-numeric:tabular-nums}
+
+@media (max-width:620px){.adm-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:430px){.phone{border-radius:0;box-shadow:none;max-width:none;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)))}.wrap{padding-top:0}.adm-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.burst .rays,.confetti,.pop,.reel.win{animation:none}.confetti{display:none}.feed .track{animation:none}.feed.ticker{overflow-y:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= PROTOTYPE ================= -->
+<section class="phone" id="phone" aria-label="Lucky Slots prototype">
+  <div class="hdr">
+    <div></div>
+    <div class="title-pill"><h1>LUCKY SLOTS</h1></div>
+    <button class="icon-btn" aria-label="Close"><span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2L2 10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span></button>
+  </div>
+
+  <div class="machine"><div class="machine-in">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tabSlots" aria-selected="true" aria-controls="viewSlots">SLOTS</button>
+      <button class="tab" role="tab" id="tabPay" aria-selected="false" aria-controls="viewPay">PAYTABLE</button>
+    </div>
+    <div class="stage">
+      <div class="view" id="viewSlots" role="tabpanel" aria-labelledby="tabSlots">
+        <div class="cabinet"><div class="reels" id="reels">
+          <div class="reel" id="reel0"><div class="strip"></div></div>
+          <div class="reel" id="reel1"><div class="strip"></div></div>
+          <div class="reel" id="reel2"><div class="strip"></div></div>
+          <span class="payline" aria-hidden="true"></span>
+        </div></div>
+        <div class="result" id="result" aria-live="polite">GOOD LUCK!</div>
+        <div class="betbar">
+          <button class="step" id="betDown" aria-label="Lower bet">−</button>
+          <div class="betval"><small>BET</small><b id="betVal">10</b></div>
+          <button class="step" id="betUp" aria-label="Raise bet">+</button>
+        </div>
+        <button class="spin" id="spinBtn"><b>SPIN</b><span><span id="spinCost">10</span> Points</span></button>
+      </div>
+      <div class="view" id="viewPay" role="tabpanel" aria-labelledby="tabPay" hidden>
+        <div class="pay" id="payList"></div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="bottom">
+    <div class="pts"><span>My Points</span><span><span id="myPts">10,000</span> Points</span></div>
+    <div class="subtabs" role="tablist">
+      <button class="subtab" role="tab" id="stWin" aria-selected="true">Recent Winners</button>
+      <button class="subtab" role="tab" id="stMine" aria-selected="false">My Records</button>
+    </div>
+    <div class="feed" id="feed"></div>
+  </div>
+
+  <div class="overlay" id="popLayer" hidden></div>
+  <div class="toast" id="toast" hidden></div>
+</section>
+
+<!-- ================= SPEC ================= -->
+<aside class="spec" aria-label="需求说明">
+  <header class="doc-head">
+    <span class="eyebrow">LUCKY SLOTS · V1</span>
+    <h2>Lucky Slots 虚拟积分老虎机 V1 PRD</h2>
+    <p>第一版只做最简单的 3 轴老虎机：每个转轴显示 1 个符号，只判断一条中线，用积分下注、按倍数派彩。共 6 种符号、8 档中奖组合，目标 RTP 97%、中奖率约 26.5%。积分扣费、概率配置、防重复点击、动画节奏、中奖弹窗、记录体系和最近中奖滚动沿用 Mystery Blind Box 的规则。左侧原型可直接操作，每节的按钮会把原型切到对应状态。</p>
+    <dl class="doc-meta">
+      <div><dt>目标 RTP</dt><dd>97%（实际 96.95%）</dd></div>
+      <div><dt>中奖率</dt><dd>26.47%（约 1/3.8）</dd></div>
+      <div><dt>最高赔率</dt><dd>120×（约 1/1953）</dd></div>
+      <div><dt>货币</dt><dd>积分（Points）</dd></div>
+    </dl>
+    <nav class="toc" aria-label="目录">
+      <a href="#SCOPE">范围</a><a href="#M1">M1 数学模型</a><a href="#ADM">后台示意</a><a href="#A1">A1 符号概率</a><a href="#A2">A2 赔率与 RTP</a><a href="#A3">A3 下注档位</a><a href="#F1">F1 老虎机主页</a><a href="#F2">F2 转轴动画</a><a href="#F3">F3 中奖弹窗</a><a href="#F4">F4 赔率表</a><a href="#F5">F5 底部列表</a><a href="#A4">A4 旋转记录</a><a href="#R1">R1 前台记录</a>
+    </nav>
+  </header>
+
+  <section class="sec" id="SCOPE">
+    <div class="sec-hd"><h3><span class="fid">范围</span>V1 做什么、不做什么</h3></div>
+    <div class="tbl"><table>
+      <thead><tr><th>V1 包含</th><th>V1 不包含（后续版本）</th></tr></thead>
+      <tbody>
+        <tr><td>3 个转轴，每轴显示 1 个符号，只判断中线</td><td>Wild、Scatter</td></tr>
+        <tr><td>6 种符号，每轴独立按权重随机</td><td>免费游戏（Free Spins）</td></tr>
+        <tr><td>三连 6 档 + 混合组合 2 档（水果拼盘、幸运组合）</td><td>累积奖池（Jackpot）</td></tr>
+        <tr><td>下注档位选择</td><td>多线、自动旋转、快速停止</td></tr>
+        <tr><td>后台概率、赔率配置，RTP 自动校验</td><td>两连（左起两个相同）</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><strong>结果以服务端为准。</strong>每次旋转由服务端完成扣费、随机抽取三个转轴的结果、计算派彩并入账，然后把结果返回前端。前端只负责播放动画、展示结果，不参与任何随机或计算。</div>
+  </section>
+
+  <section class="sec" id="M1">
+    <div class="sec-hd"><h3><span class="fid">M1</span>数学模型</h3></div>
+    <h4>a. 符号与每轴概率（三个转轴相同）</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>符号</th><th>分组</th><th class="num">第 1 轴</th><th class="num">第 2 轴</th><th class="num">第 3 轴</th></tr></thead>
+      <tbody id="mSymRows"></tbody>
+      <tfoot><tr><td>合计</td><td>水果 57% · 高级 43%</td><td class="num">100%</td><td class="num">100%</td><td class="num">100%</td></tr></tfoot>
+    </table></div>
+    <h4>b. 中奖判定</h4>
+    <ol>
+      <li><strong>三连</strong>：三个转轴符号完全相同，按该符号的三连赔率派彩。</li>
+      <li><strong>水果拼盘（Fruit Platter）</strong>：三个符号都属于水果组（樱桃、柠檬、橙子）但不全相同。</li>
+      <li><strong>幸运组合（Lucky Combo）</strong>：三个符号都属于高级组（铃铛、BAR、7）但不全相同。</li>
+      <li>以上都不满足即未中奖。每次旋转只命中一档，不叠加。</li>
+      <li><strong>派彩 = 下注额 × 赔率</strong>。派彩包含本金，例如下注 10、赔率 2× 时返还 20 积分，本次净赢 10。</li>
+    </ol>
+    <h4>c. 赔率表</h4>
+    <div class="tbl"><table class="nowrap">
+      <thead><tr><th>中奖组合</th><th>组成</th><th class="num">出现概率</th><th class="num">出现频率</th><th class="num">赔率</th><th class="num">RTP 贡献</th></tr></thead>
+      <tbody id="mPayRows"></tbody>
+      <tfoot><tr><td>合计</td><td></td><td class="num" id="mHit"></td><td class="num" id="mHitF"></td><td></td><td class="num" id="mRtp"></td></tr></tfoot>
+    </table></div>
+    <h4>d. 计算公式</h4>
+    <ol>
+      <li>三连出现概率 = 每轴概率³，例如樱桃 = 0.30³ = 2.70%。</li>
+      <li>水果拼盘 = (樱桃 + 柠檬 + 橙子)³ − 三种水果的三连概率之和 = 0.57³ − 3.29% = 15.23%。</li>
+      <li>幸运组合 = (铃铛 + BAR + 7)³ − 三种高级符号的三连概率之和 = 0.43³ − 1.34% = 6.62%。</li>
+      <li>RTP = Σ（出现概率 × 赔率），中奖率 = Σ 出现概率。</li>
+    </ol>
+    <h4>e. 上线验收</h4>
+    <ol>
+      <li>服务端随机算法用 <strong>1,000 万次</strong>旋转做模拟，实际 RTP 与理论值偏差不超过 <strong>±0.5%</strong>，每档组合的出现频率与理论值偏差不超过 ±5%（相对值）。</li>
+      <li>后台修改配置后，用新配置重新跑一次模拟再上线。</li>
+    </ol>
+    <div class="live">
+      <div class="live-top"><h4>浏览器内快速模拟</h4><button class="demo" id="simBtn">跑 100 万次</button></div>
+      <p class="note sim-out" id="simOut">按当前配置在浏览器里模拟，仅供直观参考，正式验收以服务端模拟为准。</p>
+    </div>
+  </section>
+
+  <section class="sec" id="ADM">
+    <div class="sec-hd"><h3><span class="fid">示意</span>后台配置交互</h3></div>
+    <p class="note">可直接操作：修改每轴概率、赔率和下注档位，下方实时显示概率合计、RTP 和中奖率。点「保存」后，左侧原型的概率、赔率表和下注档位同步更新。</p>
+    <div class="adm" id="adm">
+      <h5>符号与单轴概率</h5>
+      <div class="adm-grid" id="admSyms"></div>
+      <div class="adm-sub"><span>水果组合计 <b id="admF">57%</b></span><span>高级组合计 <b id="admG">43%</b></span><span>概率合计 <b id="admSum">100%</b></span></div>
+      <h5>赔率</h5>
+      <div class="tbl" style="border:0;border-radius:0"><table class="adm-pt">
+        <thead><tr><th>中奖组合</th><th class="num">出现概率</th><th>赔率</th><th class="num">RTP 贡献</th></tr></thead>
+        <tbody id="admPay"></tbody>
+      </table></div>
+      <h5>下注档位</h5>
+      <div class="adm-bets"><input type="text" id="admBets" value="10, 20, 50, 100, 200" aria-label="下注档位"><span class="note">正整数，用逗号分隔，1–6 档，从小到大</span></div>
+      <div class="adm-foot">
+        <div class="kpi" id="kRtp"><small>RTP</small><b id="admRtp">96.95%</b></div>
+        <div class="kpi" id="kHit"><small>中奖率</small><b id="admHit">26.47%</b></div>
+        <span class="adm-msg" id="admMsg" role="status"></span>
+        <div class="adm-btns"><button class="adm-ghost" id="admReset">恢复默认</button><button class="adm-save" id="admSave">保存</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="A1">
+    <div class="sec-hd"><h3><span class="fid">A1</span>管理后台 · 符号与概率配置</h3></div>
+    <p>入口：积分商城 › 游戏管理 › Lucky Slots › 概率配置。沿用盲盒奖品配置的校验方式。</p>
+    <ol>
+      <li>V1 固定 <strong>6 种符号</strong>，不可增删。每个符号配置：名称、图片、分组（水果 / 高级）、单轴概率（%）。</li>
+      <li>三个转轴<strong>共用一套概率</strong>，V1 不支持每轴单独配置。</li>
+      <li>单轴概率填写 0.01–99.99，最多两位小数。</li>
+      <li>列表底部实时显示「概率合计」和各分组合计。合计<strong>必须等于 100%</strong> 才能保存；不等于时合计变红，并提示“单轴概率合计需等于 100%，当前为 X%”。</li>
+      <li>分组决定混合组合的判定，修改分组后 RTP 会实时重新计算。</li>
+    </ol>
+  </section>
+
+  <section class="sec" id="A2">
+    <div class="sec-hd"><h3><span class="fid">A2</span>管理后台 · 赔率配置与 RTP 校验</h3></div>
+    <ol>
+      <li>8 档中奖组合固定，每档配置<strong>赔率</strong>（正整数倍）。</li>
+      <li>系统根据概率和赔率实时计算并显示每档的<strong>出现概率、RTP 贡献</strong>，以及合计的 <strong>RTP</strong> 和<strong>中奖率</strong>。</li>
+      <li>RTP 校验规则：</li>
+    </ol>
+    <div class="tbl"><table>
+      <thead><tr><th>RTP 区间</th><th>显示</th><th>保存</th></tr></thead>
+      <tbody>
+        <tr><td>96%–98%（97% ±1%）</td><td>绿色</td><td>直接保存</td></tr>
+        <tr><td>低于 96%，或在 98%–100% 之间</td><td>黄色，提示“RTP 偏离目标 97% 超过 1%”</td><td>可保存，需二次确认</td></tr>
+        <tr><td>≥ 100%</td><td>红色，提示“RTP 不能达到或超过 100%”</td><td>禁止保存</td></tr>
+      </tbody>
+    </table></div>
+    <ol start="4">
+      <li>目标 RTP 和偏离阈值（默认 97%、±1%）作为系统参数，后续可调整。</li>
+      <li>保存后生成新的<strong>配置版本号</strong>，只对之后的旋转生效。每条旋转记录都保存当时的配置版本，后续修改不影响历史记录。</li>
+    </ol>
+  </section>
+
+  <section class="sec" id="A3">
+    <div class="sec-hd"><h3><span class="fid">A3</span>管理后台 · 下注档位配置</h3></div>
+    <ol>
+      <li>盲盒是固定价格，老虎机改为<strong>档位下注</strong>：配置 1–6 个档位，正整数，从小到大，不可重复。默认 10 / 20 / 50 / 100 / 200 积分。</li>
+      <li>前台默认选中<strong>最低档</strong>；用户在本次会话里切换过档位后，再次进入保持上次的选择。</li>
+      <li>V1 不做下注折扣。</li>
+      <li>修改档位后，若用户上次的选择已不存在，回到最低档。</li>
+    </ol>
+  </section>
+
+  <section class="sec" id="F1">
+    <div class="sec-hd"><h3><span class="fid">F1</span>老虎机主页（SLOTS）</h3><button class="demo" data-demo="home">在原型中查看</button></div>
+    <div class="tbl"><table>
+      <thead><tr><th>区域</th><th>元素</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>标题栏</td><td>LUCKY SLOTS · 关闭</td><td>标题居中，关闭在右上角</td></tr>
+        <tr><td>顶部 Tab</td><td>SLOTS / PAYTABLE</td><td>默认 SLOTS；切换只换中间内容区，外框与底部不动</td></tr>
+        <tr><td>转轴区</td><td>3 个转轴 + 中线</td><td>每轴只显示 1 个符号，红色中线表示判定线。首次进入随机显示三个不构成中奖的符号</td></tr>
+        <tr><td>结果栏</td><td>文字提示</td><td>待旋转：GOOD LUCK!；中奖：WIN +N（金底）；未中奖：NO WIN · TRY AGAIN</td></tr>
+        <tr><td>下注栏</td><td>− BET +</td><td>在后台档位间切换，到最低或最高档时对应按钮置灰</td></tr>
+        <tr><td>旋转按钮</td><td>SPIN · N Points</td><td>按钮内显示本次扣费（= 当前下注额）</td></tr>
+        <tr><td>底部区</td><td>My Points / 列表</td><td>见 F5</td></tr>
+      </tbody>
+    </table></div>
+    <ol>
+      <li><strong>点击 SPIN 即扣积分</strong>。积分不足时按钮仍可点，toast 提示 “Not enough points”，不扣分、不播动画。<button class="demo" data-demo="poor" style="margin-left:6px">演示积分不足</button></li>
+      <li><strong>防重复点击</strong>：从点击 SPIN 到本次结果结束（未中奖时为转轴全部停下，中奖时为弹窗关闭），SPIN、下注 ±、顶部 Tab 全部禁用。</li>
+      <li>派彩在弹窗出现时入账，My Points 同步刷新。</li>
+    </ol>
+  </section>
+
+  <section class="sec" id="F2">
+    <div class="sec-hd"><h3><span class="fid">F2</span>转轴动画</h3>
+      <div class="demo-row"><button class="demo" data-demo="spin">试一次</button></div>
+    </div>
+    <div class="live" aria-live="polite">
+      <div class="live-top"><h4>动效时间轴</h4><span class="chip" id="phase" data-p="idle"><i></i><span id="phaseTxt">待旋转</span></span></div>
+      <div class="tlx" id="tlx">
+        <div class="tl-row"><span>第 1 轴</span><div class="tl-bar"><span class="s-acc" style="left:0;width:8%">加速</span><span class="s-uni" style="left:8%;width:24%">匀速</span><span class="s-dec" style="left:32%;width:16%">减速</span></div></div>
+        <div class="tl-row"><span>第 2 轴</span><div class="tl-bar"><span class="s-acc" style="left:0;width:8%">加速</span><span class="s-uni" style="left:8%;width:40%">匀速</span><span class="s-dec" style="left:48%;width:16%">减速</span></div></div>
+        <div class="tl-row"><span>第 3 轴</span><div class="tl-bar"><span class="s-acc" style="left:0;width:8%">加速</span><span class="s-uni" style="left:8%;width:56%">匀速</span><span class="s-dec" style="left:64%;width:16%">减速</span><span class="s-hold" style="left:80%;width:20%">停留 1s</span></div></div>
+        <span class="needle" id="needle"></span>
+      </div>
+      <div class="tl-scale"><span>0s</span><span>2.4s</span><span>3.2s</span><span>4.0s</span><span>5.0s 弹窗</span></div>
+    </div>
+    <ol>
+      <li>沿用盲盒「快速 → 匀速 → 减速」的节奏，总时长 <strong>4 秒</strong>。</li>
+      <li>三个转轴<strong>同时起转</strong>，从左到右<strong>依次停下</strong>：第 1 轴 2.4s、第 2 轴 3.2s、第 3 轴 4.0s。</li>
+      <li>每轴前 0.4s 加速，最后 0.8s 减速停到结果符号上，停稳时轻微回弹。</li>
+      <li>三轴停稳后：<strong>中奖</strong>时三个转轴同时金色闪烁 1 秒，然后出现中奖弹窗；<strong>未中奖</strong>时结果栏显示 NO WIN，不弹窗，按钮立即恢复可点。</li>
+      <li>转动过程中显示的符号只用于视觉效果，和结果无关；最终停下的符号必须与服务端返回的结果一致。</li>
+    </ol>
+  </section>
+
+  <section class="sec" id="F3">
+    <div class="sec-hd"><h3><span class="fid">F3</span>中奖弹窗</h3>
+      <div class="demo-row"><button class="demo" data-demo="fruit">水果拼盘</button><button class="demo" data-demo="combo">幸运组合</button><button class="demo" data-demo="cherry">樱桃三连</button><button class="demo" data-demo="seven">7 三连（BIG WIN）</button><button class="demo" data-demo="lose">未中奖</button></div>
+    </div>
+    <ol>
+      <li>弹窗内容：标题、本次三个符号、组合名称、赔率（×N）、派彩（+N Points）、Confirm 按钮。</li>
+      <li>沿用盲盒弹窗的氛围特效：背后暖金色光晕 + 缓慢旋转的放射光芒，弹出瞬间彩纸喷散约 1.5 秒。</li>
+      <li>按组合区分样式：</li>
+    </ol>
+    <div class="tbl"><table>
+      <thead><tr><th>类型</th><th>适用组合</th><th>标题</th><th>样式</th></tr></thead>
+      <tbody>
+        <tr><td>水果拼盘</td><td>任意三个水果（不全相同）</td><td>FRUIT PLATTER!</td><td>绿-橙渐变边框，果绿色光晕</td></tr>
+        <tr><td>幸运组合</td><td>任意三个高级（不全相同）</td><td>LUCKY COMBO!</td><td>紫-蓝渐变边框，紫色放射光</td></tr>
+        <tr><td>普通中奖</td><td>赔率 &lt; 30× 的三连</td><td>YOU WIN!</td><td>与盲盒弹窗一致</td></tr>
+        <tr><td>大奖</td><td>赔率 ≥ 30× 的三连（BAR、橙子、7）</td><td>BIG WIN!</td><td>金色边框加强光晕，标题放大，彩纸数量加倍</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">大奖门槛 30× 跟随后台赔率：后台修改赔率后，按新赔率判断是否属于大奖。</p>
+  </section>
+
+  <section class="sec" id="F4">
+    <div class="sec-hd"><h3><span class="fid">F4</span>赔率表（PAYTABLE）</h3><button class="demo" data-demo="pay">在原型中查看</button></div>
+    <ol>
+      <li>与 SLOTS 并列为顶部 Tab，旋转过程中不可切换。</li>
+      <li>列出 8 档中奖组合，每行显示：组合图示、组合名称、赔率。<strong>按赔率从高到低</strong>排序，不按符号分组，避免出现“橙子是水果却比铃铛赔得多”的误解。</li>
+      <li>两档混合组合在组合图示处显示「ANY 3 FRUITS」「ANY 3 HIGH」，并标注分组成员。</li>
+      <li>只显示赔率，不显示出现概率，与盲盒 All Prizes 一致。如当地监管要求公示 RTP，再在页脚增加 RTP 说明。</li>
+      <li>内容区高度与转轴区一致，超出时在区域内滚动。</li>
+    </ol>
+  </section>
+
+  <section class="sec" id="F5">
+    <div class="sec-hd"><h3><span class="fid">F5</span>底部 · Recent Winners / My Records</h3></div>
+    <div class="tbl"><table>
+      <thead><tr><th>列表</th><th>每行内容</th><th>规则</th></tr></thead>
+      <tbody>
+        <tr><td>Recent Winners</td><td>三个符号缩略图 · 中奖用户（脱敏，如 OKBet****88）· +派彩</td><td>只展示赔率 <strong>≥ 8×</strong> 的中奖，避免被 2×、3× 小奖刷屏 <span class="tag">建议</span>。超过 3 条时自动向上滚动，约 3 秒一条，按住或悬停暂停</td></tr>
+        <tr><td>My Records</td><td>三个符号缩略图 · 时间（YYYY.MM.DD HH:mm:ss）· 下注 / 派彩</td><td>每次旋转一行，未中奖也记录；中奖显示 +N（金色），未中奖显示 −下注额。区域内滚动，新记录插入顶部</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="sec" id="A4">
+    <div class="sec-hd"><h3><span class="fid">A4</span>管理后台 · 老虎机旋转记录</h3></div>
+    <p>入口：积分商城 › 游戏记录 › Lucky Slots 旋转记录。一次旋转一行。</p>
+    <div class="tbl"><table class="nowrap">
+      <thead><tr><th>订单号</th><th>会员名</th><th>创建时间</th><th>币种</th><th class="num">下注额</th><th>转轴结果</th><th>中奖组合</th><th class="num">赔率</th><th class="num">派彩</th><th class="num">净输赢</th><th>配置版本</th></tr></thead>
+      <tbody>
+        <tr><td>SL20261214001</td><td>okbet_88</td><td>2026-12-14 14:21:35</td><td>PHP</td><td class="num">10</td><td>樱桃 / 柠檬 / 橙子</td><td>水果拼盘</td><td class="num">2×</td><td class="num">20</td><td class="num">+10</td><td>v3</td></tr>
+        <tr><td>SL20261214002</td><td>okbet_88</td><td>2026-12-14 14:21:41</td><td>PHP</td><td class="num">10</td><td>樱桃 / 铃铛 / 7</td><td>未中奖</td><td class="num">—</td><td class="num">0</td><td class="num">−10</td><td>v3</td></tr>
+        <tr><td>SL20261214003</td><td>okbet_88</td><td>2026-12-14 14:22:03</td><td>PHP</td><td class="num">50</td><td>7 / 7 / 7</td><td>7 三连</td><td class="num">120×</td><td class="num">6,000</td><td class="num">+5,950</td><td>v3</td></tr>
+      </tbody>
+    </table></div>
+    <ol>
+      <li>下注额、赔率、派彩按旋转当时的数值记录，后台之后修改档位或赔率，不影响已有记录。</li>
+      <li>筛选：会员名、时间范围、中奖组合、配置版本。</li>
+      <li>汇总行显示筛选范围内的总下注、总派彩和<strong>实际 RTP</strong>（总派彩 ÷ 总下注），用于监控线上表现是否偏离配置。</li>
+    </ol>
+    <p class="note">表格为示例数据。</p>
+  </section>
+
+  <section class="sec" id="R1">
+    <div class="sec-hd"><h3><span class="fid">R1</span>前台 · 积分记录</h3></div>
+    <ol>
+      <li>前台兑换记录新增 <strong>Slots</strong> 分类，在 ALL 和 Slots 下都能看到。</li>
+      <li>每次旋转生成 1 条记录：时间、三个符号、下注额、派彩、状态（Completed）。</li>
+      <li>中奖记录显示派彩 +N；未中奖记录显示 −下注额。</li>
+    </ol>
+  </section>
+</aside>
+</div>
+
+<script>
+/* ================= data ================= */
+const SYMS=[
+  {k:'cherry',zh:'樱桃',en:'Cherry',g:'fruit',art:'🍒'},
+  {k:'lemon', zh:'柠檬',en:'Lemon', g:'fruit',art:'🍋'},
+  {k:'orange',zh:'橙子',en:'Orange',g:'fruit',art:'🍊'},
+  {k:'bell',  zh:'铃铛',en:'Bell',  g:'high', art:'🔔'},
+  {k:'bar',   zh:'BAR', en:'BAR',   g:'high', art:'BAR'},
+  {k:'seven', zh:'7',   en:'Seven', g:'high', art:'7'}
+];
+const SK=SYMS.map(s=>s.k), BYK=Object.fromEntries(SYMS.map(s=>[s.k,s]));
+const COMBOS=[
+  {k:'fruitMix',zh:'水果拼盘',en:'FRUIT PLATTER',desc:'任意三个水果（不全相同）'},
+  {k:'highMix', zh:'幸运组合',en:'LUCKY COMBO',  desc:'任意三个高级（不全相同）'},
+  {k:'cherry3',zh:'樱桃三连',en:'CHERRY ×3',sym:'cherry'},
+  {k:'bell3',  zh:'铃铛三连',en:'BELL ×3',  sym:'bell'},
+  {k:'lemon3', zh:'柠檬三连',en:'LEMON ×3', sym:'lemon'},
+  {k:'bar3',   zh:'BAR 三连',en:'BAR ×3',   sym:'bar'},
+  {k:'orange3',zh:'橙子三连',en:'ORANGE ×3',sym:'orange'},
+  {k:'seven3', zh:'7 三连',  en:'SEVEN ×3', sym:'seven'}
+];
+const DEFAULT={p:{cherry:30,lemon:17,orange:10,bell:22,bar:13,seven:8},m:{fruitMix:2,highMix:3,cherry3:5,bell3:8,lemon3:12,bar3:30,orange3:60,seven3:120},bets:[10,20,50,100,200]};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let CFG=clone(DEFAULT);
+const BIG=30, FEED_MIN=8, TARGET=97, TOL=1;
+
+/* ================= helpers ================= */
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const pct=(x,d=2)=>(x*100).toFixed(d)+'%';
+const freq=x=>x>0?'约 1/'+(1/x<10?(1/x).toFixed(1):Math.round(1/x)):'—';
+function symHTML(k,size){const s=BYK[k];const cls='sym'+(size?' '+size:'')+(k==='bar'?' bar':'')+(k==='seven'?' seven':'');return `<span class="${cls}" aria-label="${s.en}">${s.art}</span>`;}
+function calc(cfg){
+  const p={};SK.forEach(k=>p[k]=(+cfg.p[k]||0)/100);
+  const fr=SK.filter(k=>BYK[k].g==='fruit'),hi=SK.filter(k=>BYK[k].g==='high');
+  const F=fr.reduce((a,k)=>a+p[k],0),G=hi.reduce((a,k)=>a+p[k],0);
+  const prob={fruitMix:F**3-fr.reduce((a,k)=>a+p[k]**3,0),highMix:G**3-hi.reduce((a,k)=>a+p[k]**3,0)};
+  COMBOS.forEach(c=>{if(c.sym)prob[c.k]=p[c.sym]**3});
+  let hit=0,rtp=0;const rows=COMBOS.map(c=>{const pr=prob[c.k],m=+cfg.m[c.k]||0;hit+=pr;rtp+=pr*m;return{...c,prob:pr,m,contrib:pr*m}});
+  const sum=SK.reduce((a,k)=>a+(+cfg.p[k]||0),0);
+  return{rows,hit,rtp,F,G,sum};
+}
+function evaluate(r){
+  if(r[0]===r[1]&&r[1]===r[2])return COMBOS.find(c=>c.sym===r[0]);
+  const g=r.map(k=>BYK[k].g);
+  if(g.every(x=>x==='fruit'))return COMBOS[0];
+  if(g.every(x=>x==='high'))return COMBOS[1];
+  return null;
+}
+function makePicker(cfg){const cum=[];let t=0;SK.forEach(k=>{t+=+cfg.p[k]||0;cum.push(t)});return()=>{const x=Math.random()*t;for(let i=0;i<cum.length;i++)if(x<cum[i])return SK[i];return SK[SK.length-1]}}
+let pick=makePicker(CFG);
+
+/* ================= spec tables ================= */
+function renderSpecTables(){
+  const c=calc(CFG);
+  $('mSymRows').innerHTML=SYMS.map(s=>`<tr><td><span style="display:inline-flex;align-items:center;gap:8px">${symHTML(s.k,'sm')}${s.zh}</span></td><td>${s.g==='fruit'?'水果':'高级'}</td>${[0,1,2].map(()=>`<td class="num">${CFG.p[s.k]}%</td>`).join('')}</tr>`).join('');
+  $('mPayRows').innerHTML=c.rows.map(r=>`<tr><td><strong>${r.zh}</strong></td><td>${r.desc||(BYK[r.sym].zh+' × 3')}</td><td class="num">${pct(r.prob)}</td><td class="num">${freq(r.prob)}</td><td class="num">${r.m}×</td><td class="num">${pct(r.contrib)}</td></tr>`).join('');
+  $('mHit').textContent=pct(c.hit);$('mHitF').textContent=freq(c.hit);$('mRtp').textContent=pct(c.rtp);
+}
+
+/* ================= paytable (prototype) ================= */
+function renderPay(){
+  const c=calc(CFG);const rows=[...c.rows].sort((a,b)=>b.m-a.m);
+  $('payList').innerHTML=rows.map((r,i)=>{
+    let combo,cls='prow';
+    if(r.k==='fruitMix'){combo=`<span class="grp">ANY 3 FRUITS</span>`;cls+=' mix'}
+    else if(r.k==='highMix'){combo=`<span class="grp">ANY 3 HIGH</span>`;cls+=' mix'}
+    else combo=symHTML(r.sym,'sm').repeat(3);
+    if(i===0)cls+=' top';
+    const sub=r.k==='fruitMix'?'🍒 🍋 🍊 mixed':r.k==='highMix'?'🔔 BAR 7 mixed':'';
+    return `<div class="${cls}"><span class="combo">${combo}</span><span class="nm">${r.en}${sub?`<small>${sub}</small>`:''}</span><span class="mul">×${r.m}</span></div>`;
+  }).join('')+`<div class="pay-note">Payout = Bet × Multiplier · One center line · Highest win only</div>`;
+}
+
+/* ================= reels ================= */
+const CELL=112;
+const reels=[0,1,2].map(i=>$('reel'+i).querySelector('.strip'));
+let current=['cherry','bell','lemon'];
+function setStatic(){reels.forEach((s,i)=>{s.getAnimations().forEach(a=>a.cancel());s.style.transform='translateY(0)';s.innerHTML=`<div class="cell">${symHTML(current[i])}</div>`})}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STOPS=reduce?[600,800,1000]:[2400,3200,4000];
+function animateReels(result){
+  return Promise.all(reels.map((s,i)=>{
+    const n=(reduce?6:18)+i*(reduce?2:6);
+    const seq=[current[i]];for(let j=0;j<n;j++)seq.push(SK[Math.floor(Math.random()*SK.length)]);seq.push(result[i]);
+    s.innerHTML=seq.map(k=>`<div class="cell">${symHTML(k)}</div>`).join('');
+    const end=-(seq.length-1)*CELL;
+    const d=STOPS[i];
+    const a=s.animate([
+      {transform:'translateY(0)',offset:0,easing:'cubic-bezier(.5,0,1,1)'},
+      {transform:`translateY(${end*0.06}px)`,offset:400/d,easing:'linear'},
+      {transform:`translateY(${end*0.78}px)`,offset:(d-800)/d,easing:'cubic-bezier(.2,.6,.35,1)'},
+      {transform:`translateY(${end-10}px)`,offset:0.95,easing:'ease-out'},
+      {transform:`translateY(${end}px)`,offset:1}
+    ],{duration:d,fill:'forwards'});
+    return a.finished.then(()=>{s.getAnimations().forEach(x=>x.cancel());s.innerHTML=`<div class="cell">${symHTML(result[i])}</div>`;s.style.transform='translateY(0)';});
+  })).then(()=>{current=result.slice()});
+}
+
+/* ================= state ================= */
+let points=10000,betIdx=0,busy=false;
+const myRecs=[];
+const winners=[
+  {u:'OKBet****88',r:['seven','seven','seven'],pay:6000},
+  {u:'jun****21',r:['orange','orange','orange'],pay:1200},
+  {u:'mar****07',r:['bar','bar','bar'],pay:300},
+  {u:'OKBet****45',r:['lemon','lemon','lemon'],pay:240},
+  {u:'ali****99',r:['bell','bell','bell'],pay:160},
+  {u:'rey****13',r:['orange','orange','orange'],pay:600}
+];
+function bet(){return CFG.bets[Math.min(betIdx,CFG.bets.length-1)]}
+function refreshBet(){
+  betIdx=Math.min(betIdx,CFG.bets.length-1);
+  $('betVal').textContent=fmt(bet());$('spinCost').textContent=fmt(bet());
+  $('betDown').disabled=busy||betIdx===0;$('betUp').disabled=busy||betIdx===CFG.bets.length-1;
+}
+function setPts(){$('myPts').textContent=fmt(points)}
+function setBusy(b){busy=b;$('spinBtn').disabled=b;$('tabSlots').disabled=b;$('tabPay').disabled=b;refreshBet()}
+function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,1600)}
+function setResult(t,win){const r=$('result');r.textContent=t;r.classList.toggle('win',!!win)}
+
+/* timeline needle */
+let needleRaf;
+function phase(p,t){$('phase').dataset.p=p;$('phaseTxt').textContent=t}
+function runNeedle(total){
+  const nd=$('needle'),box=$('tlx');cancelAnimationFrame(needleRaf);const t0=performance.now();nd.style.opacity=1;
+  const step=now=>{const e=now-t0;const w=box.clientWidth-52;nd.style.left=(52+Math.min(e/5000,1)*w)+'px';if(e<total)needleRaf=requestAnimationFrame(step);else nd.style.opacity=0};
+  needleRaf=requestAnimationFrame(step);
+}
+
+/* ================= spin ================= */
+function forced(kind){
+  const sh=a=>a.sort(()=>Math.random()-.5);
+  switch(kind){
+    case 'fruit':return sh(['cherry','lemon','orange']);
+    case 'combo':return sh(['bell','bar','seven']);
+    case 'cherry':return ['cherry','cherry','cherry'];
+    case 'seven':return ['seven','seven','seven'];
+    case 'lose':return ['cherry','bell','lemon'];
+  }
+  return null;
+}
+function spin(kind){
+  if(busy)return;
+  selectTab('slots');
+  const b=bet();
+  if(points<b){toast('Not enough points');return}
+  setBusy(true);
+  points-=b;setPts();
+  const result=forced(kind)||[pick(),pick(),pick()];
+  const combo=evaluate(result);
+  setResult('SPINNING...');
+  document.querySelectorAll('.reel').forEach(r=>r.classList.remove('win'));
+  phase('spin','转动中');runNeedle(combo?5000:4000);
+  setTimeout(()=>phase('stop','依次停下'),reduce?0:2400);
+  animateReels(result).then(()=>{
+    const m=combo?CFG.m[combo.k]:0,pay=b*m;
+    myRecs.unshift({r:result,bet:b,pay,t:new Date()});
+    if(!combo){setResult('NO WIN · TRY AGAIN');phase('idle','未中奖 · 已恢复');setBusy(false);if(feedMode==='mine')renderFeed();return}
+    phase('hold','中奖闪烁 1s');
+    document.querySelectorAll('.reel').forEach(r=>r.classList.add('win'));
+    setResult('WIN +'+fmt(pay),true);
+    setTimeout(()=>{points+=pay;setPts();showPop(result,combo,m,pay);if(m>=FEED_MIN){winners.unshift({u:'You',r:result,pay});}renderFeed();},reduce?200:1000);
+  });
+}
+
+/* ================= popup ================= */
+function confettiHTML(n){const cols=['#ffd23f','#ff6b8b','#4fd1ff','#7be36b','#b28bff','#ffffff'];let h='';for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,r=120+Math.random()*160;h+=`<span class="confetti" style="background:${cols[i%cols.length]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;--r:${Math.random()*720-360}deg;--d:${Math.random()*.15}s"></span>`}return h}
+function showPop(result,combo,m,pay){
+  let type='',title='YOU WIN!';
+  if(combo.k==='fruitMix'){type='fruit';title='FRUIT PLATTER!'}
+  else if(combo.k==='highMix'){type='combo';title='LUCKY COMBO!'}
+  else if(m>=BIG){type='big';title='BIG WIN!'}
+  const L=$('popLayer');
+  L.innerHTML=`<div class="burst ${type}"><div class="glow"></div><div class="rays"></div>${confettiHTML(type==='big'?56:28)}</div>
+  <div class="pop ${type}" role="dialog" aria-modal="true" aria-labelledby="popT"><div class="frame"><div class="card">
+    <div class="pop-title" id="popT">${title}</div>
+    <div class="pop-sub">${combo.k==='fruitMix'?'ANY 3 FRUITS':combo.k==='highMix'?'ANY 3 HIGH':combo.en}</div>
+    <div class="pop-syms">${result.map(k=>symHTML(k,'md')).join('')}</div>
+    <div class="pop-mul">Bet ${fmt(pay/m)} × ${m}</div>
+    <div class="pop-pay">+${fmt(pay)} Points</div>
+    <button class="confirm" id="popOk">Confirm</button>
+  </div></div></div>`;
+  L.hidden=false;$('popOk').focus();
+  $('popOk').onclick=()=>{L.hidden=true;L.innerHTML='';document.querySelectorAll('.reel').forEach(r=>r.classList.remove('win'));setResult('GOOD LUCK!');phase('idle','待旋转');setBusy(false);$('spinBtn').focus()};
+}
+
+/* ================= feed ================= */
+let feedMode='win';
+function pad(n){return String(n).padStart(2,'0')}
+function ts(d){return `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`}
+function renderFeed(){
+  const f=$('feed');
+  if(feedMode==='win'){
+    const rows=winners.slice(0,12).map(w=>`<span class="fc">${w.r.map(k=>symHTML(k,'sm')).join('')}</span><span class="fn">${w.u}</span><span class="fr plus">+${fmt(w.pay)}</span>`);
+    if(rows.length>3){const dup=[...rows,...rows];f.className='feed ticker';f.innerHTML=`<div class="track" style="animation-duration:${rows.length*3}s">${dup.map((r,i)=>`<div class="row${i%2?' odd':''}">${r}</div>`).join('')}</div>`}
+    else{f.className='feed';f.innerHTML=rows.map((r,i)=>`<div class="row${i%2?' odd':''}">${r}</div>`).join('')}
+  }else{
+    f.className='feed';
+    f.innerHTML=myRecs.length?myRecs.map((r,i)=>`<div class="row${i%2?' odd':''}"><span class="fc">${r.r.map(k=>symHTML(k,'sm')).join('')}</span><span class="fn">${ts(r.t)}</span><span class="fr ${r.pay?'plus':''}">${r.pay?'+'+fmt(r.pay):'−'+fmt(r.bet)}</span></div>`).join(''):'<div class="empty">No spins yet</div>';
+  }
+}
+$('stWin').onclick=()=>{feedMode='win';$('stWin').setAttribute('aria-selected','true');$('stMine').setAttribute('aria-selected','false');renderFeed()};
+$('stMine').onclick=()=>{feedMode='mine';$('stMine').setAttribute('aria-selected','true');$('stWin').setAttribute('aria-selected','false');renderFeed()};
+
+/* ================= tabs & controls ================= */
+function selectTab(t){if(busy)return;const s=t==='slots';$('tabSlots').setAttribute('aria-selected',s);$('tabPay').setAttribute('aria-selected',!s);$('viewSlots').hidden=!s;$('viewPay').hidden=s}
+$('tabSlots').onclick=()=>selectTab('slots');$('tabPay').onclick=()=>selectTab('pay');
+$('betDown').onclick=()=>{if(betIdx>0){betIdx--;refreshBet()}};
+$('betUp').onclick=()=>{if(betIdx<CFG.bets.length-1){betIdx++;refreshBet()}};
+$('spinBtn').onclick=()=>spin();
+document.querySelectorAll('.demo[data-demo]').forEach(b=>b.onclick=()=>{
+  const d=b.dataset.demo;
+  if(d==='home'){selectTab('slots');return}
+  if(d==='pay'){selectTab('pay');return}
+  if(d==='poor'){if(busy)return;selectTab('slots');const keep=points;points=Math.min(points,bet()-1);setPts();spin();setTimeout(()=>{points=keep;setPts()},1700);return}
+  spin(d==='spin'?null:d);
+});
+
+/* ================= admin mock ================= */
+let draft=clone(CFG);
+function renderAdmin(){
+  $('admSyms').innerHTML=SYMS.map(s=>`<label class="adm-sym">${symHTML(s.k,'sm')}<span class="nm">${s.zh}<small>${s.g==='fruit'?'水果组':'高级组'}</small></span><span class="adm-pct"><input type="number" min="0" max="100" step="1" data-p="${s.k}" value="${draft.p[s.k]}" aria-label="${s.zh} 单轴概率"><i>%</i></span></label>`).join('');
+  $('admPay').innerHTML=COMBOS.map(c=>`<tr><td><span class="cmb">${c.sym?symHTML(c.sym,'sm').repeat(3):''}<strong style="margin-left:4px">${c.zh}</strong></span></td><td class="num" data-pr="${c.k}"></td><td><input type="number" min="1" step="1" data-m="${c.k}" value="${draft.m[c.k]}" aria-label="${c.zh} 赔率"> ×</td><td class="num" data-ct="${c.k}"></td></tr>`).join('');
+  $('admBets').value=draft.bets.join(', ');
+  document.querySelectorAll('[data-p]').forEach(i=>i.oninput=()=>{draft.p[i.dataset.p]=+i.value;updAdmin()});
+  document.querySelectorAll('[data-m]').forEach(i=>i.oninput=()=>{draft.m[i.dataset.m]=+i.value;updAdmin()});
+  $('admBets').oninput=updAdmin;
+  updAdmin();
+}
+function parseBets(){const a=$('admBets').value.split(/[,，\s]+/).filter(Boolean).map(Number);const ok=a.length>=1&&a.length<=6&&a.every((x,i)=>Number.isInteger(x)&&x>0&&(i===0||x>a[i-1]));return ok?a:null}
+let pendingWarn=false;
+function updAdmin(){
+  pendingWarn=false;$('admSave').textContent='保存';
+  const c=calc(draft);
+  c.rows.forEach(r=>{document.querySelector(`[data-pr="${r.k}"]`).textContent=pct(r.prob);document.querySelector(`[data-ct="${r.k}"]`).textContent=pct(r.contrib)});
+  $('admF').textContent=+(c.F*100).toFixed(2)+'%';$('admG').textContent=+(c.G*100).toFixed(2)+'%';
+  const sumOk=Math.abs(c.sum-100)<1e-9;$('admSum').textContent=+c.sum.toFixed(2)+'%';$('admSum').classList.toggle('bad',!sumOk);
+  const r=c.rtp*100;$('admRtp').textContent=r.toFixed(2)+'%';$('admHit').textContent=pct(c.hit);
+  const k=$('kRtp');k.className='kpi '+(!sumOk?'':r>=100?'bad':Math.abs(r-TARGET)<=TOL?'ok':'warn');
+  const msg=$('admMsg');const bets=parseBets();
+  if(!sumOk){msg.className='adm-msg bad';msg.textContent=`单轴概率合计需等于 100%，当前为 ${+c.sum.toFixed(2)}%`}
+  else if(r>=100){msg.className='adm-msg bad';msg.textContent='RTP 不能达到或超过 100%'}
+  else if(!bets){msg.className='adm-msg bad';msg.textContent='下注档位需为 1–6 个从小到大的正整数'}
+  else if(Math.abs(r-TARGET)>TOL){msg.className='adm-msg warn';msg.textContent=`RTP 偏离目标 ${TARGET}% 超过 ${TOL}%`}
+  else{msg.className='adm-msg ok';msg.textContent='校验通过'}
+}
+$('admSave').onclick=()=>{
+  const c=calc(draft),r=c.rtp*100,bets=parseBets(),msg=$('admMsg');
+  if(Math.abs(c.sum-100)>1e-9||r>=100||!bets){updAdmin();return}
+  if(Math.abs(r-TARGET)>TOL&&!pendingWarn){pendingWarn=true;$('admSave').textContent='确认保存';msg.className='adm-msg warn';msg.textContent=`RTP 为 ${r.toFixed(2)}%，偏离目标超过 ${TOL}%。再次点击「确认保存」`;return}
+  draft.bets=bets;CFG=clone(draft);pick=makePicker(CFG);
+  renderPay();renderSpecTables();refreshBet();pendingWarn=false;$('admSave').textContent='保存';
+  msg.className='adm-msg ok';msg.textContent='已保存，左侧原型和 M1 表格已同步更新';
+};
+$('admReset').onclick=()=>{draft=clone(DEFAULT);renderAdmin()};
+
+/* ================= simulation ================= */
+$('simBtn').onclick=()=>{
+  const out=$('simOut');out.textContent='模拟中…';
+  setTimeout(()=>{
+    const N=1e6,pk=makePicker(CFG);let paid=0,hits=0;const cnt={};
+    for(let i=0;i<N;i++){const r=[pk(),pk(),pk()];const c=evaluate(r);if(c){hits++;paid+=CFG.m[c.k];cnt[c.k]=(cnt[c.k]||0)+1}}
+    const th=calc(CFG);
+    out.innerHTML=`100 万次结果：RTP <strong>${(paid/N*100).toFixed(2)}%</strong>（理论 ${pct(th.rtp)}），中奖率 <strong>${(hits/N*100).toFixed(2)}%</strong>（理论 ${pct(th.hit)}）。7 三连出现 ${fmt(cnt.seven3||0)} 次（理论约 ${fmt(Math.round(th.rows[7].prob*N))} 次）。<br>仅供直观参考，正式验收以服务端 1,000 万次模拟为准。`;
+  },30);
+};
+
+/* ================= init ================= */
+setStatic();renderPay();renderSpecTables();renderAdmin();refreshBet();setPts();renderFeed();
+</script>
+</body>
+</html>
