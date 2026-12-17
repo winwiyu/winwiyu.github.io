@@ -426,7 +426,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #buyNo{background:rgba(255,255,255,.12);color:#e4dcff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
 #buyYes{background:linear-gradient(180deg,#ffe27a,#ffb21f);color:#5a1a00;box-shadow:0 3px 0 #8a4a00}
 .adm-chk{display:flex;align-items:center;gap:8px;font-weight:700;color:#14173a}
-.adm-chk input{width:18px;height:18px}
+.adm-chk input{width:18px;height:18px}.tbl td small{color:#5a6090;font-size:11px;font-weight:500}
 </style>
 </head>
 <body>
@@ -536,7 +536,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <li><strong>单个符号派彩</strong> = 总下注 × 赔率（按连续列数取 3/4/5 列的赔率）× 中奖方式数。同一轮多个符号同时中奖时分别计算再相加。</li>
       <li>一轮的派彩再乘以当前<strong>连击倍数</strong>（见 c）。</li>
     </ol>
-    <h4>b. 赔率表（× 总下注，每种中奖方式）</h4>
+    <h4>b. 赔率表（每种中奖方式的派彩 = 总下注 × 赔率，括号内为占总下注的百分比）</h4>
     <div class="tbl"><table class="nowrap">
       <thead><tr><th>符号</th><th>分组</th><th class="num">3 列</th><th class="num">4 列</th><th class="num">5 列</th></tr></thead>
       <tbody id="ruleRows"></tbody>
@@ -605,8 +605,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <div class="sec-hd"><h3><span class="fid">2</span>数学模型</h3></div>
     <div class="callout blue"><strong>为什么用模拟算 RTP：</strong>五线版每个格子只出现一次，可以把所有组合穷举出来精确计算。消除玩法每轮补位都会产生新的随机符号，连消次数没有上限，金框、大 WILD、再触发又互相影响，组合数无法穷举。行业通行做法是用程序模拟足够多的旋转，统计平均返还。下面的数字来自 1.3 亿次付费旋转模拟（含触发的全部免费旋转），RTP 误差约 ±0.06%（95% 置信区间）。</div>
     <h4>第 0 步：每列的符号权重</h4>
-    <p>每个格子按所在列的权重抽取，概率 = 权重 ÷ 该列权重合计。WILD 不直接抽取，只由金框符号或大 WILD 产生。</p>
-    <div class="tbl"><table class="nowrap"><thead><tr><th>符号</th><th class="num">第 1 列</th><th class="num">第 2 列</th><th class="num">第 3 列</th><th class="num">第 4 列</th><th class="num">第 5 列</th><th class="num">单格概率</th></tr></thead><tbody id="s0Rows"></tbody></table></div>
+    <p>每个格子按所在列的权重抽取。表中百分比 = 该符号出现在这一格的概率 = 权重 ÷ 该列权重合计，括号里是后台配置的权重。WILD 不直接抽取，只由金框符号或大 WILD 产生。</p>
+    <div class="tbl"><table class="nowrap"><thead><tr><th>符号</th><th class="num">第 1 列</th><th class="num">第 2 列</th><th class="num">第 3 列</th><th class="num">第 4 列</th><th class="num">第 5 列</th></tr></thead><tbody id="s0Rows"></tbody></table></div>
 
     <h4>第 1 步：一次旋转的模拟流程</h4>
     <ol>
@@ -624,7 +624,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <tfoot><tr><td>总 RTP</td><td class="num" id="rtpTot"></td><td>目标 97%，允许 96%–98%</td></tr></tfoot>
     </table></div>
 
-    <h4>第 3 步：手感指标</h4>
+    <p class="note" id="rtpEx"></p><h4>第 3 步：手感指标</h4>
     <div class="tbl"><table>
       <thead><tr><th>指标</th><th class="num">数值</th><th>含义</th></tr></thead>
       <tbody id="feelRows"></tbody>
@@ -649,7 +649,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 
     <h4>第 5 步：购买免费旋转的价格怎么定</h4>
     <ol>
-      <li>单独模拟“直接进入免费旋转”1,200 万次（含再触发），统计每次的总派彩：平均 <b id="fsValTxt">40.91</b> 倍总下注（平均 10.29 次免费旋转，单次最高可到上限 2,000 倍）。</li>
+      <li>单独模拟“直接进入免费旋转”1,200 万次（含再触发），统计每次的总派彩：平均 <b id="fsValTxt">40.91</b> 倍总下注（即下注的 <b id="fsValPct">4,091%</b>；平均 10.29 次免费旋转，单次最高可到上限 2,000 倍）。</li>
       <li>价格 = 平均价值 ÷ 目标返还率 = 40.91 ÷ 97% ≈ 42.2 倍，取整为 <b class="buyTxt">42</b> 倍。</li>
       <li>购买返还率 = 平均价值 ÷ 价格 = <b id="buyCalc">40.91 ÷ 42 = 97.40%</b>。</li>
     </ol>
@@ -802,7 +802,7 @@ const TARGET=97,TOL=1;
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 const pct=(x,d=2)=>(x*100).toFixed(d)+'%';
-const freq=x=>x>0?'约 1/'+(1/x<10?(1/x).toFixed(1):fmt(1/x)):'—';
+const pf=x=>x>0?`${pct(x,x<.01?3:2)}（${freq(x)}）`:'—';const freq=x=>x>0?'约 1/'+(1/x<10?(1/x).toFixed(1):fmt(1/x)):'—';
 function symHTML(i,size){const s=SYMS[i];const cls='sym'+(size?' '+size:'')+(s.k==='bar'?' bar':'')+(s.k==='seven'?' seven':'')+(s.k==='wild'?' wild':'')+(s.k==='fs'?' fs':'')+(s.k==='gem'?' gem':'');return `<span class="${cls}" aria-label="${s.en}">${s.art}</span>`}
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
@@ -864,32 +864,32 @@ function playRound(cfg,cum,rnd,rec){
 const TROWS=['普通旋转','免费旋转'];
 function renderSpec(){
   const S=STATS,cum=CFG.w.map(r=>r.reduce((a,b)=>a+(+b||0),0));
-  $('ruleRows').innerHTML=SYMS.slice(0,NSYM).map((s,i)=>`<tr><td><span class="cmb">${symHTML(i,'sm')}<strong style="margin-left:6px">${s.zh}</strong></span></td><td>${s.grp}</td>${CFG.pay[i].map(v=>`<td class="num">${(+v).toFixed(2)}</td>`).join('')}</tr>`).join('');
+  $('ruleRows').innerHTML=SYMS.slice(0,NSYM).map((s,i)=>`<tr><td><span class="cmb">${symHTML(i,'sm')}<strong style="margin-left:6px">${s.zh}</strong></span></td><td>${s.grp}</td>${CFG.pay[i].map(v=>`<td class="num">${(+v).toFixed(2)} 倍 <small>(${Math.round(v*100)}%)</small></td>`).join('')}</tr>`).join('');
   $('trailRows').innerHTML=[CFG.tb,CFG.tf].map((t,i)=>`<tr><td>${TROWS[i]}</td>${t.map(v=>`<td class="num"><strong>×${v}</strong></td>`).join('')}</tr>`).join('');
   document.querySelectorAll('.gBTxt').forEach(e=>e.textContent=CFG.gB+'%');document.querySelectorAll('.gFTxt').forEach(e=>e.textContent=CFG.gF+'%');
   document.querySelectorAll('.bigTxt').forEach(e=>e.textContent=CFG.big+'%');document.querySelectorAll('.fsNTxt').forEach(e=>e.textContent=CFG.fsN);
   document.querySelectorAll('.fsRTxt').forEach(e=>e.textContent=CFG.fsR);document.querySelectorAll('.capTxt').forEach(e=>e.textContent=fmt(CFG.cap));
   const rowsW=[...SYMS.slice(0,NSYM).map((s,i)=>({i,lab:s.zh,col:i})),{i:SCAT,lab:'FREE SPIN',col:8}];
-  $('s0Rows').innerHTML=rowsW.map(o=>`<tr><td><span class="cmb">${symHTML(o.i,'sm')}<strong style="margin-left:6px">${o.lab}</strong></span></td>${CFG.w.map(r=>`<td class="num">${r[o.col]}</td>`).join('')}<td class="num">${CFG.w.map((r,ri)=>pct((+r[o.col]||0)/cum[ri],1)).filter((v,i,a)=>a.indexOf(v)===i).join(' / ')}</td></tr>`).join('')+`<tr><td><strong>合计</strong></td>${cum.map(v=>`<td class="num"><strong>${+v.toFixed(1)}</strong></td>`).join('')}<td></td></tr>`;
+  $('s0Rows').innerHTML=rowsW.map(o=>`<tr><td><span class="cmb">${symHTML(o.i,'sm')}<strong style="margin-left:6px">${o.lab}</strong></span></td>${CFG.w.map((r,ri)=>`<td class="num">${pct((+r[o.col]||0)/cum[ri],1)} <small>(${r[o.col]})</small></td>`).join('')}</tr>`).join('')+`<tr><td><strong>合计</strong></td>${cum.map(v=>`<td class="num"><strong>100% <small>(${+v.toFixed(1)})</small></strong></td>`).join('')}</tr>`;
   const src=S.n>=1e8?`${(S.n/1e8).toFixed(1)} 亿次模拟`:`${fmt(S.n)} 次快速模拟`;
-  $('rtpRows').innerHTML=`<tr><td>普通旋转（含消除、金框、大 WILD）</td><td class="num">${pct(S.base)}</td><td>每次付费旋转自身的平均返还</td></tr><tr><td>免费旋转</td><td class="num">${pct(S.fsr)}</td><td>触发概率 ${freq(S.trig)} × 每次触发平均 ${S.fsAvg.toFixed(1)} 倍总下注（平均 ${S.avgFs.toFixed(1)} 次免费旋转）</td></tr>`;
-  $('rtpTot').textContent=`${pct(S.rtp)}（±${pct(S.ci,2)}，${src}）`;
+  $('rtpRows').innerHTML=`<tr><td>普通旋转（含消除、金框、大 WILD）</td><td class="num">${pct(S.base)}</td><td>每下注 100，普通旋转自身平均派彩 ${(S.base*100).toFixed(2)}</td></tr><tr><td>免费旋转</td><td class="num">${pct(S.fsr)}</td><td>触发概率 ${pf(S.trig)} × 每次触发平均拿回下注的 ${fmt(S.fsAvg*100)}%（${S.fsAvg.toFixed(2)} 倍，平均 ${S.avgFs.toFixed(1)} 次免费旋转）≈ ${pct(S.fsr)}</td></tr>`;
+  $('rtpEx').textContent=`算法：RTP = 派彩合计 ÷ 下注合计 × 100%。例：每次下注 100，旋转 100 万次，共下注 1 亿；普通旋转派彩合计约 ${fmt(S.base*1e4)} 万（÷ 1 亿 = ${pct(S.base)}），免费旋转派彩合计约 ${fmt(S.fsr*1e4)} 万（${pct(S.fsr)}），两项相加 ${fmt(S.rtp*1e4)} 万 ÷ 1 亿 = ${pct(S.rtp)}。也就是玩家每下注 100，长期平均拿回 ${(S.rtp*100).toFixed(2)}。`;$('rtpTot').textContent=`${pct(S.rtp)}（±${pct(S.ci,2)}，${src}）`;
   $('feelRows').innerHTML=[
     ['中奖率',pct(S.hit,1),'付费旋转中至少消除一轮的比例'],
     ['中奖但 < 总下注',pct(S.ldw,1),'赢回一部分下注，有“中了”的感觉'],
     ['≥ 1 倍总下注',pct(S.ge1,1),'含免费旋转，下同'],
-    ['≥ 5 倍',freq(S.ge5),''],['≥ 10 倍（BIG WIN）',freq(S.ge10),''],['≥ 25 倍（MEGA WIN）',freq(S.ge25),''],['≥ 50 倍（SUPER WIN）',freq(S.ge50),''],['≥ 100 倍',freq(S.ge100),''],
-    ['免费旋转触发',freq(S.trig),'3 个及以上 FREE SPIN'],
+    ['≥ 5 倍',pf(S.ge5),''],['≥ 10 倍（BIG WIN）',pf(S.ge10),''],['≥ 25 倍（MEGA WIN）',pf(S.ge25),''],['≥ 50 倍（SUPER WIN）',pf(S.ge50),''],['≥ 100 倍',pf(S.ge100),''],
+    ['免费旋转触发',pf(S.trig),'3 个及以上 FREE SPIN'],
     ['模拟中出现的最高赢分',fmt(S.maxSeen)+' 倍','上限 '+fmt(CFG.cap)+' 倍']
   ].map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td>${r[2]}</td></tr>`).join('');
   const lab=['没有中奖','1 轮','2 轮','3 轮','4 轮','5 轮','6 轮','7 轮及以上'];
   $('dist').innerHTML=S.steps.map((v,i)=>`<div class="drow ${i===0?'zero':''}"><span>${lab[i]}</span><div class="bar"><i style="width:${Math.max(v*100,.4)}%"></i></div><b>${pct(v,1)}</b></div>`).join('');
   const brtp=S.fsVal/CFG.buy;
   document.querySelectorAll('.buyTxt').forEach(e=>e.textContent=CFG.buy);
-  $('fsValTxt').textContent=S.fsVal.toFixed(2);$('buyCalc').textContent=`${S.fsVal.toFixed(2)} ÷ ${CFG.buy} = ${pct(brtp)}`;
-  $('buyRows').innerHTML=[['状态',CFG.buyOn?'开放':'已关闭（按钮隐藏）'],['价格',`${CFG.buy} 倍总下注（总下注 100 → ${fmt(100*CFG.buy)}）`],['获得',`${CFG.fsN} 次免费旋转（可再触发 +${CFG.fsR}）`],['平均获得',`${S.fsVal.toFixed(2)} 倍总下注`],['购买返还率',pct(brtp)]].map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('');
+  $('fsValTxt').textContent=S.fsVal.toFixed(2);$('fsValPct').textContent=fmt(S.fsVal*100)+'%';$('buyCalc').textContent=`${S.fsVal.toFixed(2)} ÷ ${CFG.buy} = ${pct(brtp)}`;
+  $('buyRows').innerHTML=[['状态',CFG.buyOn?'开放':'已关闭（按钮隐藏）'],['价格',`${CFG.buy} 倍总下注（总下注 100 → ${fmt(100*CFG.buy)}）`],['获得',`${CFG.fsN} 次免费旋转（可再触发 +${CFG.fsR}）`],['平均获得',`${S.fsVal.toFixed(2)} 倍总下注（${fmt(S.fsVal*100)}%）`],['购买返还率',pct(brtp)]].map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('');
   $('hdBuy').textContent=CFG.buyOn?`${CFG.buy} 倍 · 返还 ${pct(brtp)}`:'已关闭';
-  $('hdRtp').textContent=pct(S.rtp);$('hdHit').textContent=pct(S.hit,1);$('hdFs').textContent=freq(S.trig);$('hdB10').textContent=freq(S.ge10);
+  $('hdRtp').textContent=pct(S.rtp);$('hdHit').textContent=pct(S.hit,1);$('hdFs').textContent=pf(S.trig);$('hdB10').textContent=pf(S.ge10);
 }
 function renderPay(){
   $('payList').innerHTML=`<h5>1024 WAYS</h5><div class="pay-note" style="text-align:left">Match 3+ adjacent reels from the left. Wins = pay × total bet × ways (symbols per reel multiplied).</div><h5>PAYS (× TOTAL BET PER WAY)</h5>`+
@@ -1320,7 +1320,7 @@ function changed(init){
   ['admRtp','admSplit','admHit','admFs','admBuyRtp'].forEach(i=>$(i).textContent='—');$('kRtp').className='kpi';$('kBuy').className='kpi';
   msg.className='adm-msg warn';msg.textContent='参数已修改，请运行模拟';
 }
-function showStats(S){const B={rtp:S.fsVal/draft.buy,ci:S.buyCi};$('admBuyRtp').textContent=draft.buyOn?`${pct(B.rtp)} ±${pct(B.ci,2)}`:'已关闭';$('admRtp').textContent=`${pct(S.rtp)} ±${pct(S.ci,2)}`;$('admSplit').textContent=`${pct(S.base,1)} / ${pct(S.fsr,1)}`;$('admHit').textContent=pct(S.hit,1);$('admFs').textContent=freq(S.trig)}
+function showStats(S){const B={rtp:S.fsVal/draft.buy,ci:S.buyCi};$('admBuyRtp').textContent=draft.buyOn?`${pct(B.rtp)} ±${pct(B.ci,2)}`:'已关闭';$('admRtp').textContent=`${pct(S.rtp)} ±${pct(S.ci,2)}`;$('admSplit').textContent=`${pct(S.base,1)} / ${pct(S.fsr,1)}`;$('admHit').textContent=pct(S.hit,1);$('admFs').textContent=pf(S.trig)}
 function verdict(S){const r=S.rtp*100,lo=(S.rtp-S.ci)*100,e=S.ci*100;return(r>=100||lo>=TARGET+TOL)?'bad':(Math.abs(r-TARGET)<=TOL&&e<=0.7)?'ok':'warn'}
 const RANK={ok:0,warn:1,bad:2};
 function verdictAll(S){const v1=verdict(S);if(!draft.buyOn)return{v:v1,v1,v2:null};const v2=verdict({rtp:S.fsVal/draft.buy,ci:S.buyCi});return{v:RANK[v2]>RANK[v1]?v2:v1,v1,v2}}
