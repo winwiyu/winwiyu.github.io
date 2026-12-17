@@ -468,7 +468,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         <ul><li>当天平均总下注 = 当天所有付费旋转的总下注之和 ÷ 付费旋转次数（按服务器时区 0 点重置，含本次）</li><li>本次触发的总下注</li></ul>
         这样下大注拉高平均值、再用最小注触发的做法拿不到超出本次下注的奖励。</li>
       <li><strong>免费旋转规则</strong>：盘面、赔率、倍数摇杆和付费旋转完全相同，不扣积分，派彩直接入账。<strong>免费旋转中出现 3 个 FREE SPIN 不会再次触发</strong>。</li>
-      <li><strong>结算</strong>：9 次自动连续进行，结束后弹出总结，显示免费旋转累计赢分。中途断线时服务端继续结算，重新进入游戏后显示总结。</li>
+      <li><strong>结算</strong>：服务端收到旋转请求时一次性完成扣下注、生成盘面、抽摇杆倍数、算派彩、入账和写记录；若触发免费旋转，同一次请求里把 9 次免费旋转的盘面、倍数、派彩也全部生成并入账（当天平均下注同时算好写入记录），再把完整结果一起返回。前端只负责按顺序播放动画，9 次自动连续播放，结束后弹出总结，显示累计赢分。余额显示：前端先显示“扣完下注、未加派彩”的余额，随动画逐步加上，播放结束时与服务端余额一致。断线 / 刷新：结果和入账在请求时已完成，不会丢失也不会重复派发；重新进入游戏时直接显示最新余额，不补播动画、不弹总结，每一局的结果可在积分记录（Slots 分类）中查看。</li>
     </ol>
     <div class="tbl"><table>
       <thead><tr><th>项目</th><th class="num">数值</th></tr></thead>
@@ -657,10 +657,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         <tr><td>SL5-002</td><td>okbet_88</td><td>12-15 14:21:41</td><td>付费</td><td class="num">10</td><td>樱铃柠 / BAR 橙 7 / 柠樱铃</td><td>—</td><td class="num">—</td><td class="num">0</td><td class="num">−10</td><td>v1</td></tr>
         <tr><td>SL5-003</td><td>okbet_88</td><td>12-15 14:22:03</td><td>付费</td><td class="num">10</td><td>铃 BAR 樱 / 樱柠铃 / BAR BAR BAR</td><td>L2 水果拼盘<br>L4 7 三连</td><td class="num">×5</td><td class="num">305</td><td class="num">+295</td><td>v1</td></tr>
         <tr><td>SL5-004</td><td>okbet_88</td><td>12-15 14:22:20</td><td>付费 · 触发免费旋转</td><td class="num">20</td><td>FREE 樱 柠 / 铃 FREE 橙 / 柠 樱 FREE</td><td>—</td><td class="num">—</td><td class="num">0</td><td class="num">−20</td><td>v1</td></tr>
-        <tr><td>SL5-004-F1</td><td>okbet_88</td><td>12-15 14:22:26</td><td>免费 1/9（父单 SL5-004）</td><td class="num">10 <span class="note">平均 12 / 本次 20</span></td><td>樱樱橙 / 柠 WILD 柠 / BAR 铃 7</td><td>L2 樱桃三连</td><td class="num">×5</td><td class="num">10</td><td class="num">+10</td><td>v1</td></tr>
+        <tr><td>SL5-004-F1</td><td>okbet_88</td><td>12-15 14:22:20</td><td>免费 1/9（父单 SL5-004）</td><td class="num">10 <span class="note">平均 12 / 本次 20</span></td><td>樱樱橙 / 柠 WILD 柠 / BAR 铃 7</td><td>L2 樱桃三连</td><td class="num">×5</td><td class="num">10</td><td class="num">+10</td><td>v1</td></tr>
       </tbody>
     </table></div>
-    <p>记录 9 格盘面、摇杆倍数和配置版本，可完整还原派彩。免费旋转单独记一条，带父单号、序号（1/9）和下注依据（当天平均总下注、本次总下注、取用档位），下注金额不扣积分，净输赢 = 派彩。汇总行显示总下注、总派彩、实际返还率和各摇杆倍数的实际次数。前台积分记录（Slots 分类）每次旋转一条。<span class="note">表格为示例数据。</span></p>
+    <p>记录 9 格盘面、摇杆倍数和配置版本，可完整还原派彩。免费旋转单独记一条，带父单号、序号（1/9）和下注依据（当天平均总下注、本次总下注、取用档位），下注金额不扣积分，净输赢 = 派彩。父单和 9 条子单在同一次请求、同一个事务里写入，时间与父单相同。汇总行显示总下注、总派彩、实际返还率和各摇杆倍数的实际次数。前台积分记录（Slots 分类）每次旋转一条。<span class="note">表格为示例数据。</span></p>
   </section>
 </aside>
 </div>
