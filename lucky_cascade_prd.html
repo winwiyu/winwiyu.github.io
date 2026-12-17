@@ -376,6 +376,57 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .adm-field small{font-weight:500;color:var(--muted);font-size:11px}
 .adm-sim{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .adm-sim select{height:34px;border:1px solid #d5d9ea;border-radius:8px;padding:0 8px;font:inherit;font-size:14px;background:#fff}
+
+/* ---------- v2: full-screen grid, card cells, combo strip, buy ---------- */
+.phone{padding:14px 8px 14px;gap:8px}
+.g-frame.c5{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:7px}
+.ctrail{flex:0 0 36px;height:36px;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 2px 6px}
+.ctrail .ct{height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:18px;color:#ffcf6a;background:linear-gradient(180deg,#4a0612,#22020a);box-shadow:inset 0 0 0 1.5px rgba(255,200,90,.45);transition:transform .12s}
+.ctrail .ct.on{background:linear-gradient(180deg,#fff3b0,#ffc531 60%,#e28a00);color:#6b1300;box-shadow:0 0 0 2px #fff,0 0 14px 4px rgba(255,210,80,.9);transform:scale(1.06)}
+.ctrail .ct.hit{animation:ctHit .3s ease-in-out infinite alternate}
+@keyframes ctHit{to{transform:scale(1.14);box-shadow:0 0 0 2px #fff,0 0 26px 10px rgba(255,230,120,1)}}
+.phone.fsmode .ctrail .ct:not(.on){background:linear-gradient(180deg,#2a1590,#0c0440);color:#bff6ff;box-shadow:inset 0 0 0 1.5px rgba(124,243,255,.5)}
+.cgrid{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr);gap:3px;padding:4px}
+.ccol{height:auto;min-height:0;background:linear-gradient(180deg,#5a0a18,#2a030b);box-shadow:inset 0 0 0 1px rgba(255,200,90,.25)}
+.phone.fsmode .ccol{background:linear-gradient(180deg,#24107a,#0a0330)}
+.ccol::after{background:linear-gradient(180deg,rgba(20,0,5,.35),transparent 8%,transparent 92%,rgba(20,0,5,.35))}
+.ccell{height:var(--ch,88px)}
+.ccell .card{position:absolute;inset:3px 2px;border-radius:9px;background:linear-gradient(180deg,#fffdf6 0%,#f6e6c8 100%);box-shadow:inset 0 0 0 1.5px rgba(150,90,0,.3),0 3px 0 rgba(40,0,8,.5)}
+.ccell.gold::before{content:none}
+.ccell.gold .card{background:linear-gradient(160deg,#fff6c9 0%,#ffd76a 45%,#f0a800 100%);box-shadow:inset 0 0 0 3px #fff3b0,0 0 12px 3px rgba(255,200,60,.85),0 3px 0 rgba(120,60,0,.6);animation:goldCard 1.4s ease-in-out infinite}
+@keyframes goldCard{50%{box-shadow:inset 0 0 0 3px #fff,0 0 20px 6px rgba(255,220,90,1),0 3px 0 rgba(120,60,0,.6)}}
+.ccell .sym{position:relative;z-index:1;width:60px;height:60px;font-size:46px}
+.ccell .sym.bar{width:60px;height:36px;font-size:16px}
+.ccell .sym.seven{width:60px;font-size:64px}
+.ccell .sym.wild{width:62px;height:46px;font-size:16px}
+.ccell .sym.fs{width:62px;height:58px;font-size:14px}
+.ccell .sym.gem{font-size:44px}
+.cstrip{animation:cstrip2 .16s linear infinite}
+@keyframes cstrip2{from{transform:translateY(calc(-1 * var(--ch,88px)))}to{transform:translateY(0)}}
+.g-winbar{height:40px}
+.g-panel{padding:8px;gap:8px}
+.g-ctrl{grid-template-columns:66px minmax(0,1fr) 84px;gap:8px}
+.g-spin{width:84px;height:84px}
+.g-buy{height:66px;border:0;border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1;background:linear-gradient(180deg,#b14dff,#6a17d8 60%,#3c0a8c);box-shadow:0 0 0 2px #ffd23f,0 3px 0 #2a0560,0 0 14px 3px rgba(190,100,255,.55);color:#fff}
+.g-buy b{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:1px;text-shadow:0 2px 0 #2a0560}
+.g-buy small{font-size:8px;font-weight:900;letter-spacing:.5px;color:#f1dcff}
+.g-buy em{font-style:normal;font-family:var(--display);font-size:13px;color:#ffe27a;font-variant-numeric:tabular-nums}
+.g-buy:not(:disabled){animation:buyIdle 1.6s ease-in-out infinite}
+@keyframes buyIdle{50%{box-shadow:0 0 0 2px #fff3b0,0 3px 0 #2a0560,0 0 24px 8px rgba(210,130,255,.85)}}
+.g-buy:disabled{filter:grayscale(.7) brightness(.7);cursor:not-allowed}
+.g-buy:active:not(:disabled){transform:translateY(2px)}
+.g-modal{position:absolute!important;inset:0;z-index:38!important;display:flex;align-items:center;justify-content:center;background:rgba(10,0,20,.72);animation:fadeBg .2s ease-out}
+.g-modal-box{width:300px;border-radius:22px;padding:20px 18px 18px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;background:linear-gradient(180deg,#3a1bb8,#160650);box-shadow:0 0 0 3px #ffd23f,0 0 0 6px #4a1aa0,0 0 40px 10px rgba(160,90,255,.6);animation:bigIn .4s cubic-bezier(.2,1.5,.4,1)}
+.g-modal-t{font-family:var(--display);font-weight:400;font-size:28px;letter-spacing:1px;background:linear-gradient(180deg,#fff,#bff6ff 50%,#7cf3ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #1a0a5a)}
+.g-modal-n{font-family:var(--display);font-size:64px;line-height:1;color:#fff;text-shadow:0 3px 0 #1a0a5a,0 0 18px rgba(124,243,255,.9)}
+.g-modal-box p{margin:0;font-size:13px;font-weight:700;line-height:1.55;color:#e4dcff}
+.g-modal-box p b{color:#ffe27a;font-family:var(--display);font-weight:400;font-size:16px}
+.g-modal-btns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;width:100%;margin-top:4px}
+.g-modal-btns button{height:46px;border:0;border-radius:12px;font-family:var(--display);font-size:17px;letter-spacing:.5px;cursor:pointer}
+#buyNo{background:rgba(255,255,255,.12);color:#e4dcff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+#buyYes{background:linear-gradient(180deg,#ffe27a,#ffb21f);color:#5a1a00;box-shadow:0 3px 0 #8a4a00}
+.adm-chk{display:flex;align-items:center;gap:8px;font-weight:700;color:#14173a}
+.adm-chk input{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -391,12 +442,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <button class="g-icon" id="sndBtn" aria-label="Sound" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3v10l-4-3H3z" fill="#ffe7a3"/><path class="wave" d="M13 7c1.5 1.5 1.5 4.5 0 6M15.5 5c3 3 3 7 0 10" stroke="#ffe7a3" stroke-width="1.8" fill="none" stroke-linecap="round"/><path class="mute" d="M13 7l5 6M18 7l-5 6" stroke="#ffe7a3" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </header>
 
-  <div class="g-combo">
-    <span class="g-mult-cap" id="comboCap">COMBO</span>
-    <div class="g-mult-row" id="comboTiles"></div>
-  </div>
-
   <div class="g-frame c5" id="frame">
+    <div class="ctrail" id="comboTiles" aria-label="Cascade multiplier"></div>
     <div class="cgrid" id="cgrid">
       <div class="ccol" id="col0"></div><div class="ccol" id="col1"></div><div class="ccol" id="col2"></div><div class="ccol" id="col3"></div><div class="ccol" id="col4"></div>
     </div>
@@ -410,6 +457,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <div class="g-stat"><small>WIN</small><b id="lastWin">0</b></div>
     </div>
     <div class="g-ctrl">
+      <button class="g-buy" id="buyBtn" aria-label="Buy free spins"><b>BUY</b><small>FREE SPINS</small><em id="buyPrice">4,200</em></button>
       <div class="g-bet">
         <button class="g-step" id="betDown" aria-label="Lower bet">−</button>
         <div class="g-betval"><small>TOTAL BET</small><b id="totBet">100</b><em>1024 WAYS</em></div>
@@ -446,6 +494,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     </div>
     <span class="g-tap" id="fsTap">TAP TO START</span>
   </div>
+  <div class="g-modal" id="buyLayer" hidden>
+    <div class="g-modal-box" role="dialog" aria-label="Buy free spins">
+      <b class="g-modal-t">BUY FREE SPINS</b>
+      <div class="g-modal-n" id="buyN">10</div>
+      <p id="buyTxt"></p>
+      <div class="g-modal-btns"><button id="buyNo">CANCEL</button><button id="buyYes">BUY</button></div>
+    </div>
+  </div>
   <canvas class="fx" id="fx" aria-hidden="true"></canvas>
   <div class="g-flash" id="flash"></div>
   <div class="toast" id="toast" hidden></div>
@@ -457,12 +513,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <header class="doc-head">
     <span class="eyebrow">LUCKY CASCADE · 5×4 · 1024 WAYS</span>
     <h2>Lucky Cascade 消除版老虎机 PRD</h2>
-    <p>5 个转轴 × 4 行，<strong>1024 种中奖方式</strong>（从最左列起连续 3 列及以上出现相同符号即中奖，不看线）。中奖符号<strong>消除</strong>，上方符号下落补位，能连续中奖；每多消除一轮，<strong>连击倍数</strong>升一档（普通 ×1 → ×2 → ×3 → ×5，免费旋转 ×2 → ×4 → ×6 → ×10）。第 2–4 列会出现<strong>金框符号</strong>，参与中奖后不消除，而是翻成 <strong>WILD</strong>，有一定概率是<strong>大 WILD</strong>，还会把其他格子变成 WILD。盘面出现 3 个及以上 <strong>FREE SPIN</strong> 送 10 次免费旋转，免费旋转中再出 3 个加 5 次。消除结果无法用公式直接算，RTP 通过大量模拟确定，目标 97%。左侧为可玩原型（带音效，右上角可关闭）；结果以服务端为准，前端只负责动画。玩法参考市面上常见的消除类 Ways 老虎机，美术、符号和名称均为原创。</p>
+    <p>5 个转轴 × 4 行，<strong>1024 种中奖方式</strong>（从最左列起连续 3 列及以上出现相同符号即中奖，不看线）。中奖符号<strong>消除</strong>，上方符号下落补位，能连续中奖；每多消除一轮，<strong>连击倍数</strong>升一档（普通 ×1 → ×2 → ×3 → ×5，免费旋转 ×2 → ×4 → ×6 → ×10）。第 2–4 列会出现<strong>金框符号</strong>，参与中奖后不消除，而是翻成 <strong>WILD</strong>，有一定概率是<strong>大 WILD</strong>，还会把其他格子变成 WILD。盘面出现 3 个及以上 <strong>FREE SPIN</strong> 送 10 次免费旋转，免费旋转中再出 3 个加 5 次；也可以花 <strong>42 倍总下注直接购买免费旋转</strong>。消除结果无法用公式直接算，RTP 通过大量模拟确定，目标 97%。左侧为可玩原型（带音效，右上角可关闭）；结果以服务端为准，前端只负责动画。玩法参考市面上常见的消除类 Ways 老虎机，美术、符号和名称均为原创。</p>
     <dl class="doc-meta">
       <div><dt>返还率（模拟）</dt><dd id="hdRtp">97.24%</dd></div>
       <div><dt>中奖率</dt><dd id="hdHit">51.7%</dd></div>
       <div><dt>免费旋转触发</dt><dd id="hdFs">约 1/220</dd></div>
       <div><dt>≥ 10 倍总下注</dt><dd id="hdB10">约 1/54</dd></div>
+      <div><dt>购买免费旋转</dt><dd id="hdBuy">42 倍 · 返还 97.40%</dd></div>
     </dl>
     <nav class="toc" aria-label="目录">
       <a href="#R">1 玩法规则</a><a href="#M">2 数学模型</a><a href="#ADM">3 后台配置</a><a href="#F">4 前台交互</a><a href="#LOG">5 旋转记录</a>
@@ -517,10 +574,22 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <li><strong>结算</strong>：服务端收到旋转请求时，一次性生成本次旋转的全部消除过程；若触发免费旋转，同一次请求里把所有免费旋转（含再触发）也全部生成并入账，再把完整结果返回。前端只负责按顺序播放动画。断线或刷新时结果和入账已完成，重新进入直接显示最新余额，不补播动画。</li>
     </ol>
 
-    <h4>f. 单局派彩上限</h4>
-    <p>一次付费旋转（含它触发的全部免费旋转）的总派彩上限为 <b class="capTxt">2,000</b> 倍总下注，超出部分不派发。1.3 亿次模拟中最高约 1,215 倍，上限基本不会触发，对 RTP 无实际影响。</p>
+    <h4>f. 购买免费旋转（BUY FREE SPINS）</h4>
+    <div class="demo-row"><button class="demo" data-demo="buy">购买免费旋转</button></div>
+    <ol>
+      <li><strong>入口</strong>：控制区左侧 BUY 按钮，按钮上显示当前价格；旋转进行中不可点。后台可整体关闭此功能（关闭后按钮隐藏）。</li>
+      <li><strong>价格</strong> = 总下注 × <b class="buyTxt">42</b>（例：总下注 100，花费 4,200）。切换下注档位时价格同步变化。</li>
+      <li><strong>确认</strong>：点击后弹出确认框，写明花费、免费旋转次数和当前下注；确认后才扣积分，积分不足时按钮可点但提示 “Not enough points”。</li>
+      <li><strong>内容</strong>：直接进入 <b class="fsNTxt">10</b> 次免费旋转，规则与自然触发完全相同（金框 <b class="gFTxt">15%</b>、连击 ×2 / ×4 / ×6 / ×10、可再触发加 <b class="fsRTxt">5</b> 次），每次免费旋转按购买时的总下注计算。不包含一次普通旋转。</li>
+      <li><strong>结算</strong>：与自然触发相同，购买请求里一次性生成全部免费旋转并入账，前端只播放动画；单局派彩上限同样是 <b class="capTxt">2,000</b> 倍总下注。</li>
+    </ol>
+    <div class="tbl"><table><thead><tr><th>项目</th><th class="num">数值</th></tr></thead><tbody id="buyRows"></tbody></table></div>
+    <p class="note">定价方法见第 2 节第 5 步：价格 ≈ 免费旋转平均价值 ÷ 目标返还率，所以买和正常玩的返还率都在 97% 左右，玩家怎么混合使用都不会改变整体返还率。积分商城以留存为目标，如不希望玩家直接用积分换大奖，可在后台关闭。</p>
 
-    <h4>g. 派彩示例（总下注 100）</h4>
+    <h4>g. 单局派彩上限</h4>
+    <p>一次付费旋转（含它触发的全部免费旋转）或一次购买的总派彩上限为 <b class="capTxt">2,000</b> 倍总下注，超出部分不派发。1.3 亿次模拟中最高约 1,215 倍，上限基本不会触发，对 RTP 无实际影响。</p>
+
+    <h4>h. 派彩示例（总下注 100）</h4>
     <div class="tbl"><table>
       <thead><tr><th>过程</th><th>计算</th><th class="num">派彩</th></tr></thead>
       <tbody>
@@ -578,8 +647,17 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     </table></div>
     <div class="callout"><strong>结论：</strong>金框概率每差 0.5 个百分点，RTP 就差约 4.5%；大 WILD 概率每差 10 个百分点，RTP 差 12–13%。后台对这三个参数要限制调整步长（金框 0.1%，大 WILD 1%），并且每次修改都必须重新模拟确认，不能凭感觉改。</div>
 
+    <h4>第 5 步：购买免费旋转的价格怎么定</h4>
+    <ol>
+      <li>单独模拟“直接进入免费旋转”1,200 万次（含再触发），统计每次的总派彩：平均 <b id="fsValTxt">40.91</b> 倍总下注（平均 10.29 次免费旋转，单次最高可到上限 2,000 倍）。</li>
+      <li>价格 = 平均价值 ÷ 目标返还率 = 40.91 ÷ 97% ≈ 42.2 倍，取整为 <b class="buyTxt">42</b> 倍。</li>
+      <li>购买返还率 = 平均价值 ÷ 价格 = <b id="buyCalc">40.91 ÷ 42 = 97.40%</b>。</li>
+    </ol>
+    <div class="tbl"><table><thead><tr><th>价格（× 总下注）</th><th class="num">40</th><th class="num">42</th><th class="num">45</th><th class="num">50</th></tr></thead><tbody><tr><td>购买返还率</td><td class="num">102.3%</td><td class="num"><strong>97.4%</strong></td><td class="num">90.9%</td><td class="num">81.8%</td></tr></tbody></table></div>
+    <p class="note">免费旋转的金框概率、连击倍数、次数一旦调整，平均价值就会变，购买价格必须跟着重算。后台模拟会同时给出购买返还率。</p>
+
     <h4>上线验收</h4>
-    <p>服务端用正式代码模拟 1 亿次付费旋转：总 RTP 与本页数值偏差 ≤ ±0.3%，中奖率、免费旋转触发频率、≥ 10 倍频率偏差 ≤ ±5%（相对值）。每次修改配置都要重新验收。后台页面内的快速模拟（100 万–1,000 万次）只用于调参参考，误差较大，不能作为上线依据。</p>
+    <p>服务端用正式代码模拟 1 亿次付费旋转，另模拟 1,000 万次购买：总 RTP、购买返还率与本页数值偏差 ≤ ±0.3%，中奖率、免费旋转触发频率、≥ 10 倍频率偏差 ≤ ±5%（相对值）。每次修改配置都要重新验收。后台页面内的快速模拟（100 万–1,000 万次）只用于调参参考，误差较大，不能作为上线依据。</p>
   </section>
 
   <section class="sec" id="ADM">
@@ -608,6 +686,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         <label class="adm-field">单局派彩上限（倍）<input type="number" min="100" max="100000" id="admCap"><small>含免费旋转</small></label>
         <label class="adm-field">总下注档位<input type="text" id="admBets"><small>100 的整数倍，1–6 档，从小到大</small></label>
       </div>
+      <h5>购买免费旋转</h5>
+      <div class="adm-grid2">
+        <label class="adm-chk"><input type="checkbox" id="admBuyOn">开放购买</label>
+        <label class="adm-field">价格（倍总下注）<input type="number" min="1" max="1000" step="1" id="admBuy"><small>1–1000 的整数</small></label>
+      </div>
       <div class="adm-sim">
         <select id="admN" aria-label="模拟次数"><option value="1000000">模拟 100 万次（约 5 秒，误差约 ±1%）</option><option value="3000000" selected>模拟 300 万次（约 15 秒，误差约 ±0.6%）</option><option value="10000000">模拟 1,000 万次（约 50 秒，误差约 ±0.3%）</option></select>
         <button class="adm-ghost" id="admRun">运行模拟</button>
@@ -618,6 +701,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         <div class="kpi"><small>普通 / 免费旋转</small><b id="admSplit">—</b></div>
         <div class="kpi"><small>中奖率</small><b id="admHit">—</b></div>
         <div class="kpi"><small>免费旋转触发</small><b id="admFs">—</b></div>
+        <div class="kpi" id="kBuy"><small>购买返还率</small><b id="admBuyRtp">—</b></div>
         <span class="adm-msg" id="admMsg" role="status"></span>
         <div class="adm-btns"><button class="adm-ghost" id="admReset">恢复默认</button><button class="adm-save" id="admSave">保存</button></div>
       </div>
@@ -633,6 +717,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         <tr><td>连击倍数</td><td>各 4 个正整数，不递减</td></tr>
         <tr><td>免费旋转</td><td>触发次数 1–50，再触发 0–50</td></tr>
         <tr><td>下注档位</td><td>100 的整数倍，1–6 档，从小到大</td></tr>
+        <tr><td>购买价格</td><td>1–1000 的整数倍总下注；开放购买时，购买返还率按同样的绿 / 黄 / 红标准判断，两项中较差的一项决定能否保存</td></tr>
         <tr><td>保存条件</td><td>参数改动后必须先运行模拟。估算 RTP 在 96%–98% 且误差 ≤ ±0.7%（300 万次以上）绿色，直接保存；估算 ≥ 100% 或区间下沿 > 98% 红色，禁止保存；其他情况黄色，需二次确认。保存后生成新的配置版本号，正式上线前还需服务端 1 亿次复核（见第 2 节）</td></tr>
       </tbody>
     </table></div>
@@ -646,10 +731,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <thead><tr><th>区域</th><th>内容</th></tr></thead>
       <tbody>
         <tr><td>顶栏</td><td>左：菜单（打开赔率表）；中：游戏标题，免费旋转中换成剩余次数和累计赢分；右：声音开关</td></tr>
-        <tr><td>连击倍数条</td><td>4 格显示当前倍数档位（普通 ×1 ×2 ×3 ×5，免费 ×2 ×4 ×6 ×10），每消除一轮点亮下一格并闪光</td></tr>
-        <tr><td>盘面</td><td>金色跑马灯边框内 5×4 格子；金框符号有金色描边并持续闪光</td></tr>
+        <tr><td>盘面（铺满）</td><td>5×4 格子撑满顶栏与赢分条之间的全部空间，格子高度按屏幕自适应；每个符号是一张竖长牌面，金框符号整张牌变成金色并持续闪光。盘面外圈是跑马灯边框</td></tr>
+        <tr><td>连击倍数</td><td>不单独做转轴或倍数条，只在盘面顶部一行显示 4 个倍数（普通 ×1 ×2 ×3 ×5，免费 ×2 ×4 ×6 ×10），当前档位高亮，每消除一轮高亮右移一格</td></tr>
         <tr><td>赢分条</td><td>待旋转 GOOD LUCK!；消除中显示“COMBO ×N”和本次累计赢分；赢分 ≥ 总下注时变金底</td></tr>
-        <tr><td>控制区</td><td>余额、本次赢分；总下注与 −/+（下方小字 1024 WAYS）；圆形 SPIN 按钮</td></tr>
+        <tr><td>控制区</td><td>余额、本次赢分；左：紫色 BUY 按钮（显示购买价格）；中：总下注与 −/+（下方小字 1024 WAYS）；右：圆形 SPIN 按钮</td></tr>
       </tbody>
     </table></div>
     <h4>b. 一次旋转的动画流程</h4>
@@ -661,6 +746,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <li><strong>补位</strong>：剩余符号下落，新符号从顶部掉入，约 0.35s；大 WILD 随后把 1–3 个格子变成 WILD，被选中的格子闪光翻面。</li>
       <li>重复 2–5 直到没有新的中奖；之后按本次总赢分展示爆奖弹窗或小奖金币（与五线版相同的分级：NICE / GREAT / BIG / MEGA / SUPER WIN）。</li>
       <li><strong>免费旋转</strong>：FREE SPIN 格子发光 → 全屏闪白、震屏，弹出“FREE SPINS 10” → 背景切换为蓝紫色，倍数条换成免费旋转档位，顶栏显示剩余次数和累计赢分，自动连续旋转；再触发时弹出“+5 FREE SPINS”；结束后弹出累计赢分总结。</li>
+      <li><strong>购买</strong>：点 BUY → 确认框（BUY FREE SPINS / 10 / 花费与下注说明 / CANCEL · BUY）→ 扣积分、余额跳动 → 全屏闪白，弹出“FREE SPINS 10” → 进入免费旋转，之后与自然触发相同。</li>
     </ol>
     <div class="demo-row"><button class="demo" data-demo="nice">NICE WIN</button><button class="demo" data-demo="bigwin">BIG WIN</button><button class="demo" data-demo="mega">MEGA WIN</button><button class="demo" data-demo="lose">未中奖</button></div>
     <p class="note">从点击 SPIN 到展示结束，SPIN、下注 −/+、菜单全部禁用。积分不足时弹出 toast “Not enough points”。系统开启“减少动态效果”时，闪白、震屏、粒子全部关闭。</p>
@@ -675,9 +761,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         <tr><td>LC-002</td><td>okbet_88</td><td>12-17 14:21:41</td><td>付费</td><td class="num">100</td><td class="num">3</td><td class="num">×3</td><td>1 / 0</td><td class="num">1</td><td class="num">721</td><td class="num">+621</td><td>v1</td></tr>
         <tr><td>LC-003</td><td>okbet_88</td><td>12-17 14:22:03</td><td>付费 · 触发免费旋转</td><td class="num">200</td><td class="num">0</td><td class="num">—</td><td>— / —</td><td class="num">3</td><td class="num">0</td><td class="num">−200</td><td>v1</td></tr>
         <tr><td>LC-003-F1</td><td>okbet_88</td><td>12-17 14:22:03</td><td>免费 1/10（父单 LC-003）</td><td class="num">200</td><td class="num">4</td><td class="num">×10</td><td>2 / 1</td><td class="num">0</td><td class="num">2,340</td><td class="num">+2,340</td><td>v1</td></tr>
+        <tr><td>LC-004</td><td>okbet_88</td><td>12-17 14:23:10</td><td>购买免费旋转（花费 4,200）</td><td class="num">100</td><td class="num">—</td><td class="num">—</td><td>— / —</td><td class="num">—</td><td class="num">0</td><td class="num">−4,200</td><td>v1</td></tr>
+        <tr><td>LC-004-F1</td><td>okbet_88</td><td>12-17 14:23:10</td><td>免费 1/10（父单 LC-004）</td><td class="num">100</td><td class="num">2</td><td class="num">×4</td><td>1 / 0</td><td class="num">0</td><td class="num">180</td><td class="num">+180</td><td>v1</td></tr>
       </tbody>
     </table></div>
-    <p>每条记录保存初始盘面、每一轮消除后的盘面、每轮中奖明细（符号、列数、方式数、倍数、派彩）、金框和大 WILD 的位置以及配置版本，可完整还原。免费旋转单独记一条，带父单号和序号，与父单在同一次请求、同一个事务里写入，下注金额不扣积分，净输赢 = 派彩。<span class="note">表格为示例数据。</span></p>
+    <p>每条记录保存初始盘面、每一轮消除后的盘面、每轮中奖明细（符号、列数、方式数、倍数、派彩）、金框和大 WILD 的位置以及配置版本，可完整还原。免费旋转单独记一条，带父单号和序号，与父单在同一次请求、同一个事务里写入，下注金额不扣积分，净输赢 = 派彩。购买记一条父单（类型“购买免费旋转”，记录价格倍数和花费，净输赢 = −花费），免费旋转挂在它下面。<span class="note">表格为示例数据。</span></p>
   </section>
 </aside>
 </div>
@@ -697,15 +785,15 @@ const SYMS=[
   {k:'wild',  zh:'WILD',en:'Wild',  art:'WILD'},
   {k:'fs',    zh:'FREE SPIN',en:'Free Spin',art:'FREE<br>SPIN'}
 ];
-const NSYM=8,WILD=8,SCAT=9,ROWS=4,COLS=5,CH=88;
+const NSYM=8,WILD=8,SCAT=9,ROWS=4,COLS=5;let CH=88;
 /* weights: 8 regular symbols + FREE SPIN (index 8 in the weight row) */
 const DEFAULT={
   w:[0,1,2,3,4].map(()=>[16,16,14,14,11,10,8,7,1.3]),
   pay:[[.03,.05,.10],[.03,.05,.10],[.05,.10,.20],[.05,.10,.20],[.10,.20,.40],[.10,.25,.50],[.15,.30,.80],[.25,.50,1.00]],
-  gB:5.5,gF:15,big:20,tb:[1,2,3,5],tf:[2,4,6,10],fsN:10,fsR:5,cap:2000,bets:[100,200,500,1000,2000]
+  gB:5.5,gF:15,big:20,tb:[1,2,3,5],tf:[2,4,6,10],fsN:10,fsR:5,cap:2000,bets:[100,200,500,1000,2000],buyOn:true,buy:42
 };
 /* default stats: 130M paid spins in C (same engine) */
-const DEF_STATS={n:1.3e8,rtp:.9724,base:.7866,fsr:.1858,ci:.0006,hit:.5167,ldw:.3695,ge1:.1485,ge5:1/25,ge10:1/54,ge25:1/194,ge50:1/568,ge100:1/2037,trig:1/220,avgFs:10.29,fsAvg:40.97,steps:[.483,.280,.130,.059,.026,.012,.005,.005],maxSeen:1215};
+const DEF_STATS={n:1.3e8,rtp:.9724,base:.7866,fsr:.1858,ci:.0006,hit:.5167,ldw:.3695,ge1:.1485,ge5:1/25,ge10:1/54,ge25:1/194,ge50:1/568,ge100:1/2037,trig:1/220,avgFs:10.29,fsAvg:40.97,steps:[.483,.280,.130,.059,.026,.012,.005,.005],maxSeen:1215,fsVal:40.91,buyN:1.2e7,buyCi:.0007};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let CFG=clone(DEFAULT),STATS=DEF_STATS;
 const TARGET=97,TOL=1;
@@ -762,9 +850,11 @@ function spinSeq(cfg,cum,fs,rnd,rec){
   let sc=0;for(let r=0;r<COLS;r++)for(let h=0;h<ROWS;h++)if(G[r][h].s===SCAT)sc++;
   return{init,steps,final:G,win,sc,k,golds,bigs};
 }
+function fsSession(cfg,cum,rnd,rec){const fs=[];let fsWin=0,left=cfg.fsN;while(left>0){left--;const s=spinSeq(cfg,cum,true,rnd,rec);s.retrig=s.sc>=3&&cfg.fsR>0;if(s.retrig)left+=cfg.fsR;fsWin+=s.win;if(rec)fs.push(s);else fs.length++}return{fs,fsWin}}
+function buyRound(cfg,cum,rnd,rec){const S=fsSession(cfg,cum,rnd,rec);const fsWin=Math.min(S.fsWin,cfg.cap);return{b:null,fs:S.fs,base:0,fsWin,tot:fsWin,capped:S.fsWin>cfg.cap,trig:true,fsCount:S.fs.length,bought:true}}
 function playRound(cfg,cum,rnd,rec){
-  const b=spinSeq(cfg,cum,false,rnd,rec);const fs=[];let fsWin=0;
-  if(b.sc>=3){let left=cfg.fsN;while(left>0){left--;const s=spinSeq(cfg,cum,true,rnd,rec);s.retrig=s.sc>=3&&cfg.fsR>0;if(s.retrig)left+=cfg.fsR;fsWin+=s.win;if(rec)fs.push(s);else fs.length++}}
+  const b=spinSeq(cfg,cum,false,rnd,rec);let fs=[],fsWin=0;
+  if(b.sc>=3){const S=fsSession(cfg,cum,rnd,rec);fs=S.fs;fsWin=S.fsWin}
   let base=b.win,tot=base+fsWin,capped=false;
   if(tot>cfg.cap){capped=true;const ex=tot-cfg.cap;if(fsWin>=ex)fsWin-=ex;else{base-=ex-fsWin;fsWin=0}tot=cfg.cap}
   return{b,fs,base,fsWin,tot,capped,trig:b.sc>=3,fsCount:fs.length};
@@ -794,6 +884,11 @@ function renderSpec(){
   ].map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td>${r[2]}</td></tr>`).join('');
   const lab=['没有中奖','1 轮','2 轮','3 轮','4 轮','5 轮','6 轮','7 轮及以上'];
   $('dist').innerHTML=S.steps.map((v,i)=>`<div class="drow ${i===0?'zero':''}"><span>${lab[i]}</span><div class="bar"><i style="width:${Math.max(v*100,.4)}%"></i></div><b>${pct(v,1)}</b></div>`).join('');
+  const brtp=S.fsVal/CFG.buy;
+  document.querySelectorAll('.buyTxt').forEach(e=>e.textContent=CFG.buy);
+  $('fsValTxt').textContent=S.fsVal.toFixed(2);$('buyCalc').textContent=`${S.fsVal.toFixed(2)} ÷ ${CFG.buy} = ${pct(brtp)}`;
+  $('buyRows').innerHTML=[['状态',CFG.buyOn?'开放':'已关闭（按钮隐藏）'],['价格',`${CFG.buy} 倍总下注（总下注 100 → ${fmt(100*CFG.buy)}）`],['获得',`${CFG.fsN} 次免费旋转（可再触发 +${CFG.fsR}）`],['平均获得',`${S.fsVal.toFixed(2)} 倍总下注`],['购买返还率',pct(brtp)]].map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('');
+  $('hdBuy').textContent=CFG.buyOn?`${CFG.buy} 倍 · 返还 ${pct(brtp)}`:'已关闭';
   $('hdRtp').textContent=pct(S.rtp);$('hdHit').textContent=pct(S.hit,1);$('hdFs').textContent=freq(S.trig);$('hdB10').textContent=freq(S.ge10);
 }
 function renderPay(){
@@ -994,24 +1089,27 @@ function fsPopup(title,num,sub1,sub2,tap,autoMs){
 
 
 /* ================= combo tiles ================= */
-function renderTiles(fs){const t=fs?CFG.tf:CFG.tb;$('comboTiles').innerHTML=t.map((m,i)=>`<div class="g-tile${i===3?' x50':''}">×${m}</div>`).join('');$('comboCap').textContent=fs?'FREE SPIN COMBO':'COMBO'}
-function tiles(){return [...document.querySelectorAll('#comboTiles .g-tile')]}
+function renderTiles(fs){const t=fs?CFG.tf:CFG.tb;$('comboTiles').innerHTML=t.map((m,i)=>`<div class="ct${i===0?' on':''}">×${m}</div>`).join('')}
+function tiles(){return [...document.querySelectorAll('#comboTiles .ct')]}
 function tileOn(i,hit){tiles().forEach((t,j)=>{t.classList.toggle('on',j===i);t.classList.toggle('hit',!!hit&&j===i)})}
 
 /* ================= grid DOM ================= */
 const cols=[0,1,2,3,4].map(i=>$('col'+i));
 const EL=new Map();
-function cellEl(c){const d=document.createElement('div');d.className='ccell'+(c.g?' gold':'');d.innerHTML=symHTML(c.s)+(c.big?'<span class="bigtag">BIG</span>':'');d.dataset.id=c.id;EL.set(c.id,d);return d}
-function setCell(d,c){d.className='ccell'+(c.g?' gold':'');d.innerHTML=symHTML(c.s)+(c.big?'<span class="bigtag">BIG</span>':'')}
+function cellEl(c){const d=document.createElement('div');d.className='ccell'+(c.g?' gold':'');d.innerHTML='<i class="card"></i>'+symHTML(c.s)+(c.big?'<span class="bigtag">BIG</span>':'');d.dataset.id=c.id;EL.set(c.id,d);return d}
+function setCell(d,c){d.className='ccell'+(c.g?' gold':'');d.innerHTML='<i class="card"></i>'+symHTML(c.s)+(c.big?'<span class="bigtag">BIG</span>':'')}
+/* the grid fills the screen: cell height follows the column height */
+function measure(){const h=cols[0].clientHeight;if(!h)return;const old=CH;CH=h/ROWS;$('cgrid').style.setProperty('--ch',CH+'px');
+  if(Math.abs(old-CH)>.5)cols.forEach(col=>[...col.children].forEach(d=>{if(d.dataset.id){const row=Math.round(parseFloat(d.style.top)/old);d.style.top=(row*CH)+'px'}}))}
 function drawGrid(G){EL.clear();cols.forEach((col,r)=>{col.innerHTML='';G[r].forEach((c,h)=>{const d=cellEl(c);d.style.top=(h*CH)+'px';col.appendChild(d)})})}
 const reduce2=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,reduce2?Math.min(ms,120):ms));
 function gridPos(r,h){const p=$('phone').getBoundingClientRect(),c=cols[r].getBoundingClientRect();return{x:c.left-p.left+c.width/2,y:c.top-p.top+(h+.5)*CH}}
 
 /* spin-in: blurred strip per column, then the real cells drop in */
-async function spinIn(G){
+async function spinIn(G){measure();
   const fast=reduce2;const T0=fast?300:900,GAP=fast?60:180;let scat=0;const stops=[];
-  cols.forEach((col,r)=>{col.innerHTML='';const st=document.createElement('div');st.className='cstrip';let html='';for(let i=0;i<6;i++){const s=Math.floor(Math.random()*8);html+=`<div class="ccell" style="position:relative">${symHTML(s)}</div>`}st.innerHTML=html;col.appendChild(st)});
+  cols.forEach((col,r)=>{col.innerHTML='';const st=document.createElement('div');st.className='cstrip';let html='';for(let i=0;i<6;i++){const s=Math.floor(Math.random()*8);html+=`<div class="ccell" style="position:relative"><i class="card"></i>${symHTML(s)}</div>`}st.innerHTML=html;col.appendChild(st)});
   SFX.spin();const tk=setInterval(SFX.tick,80);EL.clear();
   let t=T0;
   for(let r=0;r<COLS;r++){
@@ -1035,7 +1133,7 @@ function comboBadge(m,hot){const b=document.createElement('div');b.className='cc
 
 /* play one recorded spin sequence; returns win */
 async function playSeq(seq,bet,fs){
-  clearMarks();renderTiles(fs);tileOn(-1);
+  clearMarks();renderTiles(fs);tileOn(0);
   await spinIn(seq.init);
   let acc=0;
   for(let i=0;i<seq.steps.length;i++){
@@ -1093,7 +1191,7 @@ async function playSeq(seq,bet,fs){
 const NLX=1;/* big-win thresholds are multiples of total bet */
 let points=100000,betIdx=0,busy=false;
 const totBet=()=>CFG.bets[Math.min(betIdx,CFG.bets.length-1)];
-function refreshBet(){betIdx=Math.min(betIdx,CFG.bets.length-1);$('totBet').textContent=fmt(totBet());$('betDown').disabled=busy||betIdx===0;$('betUp').disabled=busy||betIdx===CFG.bets.length-1}
+function refreshBet(){betIdx=Math.min(betIdx,CFG.bets.length-1);$('totBet').textContent=fmt(totBet());$('buyPrice').textContent=fmt(totBet()*CFG.buy);$('buyBtn').hidden=!CFG.buyOn;$('buyBtn').disabled=busy;$('betDown').disabled=busy||betIdx===0;$('betUp').disabled=busy||betIdx===CFG.bets.length-1}
 const setPts=()=>$('myPts').textContent=fmt(points);
 function setBusy(b){busy=b;$('spinBtn').disabled=b;$('spinBtn').classList.toggle('going',b);$('menuBtn').disabled=b;refreshBet()}
 function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,1600)}
@@ -1132,9 +1230,11 @@ async function spin(kind){
 }
 function fsBar(){$('fsCnt').textContent=`${FS.i} / ${FS.n}`;$('fsWin').textContent=fmt(FS.total)}
 async function freeSpins(R,bet){
-  cols.forEach(col=>[...col.children].forEach(d=>{if(d.querySelector('.sym.fs')){d.classList.add('fsHit');const r=cols.indexOf(col),h=Math.round(parseFloat(d.style.top)/CH);const p=gridPos(r,h);starBurst(p.x,p.y,14,1.4,'#bff6ff')}}));
-  SFX.tierUp();await wait(1300);
-  await fsPopup('FREE SPINS',CFG.fsN,`下注 ${fmt(bet)} · 连击倍数 ×${CFG.tf.join(' / ×')}`,`金框概率提高到 ${CFG.gF}%`,'TAP TO START',2500);
+  if(!R.bought){
+    cols.forEach(col=>[...col.children].forEach(d=>{if(d.querySelector('.sym.fs')){d.classList.add('fsHit');const r=cols.indexOf(col),h=Math.round(parseFloat(d.style.top)/CH);const p=gridPos(r,h);starBurst(p.x,p.y,14,1.4,'#bff6ff')}}));
+    SFX.tierUp();await wait(1300);
+  }
+  await fsPopup('FREE SPINS',CFG.fsN,R.bought?`已购买 · 花费 ${fmt(bet*CFG.buy)} · 下注 ${fmt(bet)}`:`下注 ${fmt(bet)} · 连击倍数 ×${CFG.tf.join(' / ×')}`,R.bought?`连击倍数 ×${CFG.tf.join(' / ×')} · 金框 ${CFG.gF}%`:`金框概率提高到 ${CFG.gF}%`,'TAP TO START',2500);
   FS.on=true;FS.n=CFG.fsN;FS.i=0;FS.total=0;$('phone').classList.add('fsmode');renderTiles(true);fsBar();
   for(let i=0;i<R.fs.length;i++){
     FS.i=i+1;fsBar();setWin(`FREE SPIN ${FS.i} / ${FS.n}`,null);
@@ -1156,7 +1256,24 @@ async function freeSpins(R,bet){
 $('betDown').onclick=()=>{if(betIdx>0){betIdx--;refreshBet();SFX.tick()}};
 $('betUp').onclick=()=>{if(betIdx<CFG.bets.length-1){betIdx++;refreshBet();SFX.tick()}};
 $('spinBtn').onclick=()=>spin();
-document.querySelectorAll('.demo[data-demo]').forEach(b=>b.onclick=()=>{const d=b.dataset.demo;if(d==='pay'){if(!busy){$('payLayer').hidden=false;showPhone()}return}spin(d==='spin'?null:d)});
+function openBuy(){
+  if(busy||!CFG.buyOn)return;au();$('payLayer').hidden=true;showPhone();
+  const bet=totBet(),price=bet*CFG.buy;
+  $('buyN').textContent=CFG.fsN;$('buyTxt').innerHTML=`花费 <b>${fmt(price)}</b>（${CFG.buy} × 总下注 ${fmt(bet)}）<br>直接获得 ${CFG.fsN} 次免费旋转，按总下注 ${fmt(bet)} 计算`;
+  $('buyYes').textContent='BUY '+fmt(price);$('buyLayer').hidden=false;SFX.tick();
+}
+$('buyBtn').onclick=openBuy;
+$('buyNo').onclick=()=>{$('buyLayer').hidden=true};
+$('buyLayer').onclick=e=>{if(e.target===$('buyLayer'))$('buyLayer').hidden=true};
+$('buyYes').onclick=async()=>{
+  $('buyLayer').hidden=true;if(busy)return;
+  const bet=totBet(),price=bet*CFG.buy;if(points<price){toast('Not enough points');return}
+  setBusy(true);points-=price;setPts();$('lastWin').textContent='0';SFX.coin();
+  const R=buyRound(CFG,CUM,Math.random,true);
+  await freeSpins(R,bet);
+  setBusy(false);
+};
+document.querySelectorAll('.demo[data-demo]').forEach(b=>b.onclick=()=>{const d=b.dataset.demo;if(d==='pay'){if(!busy){$('payLayer').hidden=false;showPhone()}return}if(d==='buy'){openBuy();return}spin(d==='spin'?null:d)});
 
 /* ================= admin mock ================= */
 let draft=clone(CFG),draftStats=null,simRun=0,pendingWarn=false;
@@ -1166,6 +1283,8 @@ function renderAdmin(){
   $('admPay').innerHTML=`<table class="adm-pt"><thead><tr><th>符号</th><th>3 列</th><th>4 列</th><th>5 列</th></tr></thead><tbody>`+SYMS.slice(0,NSYM).map((s,i)=>`<tr><td><span class="cmb">${symHTML(i,'sm')}<strong style="margin-left:6px">${s.zh}</strong></span></td>${[0,1,2].map(j=>`<td><input type="number" min="0.01" step="0.01" data-p="${i},${j}" value="${draft.pay[i][j]}" aria-label="${s.zh} ${j+3} 列赔率"></td>`).join('')}</tr>`).join('')+`</tbody></table>`;
   $('admGB').value=draft.gB;$('admGF').value=draft.gF;$('admBig').value=draft.big;$('admTB').value=draft.tb.join(', ');$('admTF').value=draft.tf.join(', ');
   $('admFsN').value=draft.fsN;$('admFsR').value=draft.fsR;$('admCap').value=draft.cap;$('admBets').value=draft.bets.join(', ');
+  $('admBuyOn').checked=draft.buyOn;$('admBuy').value=draft.buy;
+  $('admBuyOn').onchange=()=>{draft.buyOn=$('admBuyOn').checked;changed()};$('admBuy').oninput=()=>{draft.buy=+$('admBuy').value;changed()};
   document.querySelectorAll('[data-w]').forEach(i=>i.oninput=()=>{const[r,c]=i.dataset.w.split(',').map(Number);draft.w[r][c]=+i.value;changed()});
   document.querySelectorAll('[data-p]').forEach(i=>i.oninput=()=>{const[r,c]=i.dataset.p.split(',').map(Number);draft.pay[r][c]=+i.value;changed()});
   [['admGB','gB'],['admGF','gF'],['admBig','big'],['admFsN','fsN'],['admFsR','fsR'],['admCap','cap']].forEach(([id,k])=>$(id).oninput=()=>{draft[k]=+$(id).value;changed()});
@@ -1187,6 +1306,7 @@ function validate(){
   if(!okT(tb)||!okT(tf))return'连击倍数需各 4 个正整数，且不递减';
   if(!(Number.isInteger(draft.fsN)&&draft.fsN>=1&&draft.fsN<=50&&Number.isInteger(draft.fsR)&&draft.fsR>=0&&draft.fsR<=50))return'免费旋转次数 1–50，再触发 0–50';
   if(!(Number.isInteger(draft.cap)&&draft.cap>=100))return'派彩上限需为 ≥ 100 的整数';
+  if(!(Number.isInteger(draft.buy)&&draft.buy>=1&&draft.buy<=1000))return'购买价格需为 1–1000 的整数';
   const bets=parseList($('admBets').value);
   if(!(bets.length>=1&&bets.length<=6&&bets.every((x,i)=>Number.isInteger(x)&&x>0&&x%100===0&&(i===0||x>bets[i-1]))))return'下注档位需为 100 的整数倍，1–6 档，从小到大';
   draft.tb=tb;draft.tf=tf;draft.bets=bets;return null;
@@ -1195,19 +1315,23 @@ function changed(init){
   simRun++;draftStats=null;pendingWarn=false;$('admSave').textContent='保存';$('admProg').style.width='0';
   const err=validate(),msg=$('admMsg');
   const same=JSON.stringify(draft)===JSON.stringify(CFG);
-  if(err){msg.className='adm-msg bad';msg.textContent=err;['admRtp','admSplit','admHit','admFs'].forEach(i=>$(i).textContent='—');$('kRtp').className='kpi';return}
+  if(err){msg.className='adm-msg bad';msg.textContent=err;['admRtp','admSplit','admHit','admFs','admBuyRtp'].forEach(i=>$(i).textContent='—');$('kRtp').className='kpi';$('kBuy').className='kpi';return}
   if(same){draftStats=STATS;showStats(STATS);judge();return}
-  ['admRtp','admSplit','admHit','admFs'].forEach(i=>$(i).textContent='—');$('kRtp').className='kpi';
+  ['admRtp','admSplit','admHit','admFs','admBuyRtp'].forEach(i=>$(i).textContent='—');$('kRtp').className='kpi';$('kBuy').className='kpi';
   msg.className='adm-msg warn';msg.textContent='参数已修改，请运行模拟';
 }
-function showStats(S){$('admRtp').textContent=`${pct(S.rtp)} ±${pct(S.ci,2)}`;$('admSplit').textContent=`${pct(S.base,1)} / ${pct(S.fsr,1)}`;$('admHit').textContent=pct(S.hit,1);$('admFs').textContent=freq(S.trig)}
+function showStats(S){const B={rtp:S.fsVal/draft.buy,ci:S.buyCi};$('admBuyRtp').textContent=draft.buyOn?`${pct(B.rtp)} ±${pct(B.ci,2)}`:'已关闭';$('admRtp').textContent=`${pct(S.rtp)} ±${pct(S.ci,2)}`;$('admSplit').textContent=`${pct(S.base,1)} / ${pct(S.fsr,1)}`;$('admHit').textContent=pct(S.hit,1);$('admFs').textContent=freq(S.trig)}
 function verdict(S){const r=S.rtp*100,lo=(S.rtp-S.ci)*100,e=S.ci*100;return(r>=100||lo>=TARGET+TOL)?'bad':(Math.abs(r-TARGET)<=TOL&&e<=0.7)?'ok':'warn'}
-function judge(){const S=draftStats,v=verdict(S),msg=$('admMsg');$('kRtp').className='kpi '+v;
-  msg.className='adm-msg '+v;msg.textContent=v==='bad'?'返还率明显超标（≥ 100%，或区间下沿已超过 98%），禁止保存':v==='warn'?(S.ci*100>0.7?'误差太大，请选择 300 万次以上重新模拟':`返还率不在 ${TARGET-TOL}%–${TARGET+TOL}% 内`):'校验通过'}
+const RANK={ok:0,warn:1,bad:2};
+function verdictAll(S){const v1=verdict(S);if(!draft.buyOn)return{v:v1,v1,v2:null};const v2=verdict({rtp:S.fsVal/draft.buy,ci:S.buyCi});return{v:RANK[v2]>RANK[v1]?v2:v1,v1,v2}}
+function judge(){const S=draftStats,V=verdictAll(S),v=V.v,msg=$('admMsg');$('kRtp').className='kpi '+V.v1;$('kBuy').className='kpi '+(V.v2||'');
+  const who=V.v2&&RANK[V.v2]>RANK[V.v1]?'购买返还率':'返还率';
+  msg.className='adm-msg '+v;msg.textContent=v==='bad'?`${who}明显超标（≥ 100%，或区间下沿已超过 98%），禁止保存`:v==='warn'?((V.v1==='warn'&&S.ci*100>0.7)?'误差太大，请选择 300 万次以上重新模拟':`${who}不在 ${TARGET-TOL}%–${TARGET+TOL}% 内`):'校验通过'}
 $('admRun').onclick=()=>{
   if(validate())return changed();
   const run=++simRun,N=+$('admN').value,cfg=clone(draft),cum=makeCum(cfg),rnd=mulberry(Date.now()&0x7fffffff);
   const A={n:0,base:0,fs:0,sq:0,hit:0,ldw:0,ge1:0,ge5:0,ge10:0,ge25:0,ge50:0,ge100:0,trig:0,fsSp:0,mx:0,steps:new Array(8).fill(0),spins:0};
+  const NB=Math.round(N/10),B={n:0,sum:0,sq:0};
   $('admRun').disabled=true;$('admMsg').className='adm-msg';$('admMsg').textContent='模拟中…';
   const chunk=()=>{
     if(run!==simRun){$('admRun').disabled=false;return}
@@ -1217,10 +1341,12 @@ $('admRun').onclick=()=>{
       A.base+=R.base;A.fs+=R.fsWin;A.sq+=t*t;if(R.b.k>0)A.hit++;if(t>0&&t<1)A.ldw++;if(t>=1)A.ge1++;if(t>=5)A.ge5++;if(t>=10)A.ge10++;if(t>=25)A.ge25++;if(t>=50)A.ge50++;if(t>=100)A.ge100++;
       if(R.trig){A.trig++;A.fsSp+=R.fsCount}if(t>A.mx)A.mx=t;A.steps[Math.min(R.b.k,7)]++;A.spins++;
     }
-    $('admProg').style.width=(A.n/N*100)+'%';
+    $('admProg').style.width=(A.n/N*50)+'%';
     if(A.n<N){setTimeout(chunk,0);return}
+    if(B.n<NB){const e2=Math.min(B.n+1500,NB);for(;B.n<e2;B.n++){const S=fsSession(cfg,cum,rnd,false);const v=Math.min(S.fsWin,cfg.cap);B.sum+=v;B.sq+=v*v}$('admProg').style.width=(50+B.n/NB*50)+'%';setTimeout(chunk,0);return}
     const n=A.n,m=(A.base+A.fs)/n,sd=Math.sqrt(Math.max(A.sq/n-m*m,0));
-    draftStats={n,rtp:m,base:A.base/n,fsr:A.fs/n,ci:1.96*sd/Math.sqrt(n),hit:A.hit/n,ldw:A.ldw/n,ge1:A.ge1/n,ge5:A.ge5/n,ge10:A.ge10/n,ge25:A.ge25/n,ge50:A.ge50/n,ge100:A.ge100/n,trig:A.trig/n,avgFs:A.trig?A.fsSp/A.trig:0,fsAvg:A.trig?A.fs/A.trig:0,steps:A.steps.map(x=>x/A.spins),maxSeen:A.mx};
+    const bm=B.sum/B.n,bsd=Math.sqrt(Math.max(B.sq/B.n-bm*bm,0));
+    draftStats={n,rtp:m,base:A.base/n,fsr:A.fs/n,ci:1.96*sd/Math.sqrt(n),hit:A.hit/n,ldw:A.ldw/n,ge1:A.ge1/n,ge5:A.ge5/n,ge10:A.ge10/n,ge25:A.ge25/n,ge50:A.ge50/n,ge100:A.ge100/n,trig:A.trig/n,avgFs:A.trig?A.fsSp/A.trig:0,fsAvg:A.trig?A.fs/A.trig:0,steps:A.steps.map(x=>x/A.spins),maxSeen:A.mx,fsVal:bm,buyN:B.n,buyCi:1.96*bsd/Math.sqrt(B.n)/cfg.buy};
     $('admRun').disabled=false;showStats(draftStats);judge();
   };
   setTimeout(chunk,0);
@@ -1228,8 +1354,8 @@ $('admRun').onclick=()=>{
 $('admSave').onclick=()=>{
   const msg=$('admMsg');if(validate())return changed();
   if(!draftStats){msg.className='adm-msg warn';msg.textContent='请先运行模拟';return}
-  const v=verdict(draftStats);if(v==='bad'){judge();return}
-  if(v==='warn'&&!pendingWarn){pendingWarn=true;$('admSave').textContent='确认保存';msg.className='adm-msg warn';msg.textContent=`返还率 ${pct(draftStats.rtp)} ±${pct(draftStats.ci,2)} 不完全在目标区间内，再次点击「确认保存」`;return}
+  const v=verdictAll(draftStats).v;if(v==='bad'){judge();return}
+  if(v==='warn'&&!pendingWarn){pendingWarn=true;$('admSave').textContent='确认保存';msg.className='adm-msg warn';msg.textContent=`返还率 ${pct(draftStats.rtp)} ±${pct(draftStats.ci,2)}${draftStats&&draft.buyOn?`、购买返还率 ${pct(draftStats.fsVal/draft.buy)}`:''} 不完全在目标区间内，再次点击「确认保存」`;return}
   CFG=clone(draft);STATS=draftStats;CUM=makeCum(CFG);draft=clone(CFG);pendingWarn=false;$('admSave').textContent='保存';
   renderSpec();renderPay();renderTiles(false);refreshBet();
   msg.className='adm-msg ok';msg.textContent='已保存，规则、数学模型和左侧原型已同步更新（上线前需服务端 1 亿次复核）';
@@ -1238,7 +1364,7 @@ $('admReset').onclick=()=>{draft=clone(DEFAULT);renderAdmin()};
 
 /* ================= init ================= */
 (function(){let G;for(let t=0;t<500;t++){const s=spinSeq(CFG,CUM,false,Math.random,true);if(s.k===0&&s.sc<3){G=s.init;break}}drawGrid(G)})();
-fxInit();buildBulbs();renderTiles(false);renderPay();renderSpec();renderAdmin();refreshBet();setPts();
+fxInit();buildBulbs();renderTiles(false);measure();if(window.ResizeObserver)new ResizeObserver(()=>{if(!busy)measure()}).observe(cols[0]);renderPay();renderSpec();renderAdmin();refreshBet();setPts();
 }
 
 </script>
