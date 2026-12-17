@@ -1234,19 +1234,19 @@ async function freeSpins(R,bet){
     cols.forEach(col=>[...col.children].forEach(d=>{if(d.querySelector('.sym.fs')){d.classList.add('fsHit');const r=cols.indexOf(col),h=Math.round(parseFloat(d.style.top)/CH);const p=gridPos(r,h);starBurst(p.x,p.y,14,1.4,'#bff6ff')}}));
     SFX.tierUp();await wait(1300);
   }
-  await fsPopup('FREE SPINS',CFG.fsN,R.bought?`已购买 · 花费 ${fmt(bet*CFG.buy)} · 下注 ${fmt(bet)}`:`下注 ${fmt(bet)} · 连击倍数 ×${CFG.tf.join(' / ×')}`,R.bought?`连击倍数 ×${CFG.tf.join(' / ×')} · 金框 ${CFG.gF}%`:`金框概率提高到 ${CFG.gF}%`,'TAP TO START',2500);
+  await fsPopup('FREE SPINS',CFG.fsN,R.bought?`BOUGHT FOR ${fmt(bet*CFG.buy)} · BET ${fmt(bet)}`:`BET ${fmt(bet)} · COMBO ×${CFG.tf.join(' / ×')}`,R.bought?`COMBO ×${CFG.tf.join(' / ×')} · GOLD ${CFG.gF}%`:`GOLD SYMBOL CHANCE ${CFG.gF}%`,'TAP TO START',2500);
   FS.on=true;FS.n=CFG.fsN;FS.i=0;FS.total=0;$('phone').classList.add('fsmode');renderTiles(true);fsBar();
   for(let i=0;i<R.fs.length;i++){
     FS.i=i+1;fsBar();setWin(`FREE SPIN ${FS.i} / ${FS.n}`,null);
     const s=R.fs[i];const w=await playSeq(s,bet,true);
     if(w>0){const p0=points;points+=w;FS.total+=w;fsBar();const xb=w/bet;if(xb>=10)await winPopup(w,bet,s.steps[s.steps.length-1].mult,s.k,p0);else await smallWin(w,p0);setPts()}
-    if(s.retrig){FS.n+=CFG.fsR;cols.forEach(col=>[...col.children].forEach(d=>{if(d.querySelector('.sym.fs'))d.classList.add('fsHit')}));await wait(700);await fsPopup('+'+CFG.fsR+' FREE SPINS','+'+CFG.fsR,'免费旋转中再次出现 3 个 FREE SPIN',`共 ${FS.n} 次`,'TAP TO CONTINUE',1800);fsBar()}
+    if(s.retrig){FS.n+=CFG.fsR;cols.forEach(col=>[...col.children].forEach(d=>{if(d.querySelector('.sym.fs'))d.classList.add('fsHit')}));await wait(700);await fsPopup('+'+CFG.fsR+' FREE SPINS','+'+CFG.fsR,'3 FREE SPIN SYMBOLS AGAIN',`${FS.n} IN TOTAL`,'TAP TO CONTINUE',1800);fsBar()}
     await wait(400);
   }
   const total=R.fsWin*bet;/* (cap already applied in R.fsWin) */
   if(Math.abs(total-FS.total)>0.5){points+=total-FS.total;FS.total=total}
   clearMarks();
-  await fsPopup('FREE SPINS COMPLETE',fmt(FS.total),`${FS.n} 次免费旋转累计赢分`,`约 ${(FS.total/bet).toFixed(1)} 倍总下注`,'TAP TO CONTINUE',3000);
+  await fsPopup('FREE SPINS COMPLETE',fmt(FS.total),`TOTAL WIN FROM ${FS.n} FREE SPINS`,`${(FS.total/bet).toFixed(1)}× TOTAL BET`,'TAP TO CONTINUE',3000);
   coinFly(relPos($('winbar')),relPos($('myPts')),20);
   setPts();$('lastWin').textContent=fmt(FS.total);setWin('FREE SPINS WIN',FS.total,FS.total>=bet);
   FS.on=false;$('phone').classList.remove('fsmode');renderTiles(false);
@@ -1259,7 +1259,7 @@ $('spinBtn').onclick=()=>spin();
 function openBuy(){
   if(busy||!CFG.buyOn)return;au();$('payLayer').hidden=true;showPhone();
   const bet=totBet(),price=bet*CFG.buy;
-  $('buyN').textContent=CFG.fsN;$('buyTxt').innerHTML=`花费 <b>${fmt(price)}</b>（${CFG.buy} × 总下注 ${fmt(bet)}）<br>直接获得 ${CFG.fsN} 次免费旋转，按总下注 ${fmt(bet)} 计算`;
+  $('buyN').textContent=CFG.fsN;$('buyTxt').innerHTML=`COST <b>${fmt(price)}</b> (${CFG.buy} × TOTAL BET ${fmt(bet)})<br>${CFG.fsN} FREE SPINS AT TOTAL BET ${fmt(bet)}`;
   $('buyYes').textContent='BUY '+fmt(price);$('buyLayer').hidden=false;SFX.tick();
 }
 $('buyBtn').onclick=openBuy;
