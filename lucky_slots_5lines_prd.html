@@ -172,6 +172,25 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .mini i{border-radius:2px;background:rgba(255,255,255,.12)}
 .mini i.on{background:currentColor}
 
+/* ---------- free spin ---------- */
+.sym.fs{width:86px;height:62px;border-radius:14px;flex-direction:column;background:linear-gradient(160deg,#5ff3ff 0%,#2b7dff 45%,#7a2bff 100%);color:#fff;font-family:var(--display);font-size:19px;line-height:.95;letter-spacing:1px;text-align:center;text-shadow:0 2px 0 #1a1a7a;box-shadow:inset 0 0 0 3px #e9fbff,0 0 14px 4px rgba(90,200,255,.65)}
+.sym.sm.fs{width:34px;height:22px;font-size:7px;border-radius:5px;letter-spacing:0;box-shadow:inset 0 0 0 1.5px #e9fbff}
+.cell.fsHit::before{content:"";position:absolute;inset:4px;border-radius:14px;background:radial-gradient(circle,rgba(150,240,255,.95) 0 35%,rgba(120,200,255,0) 70%);animation:glowPulse .3s ease-in-out infinite alternate}
+.cell.fsHit .sym{position:relative;z-index:1;animation:fsPop .3s ease-in-out infinite alternate}
+@keyframes fsPop{from{transform:scale(1.05)}to{transform:scale(1.28) rotate(4deg)}}
+.g-fsbar{display:none;align-items:center;justify-content:space-around;height:44px;border-radius:14px;background:linear-gradient(180deg,#3a1bb8,#1c0a6a);box-shadow:inset 0 0 0 2px #7cf3ff,0 0 16px 3px rgba(124,243,255,.55);font-family:var(--display)}
+.g-fsbar span{display:flex;flex-direction:column;align-items:center;line-height:1}
+.g-fsbar small{font-size:10px;letter-spacing:2px;color:#bff6ff}
+.g-fsbar b{font-weight:400;font-size:20px;color:#fff;text-shadow:0 0 10px #7cf3ff;font-variant-numeric:tabular-nums}
+.phone.fsmode{background:radial-gradient(120% 70% at 50% 38%,#4a22d1 0%,#24097a 45%,#0a0230 100%)}
+.phone.fsmode .g-logo{display:none}.phone.fsmode .g-fsbar{display:flex}
+.phone.fsmode .g-frame{background:linear-gradient(160deg,#e9fbff 0%,#5ff3ff 25%,#2b4dff 50%,#bff6ff 75%,#5a2bff 100%)}
+.phone.fsmode .g-frame-in{background:linear-gradient(180deg,#140a4a,#06021c)}
+.phone.fsmode .g-mult-row,.phone.fsmode .g-winbar:not(.win){background:linear-gradient(180deg,#1c0a6a,#0a0230)}
+.fsplate{box-shadow:0 0 0 3px #e9fbff,0 0 0 7px #2b4dff,0 0 0 9px #7cf3ff,0 0 36px 10px rgba(124,243,255,.65),inset 0 3px 10px rgba(255,255,255,.18)!important;background:linear-gradient(180deg,#2a1590,#0c0440)!important}
+.fsplate .g-big-n{background:linear-gradient(180deg,#fff 0%,#e9fbff 35%,#7cf3ff 70%,#4aa8ff 100%);-webkit-background-clip:text;background-clip:text}
+#fsLayer .g-big-t{font-size:46px}
+
 /* ---------- big win popup ---------- */
 .g-big{position:absolute!important;inset:0;z-index:auto!important;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
 .g-big-bg{position:absolute;inset:0;z-index:30;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(140,10,25,.75),rgba(10,0,4,.94) 70%);animation:fadeBg .25s ease-out}
@@ -323,6 +342,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <header class="g-top">
     <button class="g-icon" id="menuBtn" aria-label="Paytable"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="#ffe7a3" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <div class="g-logo"><b>LUCKY</b><span>FRUITS 5</span></div>
+    <div class="g-fsbar" aria-live="polite"><span><small>FREE SPINS</small><b id="fsCnt">0 / 9</b></span><span><small>TOTAL WIN</small><b id="fsWin">0</b></span></div>
     <button class="g-icon" id="sndBtn" aria-label="Sound" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3v10l-4-3H3z" fill="#ffe7a3"/><path class="wave" d="M13 7c1.5 1.5 1.5 4.5 0 6M15.5 5c3 3 3 7 0 10" stroke="#ffe7a3" stroke-width="1.8" fill="none" stroke-linecap="round"/><path class="mute" d="M13 7l5 6M18 7l-5 6" stroke="#ffe7a3" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </header>
 
@@ -378,6 +398,17 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     </div>
     <span class="g-tap" id="bigTap" hidden>TAP TO CONTINUE</span>
   </div>
+  <div class="g-big t-mega" id="fsLayer" hidden>
+    <div class="g-big-bg"><div class="g-big-rays"></div><div class="g-big-rays r2"></div><div class="g-big-glow"></div></div>
+    <div class="g-big-box">
+      <span class="g-big-stars" aria-hidden="true">★★★</span>
+      <b class="g-big-t mega" id="fsT">FREE SPINS</b>
+      <div class="g-big-plate fsplate"><span class="g-big-n" id="fsNum">9</span></div>
+      <small id="fsSub"></small>
+      <small id="fsSub2" style="opacity:.8"></small>
+    </div>
+    <span class="g-tap" id="fsTap">TAP TO START</span>
+  </div>
   <canvas class="fx" id="fx" aria-hidden="true"></canvas>
   <div class="g-flash" id="flash"></div>
   <div class="toast" id="toast" hidden></div>
@@ -389,11 +420,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <header class="doc-head">
     <span class="eyebrow">LUCKY SLOTS · 3×3 · 5 LINES</span>
     <h2>Lucky Slots 3×3 五线版 PRD</h2>
-    <p>3 个转轴、每轴显示 3 格（9 个格子各自独立按符号概率抽取），同时判断 5 条固定中奖线，下注为“单线下注 × 5”。盘面有可替代任意符号的 <strong>WILD</strong>（每轴概率单独配置）。只要有中奖线，就转一次<strong>倍数摇杆</strong>：随机 ×2 / ×5 / ×10 / ×50，<strong>本次所有中奖线的派彩都乘以这个倍数</strong>。RTP = 基础派彩 × 平均摇杆倍数，目标 97%。左侧为竖屏全屏游戏原型，可直接操作（带音效，右上角可关闭）；结果以服务端为准，前端只负责动画和展示。</p>
+    <p>3 个转轴、每轴显示 3 格（9 个格子各自独立按符号概率抽取），同时判断 5 条固定中奖线，下注为“单线下注 × 5”。盘面有可替代任意符号的 <strong>WILD</strong>（每轴概率单独配置）。只要有中奖线，就转一次<strong>倍数摇杆</strong>：随机 ×2 / ×5 / ×10 / ×50，<strong>本次所有中奖线的派彩都乘以这个倍数</strong>。另有 <strong>FREE SPIN</strong> 符号：3 个转轴各出现至少 1 个，就送 <strong>9 次免费旋转</strong>，免费旋转的下注取“当天平均下注”和“本次下注”中较小的一档。总 RTP = 基础派彩 × 平均摇杆倍数 × (1 + 9 × 触发概率)，目标 97%。左侧为竖屏全屏游戏原型，可直接操作（带音效，右上角可关闭）；结果以服务端为准，前端只负责动画和展示。</p>
     <dl class="doc-meta">
       <div><dt>返还率</dt><dd id="hdRtp">96.96%</dd></div>
       <div><dt>中奖率</dt><dd id="hdAny">84.0%</dd></div>
       <div><dt>≥ 10 倍总下注</dt><dd id="hdB10">约 1/72</dd></div>
+      <div><dt>免费旋转触发</dt><dd id="hdFs">约 1/206</dd></div>
       <div><dt>理论单次最高</dt><dd id="hdMax">1,202 倍总下注</dd></div>
     </dl>
     <nav class="toc" aria-label="目录">
@@ -427,7 +459,22 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <tbody id="wRows"></tbody>
       <tfoot><tr><td>平均倍数</td><td class="num" id="wSum"></td><td class="num" id="wER"></td></tr></tfoot>
     </table></div>
-    <h4>d. 派彩示例（单线下注 2，总下注 10）</h4>
+    <h4>d. 免费旋转（FREE SPIN）</h4>
+    <div class="demo-row"><button class="demo" data-demo="fs">触发免费旋转</button><button class="demo" data-demo="fsTease">第 3 轴悬念后触发</button></div>
+    <ol>
+      <li><strong>FREE SPIN 符号</strong>：只用来触发免费旋转，<strong>不参与连线</strong>，WILD 也不能替代它；线上只要有 FREE SPIN，这条线就不中奖。</li>
+      <li><strong>触发</strong>：一次付费旋转停下后，3 个转轴<strong>各出现至少 1 个</strong> FREE SPIN（上、中、下任意位置），触发 <b class="fsNTxt">9</b> 次免费旋转。本次旋转的连线派彩照常结算。</li>
+      <li><strong>免费旋转的下注（单线下注 × 5）</strong>：取下面两个金额中<strong>较小</strong>的一个，再向下取到最近的下注档位：
+        <ul><li>当天平均总下注 = 当天所有付费旋转的总下注之和 ÷ 付费旋转次数（按服务器时区 0 点重置，含本次）</li><li>本次触发的总下注</li></ul>
+        这样下大注拉高平均值、再用最小注触发的做法拿不到超出本次下注的奖励。</li>
+      <li><strong>免费旋转规则</strong>：盘面、赔率、倍数摇杆和付费旋转完全相同，不扣积分，派彩直接入账。<strong>免费旋转中出现 3 个 FREE SPIN 不会再次触发</strong>。</li>
+      <li><strong>结算</strong>：9 次自动连续进行，结束后弹出总结，显示免费旋转累计赢分。中途断线时服务端继续结算，重新进入游戏后显示总结。</li>
+    </ol>
+    <div class="tbl"><table>
+      <thead><tr><th>项目</th><th class="num">数值</th></tr></thead>
+      <tbody id="fsRows"></tbody>
+    </table></div>
+    <h4>e. 派彩示例（单线下注 2，总下注 10）</h4>
     <div class="tbl"><table>
       <thead><tr><th>中奖线</th><th class="num">摇杆</th><th class="num">总派彩</th></tr></thead>
       <tbody>
@@ -459,15 +506,34 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <div class="tbl"><table><thead><tr><th>倍数</th><th class="num">权重</th><th class="num">倍数 × 权重</th></tr></thead><tbody id="s3Rows"></tbody>
       <tfoot><tr><td>平均摇杆倍数</td><td></td><td class="num" id="s3Tot"></td></tr></tfoot></table></div>
 
-    <h4>第 4 步：RTP = 基础派彩 × 平均摇杆倍数</h4>
+    <h4>第 4 步：基础 RTP（只算普通旋转）= 基础派彩 × 平均摇杆倍数</h4>
     <p class="callout blue" style="margin:0"><strong id="s4Calc"></strong></p>
     <p>原因：每次旋转的总派彩 = 所有中奖线的派彩之和 × 摇杆倍数，而摇杆倍数和盘面无关，所以“平均派彩”直接等于“平均基础派彩 × 平均倍数”。线和线共用格子不影响这个结果。</p>
 
-    <h4>每次旋转的结果分布（模拟 100 万次，用于判断手感，不影响 RTP）</h4>
+    <h4>第 5 步：免费旋转触发概率</h4>
+    <div class="tbl"><table class="nowrap"><thead><tr><th>计算</th><th></th><th class="num">结果</th></tr></thead><tbody id="s5Rows"></tbody></table></div>
+
+    <h4>第 6 步：一次触发值多少</h4>
+    <p>每次免费旋转的规则和付费旋转相同，按同样的下注计算，平均返还就是第 4 步的基础 RTP：</p>
+    <p class="callout blue" style="margin:0"><strong id="s6Calc"></strong></p>
+
+    <h4>第 7 步：免费旋转对 RTP 的贡献</h4>
+    <p>把一次触发的价值平摊到每次付费旋转上：</p>
+    <p class="callout blue" style="margin:0"><strong id="s7Calc"></strong></p>
+
+    <h4>第 8 步：总 RTP</h4>
+    <p class="callout blue" style="margin:0"><strong id="s8Calc"></strong></p>
+    <ul>
+      <li><strong>为什么基础 RTP 低于 97%</strong>：FREE SPIN 符号占了格子，线上出现它就不中奖，基础派彩会下降；剩下的差额由免费旋转补上。</li>
+      <li><strong>按方案 A 计算下注</strong>：免费旋转的下注只会小于或等于本次下注，所以这里算出的总 RTP 是上限，实际会略低一点（玩家当天下注越平稳，越接近上限）。</li>
+      <li><strong>免费旋转里不能再触发</strong>：如果以后允许再触发，一次触发的平均次数会变成 9 ÷ (1 − 9 × 触发概率)，需要重新配平。</li>
+    </ul>
+
+    <h4>付费旋转的结果分布（模拟 100 万次，不含免费旋转，用于判断手感，不影响 RTP）</h4>
     <div class="dist" id="dist"></div>
     <div class="callout"><strong>待确认：单次派彩上限。</strong>理论最高 <b id="maxTxt"></b> 倍总下注。建议设上限（如 1,000 倍），超出部分不派发；设定后 RTP 需重算。</div>
     <h4>上线验收</h4>
-    <p>服务端模拟 1,000 万次旋转：RTP 与理论值偏差 ≤ ±1%，中奖率和“赢 ≥ 总下注”的频率偏差 ≤ ±1%。每次改配置都要重新验收。</p>
+    <p>服务端模拟 1,000 万次付费旋转（含触发的免费旋转，免费旋转按本次下注计算）：总 RTP 与理论值偏差 ≤ ±1%，中奖率、“赢 ≥ 总下注”的频率和免费旋转触发频率偏差 ≤ ±1%。每次改配置都要重新验收。</p>
   </section>
 
   <section class="sec" id="ADM">
@@ -487,12 +553,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         <tbody id="admW"></tbody>
       </table></div>
       <div class="adm-sub"><span>权重合计 <b id="admWSum">100</b></span><span>平均倍数 <b id="admER">×3.10</b></span></div>
+      <h5>免费旋转</h5>
+      <div class="adm-bets"><span>触发后免费旋转次数</span><input type="number" min="1" max="50" step="1" id="admFsN" value="9" style="width:90px!important" aria-label="免费旋转次数"><span class="note">1–50 的整数；FREE SPIN 符号概率在上方“符号概率”表里配置</span></div>
+      <div class="adm-sub"><span>单轴出现概率 <b id="admFsReel">—</b></span><span>触发概率 <b id="admFsP">—</b></span><span>一次触发价值 <b id="admFsV">—</b></span><span>免费旋转贡献 <b id="admFsC">—</b></span><span>基础 RTP <b id="admBase">—</b></span></div>
       <h5>单线下注档位</h5>
       <div class="adm-bets"><input type="text" id="admBets" value="2, 4, 10, 20, 40" aria-label="单线下注档位"><span class="note">正偶数，逗号分隔，1–6 档，从小到大；总下注 = 单线下注 × 5</span></div>
       <div class="adm-foot">
         <div class="kpi" id="kRtp"><small>返还率</small><b id="admRtp">—</b></div>
         <div class="kpi"><small>中奖率</small><b id="admAny">—</b></div>
         <div class="kpi"><small>赢 ≥ 总下注</small><b id="admGe">—</b></div>
+        <div class="kpi"><small>免费旋转触发</small><b id="admFsF">—</b></div>
         <span class="adm-msg" id="admMsg" role="status"></span>
         <div class="adm-btns"><button class="adm-ghost" id="admReset">恢复默认</button><button class="adm-save" id="admSave">保存</button></div>
       </div>
@@ -501,14 +571,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <div class="tbl"><table>
       <thead><tr><th>配置项</th><th>规则</th></tr></thead>
       <tbody>
-        <tr><td>符号概率</td><td>每个转轴单独配置 7 个符号（含 WILD）的概率，0–99 的整数，每轴合计必须等于 100%</td></tr>
+        <tr><td>符号概率</td><td>每个转轴单独配置 8 个符号（含 WILD、FREE SPIN）的概率，0–99 的整数，每轴合计必须等于 100%</td></tr>
         <tr><td>赔率</td><td>大于 0，0.5 的倍数</td></tr>
         <tr><td>摇杆权重</td><td>0–100，最多一位小数，合计必须等于 100</td></tr>
+        <tr><td>免费旋转次数</td><td>1–50 的整数</td></tr>
         <tr><td>下注档位</td><td>1–6 档，从小到大；赔率含 0.5 时必须全部为偶数</td></tr>
-        <tr><td>返还率</td><td>96%–98% 绿色，直接保存；其他低于 100% 的值黄色，需二次确认；≥ 100% 红色，禁止保存</td></tr>
+        <tr><td>返还率</td><td>按总 RTP（含免费旋转）判断：96%–98% 绿色，直接保存；其他低于 100% 的值黄色，需二次确认；≥ 100% 红色，禁止保存</td></tr>
       </tbody>
     </table></div>
-    <p class="note">保存后生成新的配置版本号（各轴符号概率、赔率、权重、档位），只对之后的旋转生效。</p>
+    <p class="note">保存后生成新的配置版本号（各轴符号概率、赔率、权重、免费旋转次数、档位），只对之后的旋转生效。</p>
   </section>
 
   <section class="sec" id="F">
@@ -519,6 +590,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <thead><tr><th>区域</th><th>内容</th></tr></thead>
       <tbody>
         <tr><td>顶栏</td><td>左：菜单（打开赔率表）；中：游戏标题（中奖时发光）；右：声音开关</td></tr>
+        <tr><td>免费旋转模式</td><td>触发后整个游戏背景从红色切换为蓝紫色，顶栏标题换成“FREE SPINS 3 / 9”和累计赢分；SPIN 按钮和下注按钮禁用，自动连续旋转</td></tr>
         <tr><td>倍数条</td><td>固定展示 ×2 / ×5 / ×10 / ×50 四格。有中奖时跑灯，停在抽中的倍数并持续闪光</td></tr>
         <tr><td>转轴区</td><td>金色边框一圈跑马灯（待机慢闪、转动中加快、中奖时快闪），框内 3×3 盘面，左右两侧 1–5 号线标，中奖时点亮跳动</td></tr>
         <tr><td>赢分条</td><td>待旋转显示 GOOD LUCK!；中奖时左侧逐个弹出中奖线号彩色圆点，显示“N LINES WIN”和滚动的赢分；赢分 ≥ 总下注时变金底</td></tr>
@@ -546,7 +618,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <li><strong>赢分</strong>：爆金币展示（见 c），结束后赢分条定格。</li>
       <li>没中奖：转轴停下后显示 NO WIN，立即可以再转。</li>
     </ol>
-    <h4>c. 赢分展示：爆奖弹窗</h4>
+    <h4>c. 免费旋转流程</h4>
+    <div class="demo-row"><button class="demo" data-demo="fs">触发免费旋转</button><button class="demo" data-demo="fsTease">第 3 轴悬念后触发</button></div>
+    <ol>
+      <li><strong>悬念</strong>：前两轴都已出现 FREE SPIN 时，第 3 轴加长到 3.8s，金色闪烁、其余两轴压暗，播放上升音（与 7 / BAR 的悬念共用）。</li>
+      <li><strong>先结算本次</strong>：本次付费旋转的连线、倍数、赢分照常展示完。</li>
+      <li><strong>触发展示</strong>：盘面上所有 FREE SPIN 格子放大发光约 1.2s，随后全屏闪白、震屏，弹出“FREE SPINS 9”弹窗，下方写明本轮下注：“当天平均 X / 本次 Y → 免费旋转下注 Z”。点击或 2.5s 后开始。</li>
+      <li><strong>免费旋转中</strong>：背景切换为蓝紫色，顶栏显示剩余次数和累计赢分。每次旋转的动画与付费旋转相同；10 倍以上的爆奖弹窗不再等待点击，2.5s 后自动继续。</li>
+      <li><strong>总结</strong>：9 次结束后弹出“FREE SPINS COMPLETE”，数字牌滚动显示累计赢分，金币飞向余额；点击或 3s 后关闭，背景切回红色。</li>
+    </ol>
+    <h4>d. 赢分展示：爆奖弹窗</h4>
     <div class="demo-row"><button class="demo" data-demo="small">小奖</button><button class="demo" data-demo="nice">NICE WIN</button><button class="demo" data-demo="big">BIG WIN</button><button class="demo" data-demo="mega">MEGA WIN</button><button class="demo" data-demo="super">SUPER WIN</button><button class="demo" data-demo="lose">未中奖</button></div>
     <ol>
       <li><strong>赢分 ≥ 总下注</strong>：弹出全屏爆奖弹窗。打开瞬间全屏闪白 + 震屏 + 金色冲击波，金币和星光从中心炸开，之后金币持续向上喷射；双层光芒反向旋转，中间金框数字牌从 0 一路往上滚，每跳一下轻微放大并有计数音，<strong>余额和赢分同步上涨</strong>。</li>
@@ -570,14 +651,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <section class="sec" id="LOG">
     <div class="sec-hd"><h3><span class="fid">5</span>旋转记录（后台）</h3></div>
     <div class="tbl"><table class="nowrap">
-      <thead><tr><th>订单号</th><th>会员名</th><th>时间</th><th class="num">总下注</th><th>盘面（上/中/下）</th><th>中奖线</th><th class="num">摇杆</th><th class="num">派彩</th><th class="num">净输赢</th><th>版本</th></tr></thead>
+      <thead><tr><th>订单号</th><th>会员名</th><th>时间</th><th>类型</th><th class="num">总下注</th><th>盘面（上/中/下）</th><th>中奖线</th><th class="num">摇杆</th><th class="num">派彩</th><th class="num">净输赢</th><th>版本</th></tr></thead>
       <tbody>
-        <tr><td>SL5-001</td><td>okbet_88</td><td>12-15 14:21:35</td><td class="num">10</td><td>橙樱橙 / 樱铃樱 / BAR BAR 铃</td><td>L1 水果拼盘</td><td class="num">×2</td><td class="num">2</td><td class="num">−8</td><td>v1</td></tr>
-        <tr><td>SL5-002</td><td>okbet_88</td><td>12-15 14:21:41</td><td class="num">10</td><td>樱铃柠 / BAR 橙 7 / 柠樱铃</td><td>—</td><td class="num">—</td><td class="num">0</td><td class="num">−10</td><td>v1</td></tr>
-        <tr><td>SL5-003</td><td>okbet_88</td><td>12-15 14:22:03</td><td class="num">10</td><td>铃 BAR 樱 / 樱柠铃 / BAR BAR BAR</td><td>L2 水果拼盘<br>L4 7 三连</td><td class="num">×5</td><td class="num">305</td><td class="num">+295</td><td>v1</td></tr>
+        <tr><td>SL5-001</td><td>okbet_88</td><td>12-15 14:21:35</td><td>付费</td><td class="num">10</td><td>橙樱橙 / 樱铃樱 / BAR BAR 铃</td><td>L1 水果拼盘</td><td class="num">×2</td><td class="num">2</td><td class="num">−8</td><td>v1</td></tr>
+        <tr><td>SL5-002</td><td>okbet_88</td><td>12-15 14:21:41</td><td>付费</td><td class="num">10</td><td>樱铃柠 / BAR 橙 7 / 柠樱铃</td><td>—</td><td class="num">—</td><td class="num">0</td><td class="num">−10</td><td>v1</td></tr>
+        <tr><td>SL5-003</td><td>okbet_88</td><td>12-15 14:22:03</td><td>付费</td><td class="num">10</td><td>铃 BAR 樱 / 樱柠铃 / BAR BAR BAR</td><td>L2 水果拼盘<br>L4 7 三连</td><td class="num">×5</td><td class="num">305</td><td class="num">+295</td><td>v1</td></tr>
+        <tr><td>SL5-004</td><td>okbet_88</td><td>12-15 14:22:20</td><td>付费 · 触发免费旋转</td><td class="num">20</td><td>FREE 樱 柠 / 铃 FREE 橙 / 柠 樱 FREE</td><td>—</td><td class="num">—</td><td class="num">0</td><td class="num">−20</td><td>v1</td></tr>
+        <tr><td>SL5-004-F1</td><td>okbet_88</td><td>12-15 14:22:26</td><td>免费 1/9（父单 SL5-004）</td><td class="num">10 <span class="note">平均 12 / 本次 20</span></td><td>樱樱橙 / 柠 WILD 柠 / BAR 铃 7</td><td>L2 樱桃三连</td><td class="num">×5</td><td class="num">10</td><td class="num">+10</td><td>v1</td></tr>
       </tbody>
     </table></div>
-    <p>记录 9 格盘面、摇杆倍数和配置版本，可完整还原派彩。汇总行显示总下注、总派彩、实际返还率和各摇杆倍数的实际次数。前台积分记录（Slots 分类）每次旋转一条。<span class="note">表格为示例数据。</span></p>
+    <p>记录 9 格盘面、摇杆倍数和配置版本，可完整还原派彩。免费旋转单独记一条，带父单号、序号（1/9）和下注依据（当天平均总下注、本次总下注、取用档位），下注金额不扣积分，净输赢 = 派彩。汇总行显示总下注、总派彩、实际返还率和各摇杆倍数的实际次数。前台积分记录（Slots 分类）每次旋转一条。<span class="note">表格为示例数据。</span></p>
   </section>
 </aside>
 </div>
@@ -592,9 +675,10 @@ const SYMS=[
   {k:'bell',  zh:'铃铛',en:'Bell',  g:'high', art:'🔔'},
   {k:'bar',   zh:'BAR', en:'BAR',   g:'high', art:'BAR'},
   {k:'seven', zh:'7',   en:'Seven', g:'high', art:'7'},
-  {k:'wild',  zh:'WILD',en:'Wild',  g:'wild', art:'WILD'}
+  {k:'wild',  zh:'WILD',en:'Wild',  g:'wild', art:'WILD'},
+  {k:'fs',    zh:'FREE SPIN',en:'Free Spin',g:'fs',art:'FREE<br>SPIN'}
 ];
-const NS=SYMS.length,WI=6;
+const NS=SYMS.length,WI=6,FI=7;
 const COMBOS=[
   {k:'fruitMix',zh:'水果拼盘',en:'FRUIT PLATTER',desc:'任意三个水果'},
   {k:'highMix', zh:'幸运组合',en:'LUCKY COMBO',  desc:'任意三个高级'},
@@ -609,7 +693,7 @@ const COMBOS=[
 const MULTS=[2,5,10,50];
 const LINES=[[1,1,1],[0,0,0],[2,2,2],[0,1,2],[2,1,0]];
 const LHEX=['#ff3b5c','#ffd23f','#3ee07a','#38c8ff','#ff6bf0'];
-const DEFAULT={c:[[29,17,10,22,13,8,1],[28,17,10,22,13,8,2],[29,17,10,22,13,8,1]],m:{fruitMix:0.5,highMix:0.5,cherry3:1,bell3:2,lemon3:3.5,bar3:8,orange3:15,seven3:30,wild3:50},w:[75,16,7.5,1.5],bets:[2,4,10,20,40]};
+const DEFAULT={c:[[29,17,10,16,13,8,1,6],[28,17,10,16,13,8,2,6],[29,17,10,16,13,8,1,6]],m:{fruitMix:0.5,highMix:0.5,cherry3:1,bell3:2,lemon3:3.5,bar3:8,orange3:15,seven3:30,wild3:50},w:[73,17.5,7.5,2],fsN:9,bets:[2,4,10,20,40]};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let CFG=clone(DEFAULT);
 const NL=5, TARGET=97, TOL=1;
@@ -620,11 +704,12 @@ const fmt=n=>Math.round(n).toLocaleString('en-US');
 const pct=(x,d=2)=>(x*100).toFixed(d)+'%';
 const pctA=(x,d=2)=>x>0&&x<0.0001?(x*100).toFixed(4)+'%':pct(x,d);
 const freq=x=>x>0?'约 1/'+(1/x<10?(1/x).toFixed(1):fmt(1/x)):'—';
-function symHTML(i,size){const s=SYMS[i];const cls='sym'+(size?' '+size:'')+(s.k==='bar'?' bar':'')+(s.k==='seven'?' seven':'')+(s.k==='wild'?' wild':'');return `<span class="${cls}" aria-label="${s.en}">${s.art}</span>`;}
-const T=(a,b,c)=>a*49+b*7+c;
+function symHTML(i,size){const s=SYMS[i];const cls='sym'+(size?' '+size:'')+(s.k==='bar'?' bar':'')+(s.k==='seven'?' seven':'')+(s.k==='wild'?' wild':'')+(s.k==='fs'?' fs':'');return `<span class="${cls}" aria-label="${s.en}">${s.art}</span>`;}
+const T=(a,b,c)=>a*64+b*8+c;
 function comboTable(){
-  const t=new Int8Array(343).fill(-1);
+  const t=new Int8Array(512).fill(-1);
   for(let a=0;a<NS;a++)for(let b=0;b<NS;b++)for(let c=0;c<NS;c++){
+    if(a===FI||b===FI||c===FI){t[T(a,b,c)]=-1;continue}
     const nw=[a,b,c].filter(x=>x!==WI);let k=-1;
     if(!nw.length)k=COMBOS.findIndex(x=>x.sym===WI);
     else if(nw.every(x=>x===nw[0]))k=COMBOS.findIndex(x=>x.sym===nw[0]);
@@ -640,8 +725,9 @@ function lineCalc(cfg){
   for(let a=0;a<NS;a++)for(let b=0;b<NS;b++)for(let c=0;c<NS;c++){const ci=CT[T(a,b,c)];if(ci>=0)prob[ci]+=P[0][a]*P[1][b]*P[2][c]}
   let hit=0,rtp=0;const rows=COMBOS.map((c,i)=>{const pr=prob[i],m=+cfg.m[c.k]||0;hit+=pr;rtp+=pr*m;return{...c,prob:pr,m,contrib:pr*m}});
   const sums=cfg.c.map(r=>r.reduce((a,x)=>a+(+x||0),0));
-  const F=cfg.c.map(r=>r[0]+r[1]+r[2]),G=cfg.c.map(r=>r[3]+r[4]+r[5]),W=cfg.c.map(r=>r[WI]);
-  return{rows,hit,rtp,F,G,W,sums};
+  const F=cfg.c.map(r=>r[0]+r[1]+r[2]),G=cfg.c.map(r=>r[3]+r[4]+r[5]),W=cfg.c.map(r=>r[WI]),FS=cfg.c.map(r=>+r[FI]||0);
+  const reelFs=FS.map(q=>1-Math.pow(1-q/100,3)),fsP=reelFs[0]*reelFs[1]*reelFs[2];
+  return{rows,hit,rtp,F,G,W,FS,reelFs,fsP,sums};
 }
 function wProbs(cfg){const s=cfg.w.reduce((a,x)=>a+(+x||0),0)||1;return cfg.w.map(x=>(+x||0)/s)}
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -660,7 +746,8 @@ function exactSpin(cfg,N=1000000){
     for(let q=0;q<4;q++){const pq=P[q];if(!pq)continue;const x=S*MULTS[q]/NL;if(x<1)ldw+=pq;for(let t=0;t<TH.length;t++)if(x>=TH[t])ge[t]+=pq}
   }
   const maxPay=Math.max(...M),maxMult=Math.max(...MULTS.filter((m,i)=>P[i]>0));
-  return{rtp:lc.rtp*ER,base:lc.rtp,ER,any:any/N,ldw:ldw/N,zero:1-any/N,ge1:ge[0]/N,b2:ge[1]/N,b5:ge[2]/N,b10:ge[3]/N,b25:ge[4]/N,b50:ge[5]/N,b100:ge[6]/N,max:maxPay*maxMult,nl:nl.map(x=>x/N)};
+  const fsN=+cfg.fsN||0,R0=lc.rtp*ER;
+  return{rtp:R0*(1+fsN*lc.fsP),R0,fsP:lc.fsP,fsN,fsC:R0*fsN*lc.fsP,base:lc.rtp,ER,any:any/N,ldw:ldw/N,zero:1-any/N,ge1:ge[0]/N,b2:ge[1]/N,b5:ge[2]/N,b10:ge[3]/N,b25:ge[4]/N,b50:ge[5]/N,b100:ge[6]/N,max:maxPay*maxMult,nl:nl.map(x=>x/N)};
 }
 
 /* ================= spec rendering ================= */
@@ -686,12 +773,22 @@ function renderSpec(){
   $('maxTxt').textContent=fmt(S.max);
   [['fLdw',S.ldw],['fNice',S.ge1-S.b10],['bigF',S.b10],['megaF',S.b25],['superF',S.b50]].forEach(([id,v])=>{$(id).textContent=pct(v,2)+'（'+freq(v)+'）'});
   $('ldwTxt').textContent=pct(S.ldw,1);
+  $('hdFs').textContent=freq(S.fsP);
+  document.querySelectorAll('.fsNTxt').forEach(e=>e.textContent=CFG.fsN);
+  $('fsRows').innerHTML=[
+    ['FREE SPIN 符号概率（1 / 2 / 3 轴，每格）',c.FS.join(' / ')+'%'],
+    ['单轴至少出现 1 个',c.reelFs.map(x=>pct(x)).join(' / ')],
+    ['触发概率（3 轴同时满足）',pctA(S.fsP,3)+'（'+freq(S.fsP)+'）'],
+    ['免费旋转次数',CFG.fsN+' 次'],
+    ['一次触发平均价值',(CFG.fsN*S.R0).toFixed(2)+' 倍总下注'],
+    ['基础 RTP / 免费旋转贡献 / 总 RTP',pct(S.R0)+' / '+pct(S.fsC)+' / '+pct(S.rtp)]
+  ].map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('');
   $('hdRtp').textContent=pct(S.rtp);$('hdAny').textContent=pct(S.any,1);$('hdB10').textContent=freq(S.b10);$('hdMax').textContent=fmt(S.max)+' 倍总下注';
   renderSteps();
 }
 function renderSteps(){
   const c=lineCalc(CFG),P=wProbs(CFG),ER=MULTS.reduce((a,m,i)=>a+m*P[i],0),pc=CFG.c;
-  $('s0Rows').innerHTML=SYMS.map((s,i)=>`<tr><td>${s.zh}</td>${pc.map(r=>`<td class="num">${r[i]}%</td>`).join('')}<td>${s.g==='fruit'?'水果组':s.g==='high'?'高级组':'可替代任意符号'}</td></tr>`).join('')+`<tr><td><strong>合计</strong></td>${c.sums.map(v=>`<td class="num"><strong>${v}%</strong></td>`).join('')}<td></td></tr>`;
+  $('s0Rows').innerHTML=SYMS.map((s,i)=>`<tr><td>${s.zh}</td>${pc.map(r=>`<td class="num">${r[i]}%</td>`).join('')}<td>${s.g==='fruit'?'水果组':s.g==='high'?'高级组':s.g==='fs'?'触发免费旋转，不参与连线':'可替代任意符号'}</td></tr>`).join('')+`<tr><td><strong>合计</strong></td>${c.sums.map(v=>`<td class="num"><strong>${v}%</strong></td>`).join('')}<td></td></tr>`;
   const W=c.W,ww=`${W[0]}% × ${W[1]}% × ${W[2]}%`;
   const calc=r=>{
     if(r.k==='wild3')return ww;
@@ -704,7 +801,17 @@ function renderSteps(){
   $('s2Tot').textContent=pct(c.rtp);
   $('s3Rows').innerHTML=MULTS.map((m,i)=>`<tr><td>×${m}</td><td class="num">${+(P[i]*100).toFixed(1)}%</td><td class="num">${(m*P[i]).toFixed(3)}</td></tr>`).join('');
   $('s3Tot').textContent='×'+ER.toFixed(3);
-  $('s4Calc').textContent=`${pct(c.rtp)} × ${ER.toFixed(3)} = ${pct(c.rtp*ER)}`;
+  const R0=c.rtp*ER,N=CFG.fsN,fp=c.fsP;
+  $('s4Calc').textContent=`基础 RTP = ${pct(c.rtp,3)} × ${ER.toFixed(3)} = ${pct(R0)}`;
+  $('s5Rows').innerHTML=[
+    ['① 单格不是 FREE SPIN',c.FS.map(q=>`1 − ${q}% = ${100-q}%`).join('；')],
+    ['② 一个轴 3 格都不是',c.FS.map(q=>`${100-q}%³ = ${pct(Math.pow(1-q/100,3))}`).join('；')],
+    ['③ 一个轴至少有 1 个',c.reelFs.map(x=>`1 − ${pct(1-x)} = ${pct(x)}`).join('；')],
+    ['④ 3 个轴同时满足',`${c.reelFs.map(x=>pct(x)).join(' × ')} = ${pctA(fp,4)}（${freq(fp)}）`]
+  ].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td></td></tr>`).join('');
+  $('s6Calc').textContent=`一次触发价值 = ${N} 次 × ${pct(R0)} = ${(N*R0).toFixed(3)} 倍总下注`;
+  $('s7Calc').textContent=`免费旋转贡献 = 触发概率 × 一次触发价值 = ${pctA(fp,4)} × ${(N*R0).toFixed(3)} = ${pct(fp*N*R0)}`;
+  $('s8Calc').textContent=`总 RTP = 基础 RTP × (1 + ${N} × 触发概率) = ${pct(R0)} × ${(1+N*fp).toFixed(5)} = ${pct(R0*(1+N*fp))}（= ${pct(R0)} + ${pct(fp*N*R0)}）`;
 }
 function renderPay(){
   const c=lineCalc(CFG);const rows=[...c.rows].sort((a,b)=>b.m-a.m);
@@ -793,7 +900,9 @@ function bestLine(wins){return [...wins].sort((a,b)=>b.m-a.m||a.L-b.L)[0]}
 const cellsHTML=arr=>arr.map(k=>`<div class="cell">${symHTML(k)}</div>`).join('');
 function drawStatic(g){reels.forEach((s,i)=>{s.getAnimations().forEach(a=>a.cancel());s.style.transform='translateY(0)';s.innerHTML=cellsHTML(g[i])})}
 const wait=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,150):ms));
-function teaseFor(g){return LINES.some(r=>{const a=g[0][r[0]],b=g[1][r[1]];return a===b&&(a===5||a===4)})}
+const hasFs=col=>col.includes(FI);
+const fsTrig=g=>g.every(hasFs);
+function teaseFor(g){return (hasFs(g[0])&&hasFs(g[1]))||LINES.some(r=>{const a=g[0][r[0]],b=g[1][r[1]];return a===b&&(a===5||a===4)})}
 function cellPos(reel,row){const p=$('phone').getBoundingClientRect(),r=$('reels').getBoundingClientRect();return{x:r.left-p.left+(reel+.5)*r.width/3,y:r.top-p.top+(row+.5)*r.height/3}}
 function spinReel(i,to,dur){
   const s=reels[i],el=reelEls[i];
@@ -902,7 +1011,7 @@ function payout(wins,r){return wins.reduce((a,w)=>a+w.m,0)*r}
 
 /* demo helpers */
 function findStops(test){
-  for(let t=0;t<300000;t++){const g=randomGrid();const w=evalGrid(g);if(test(w))return g}
+  for(let t=0;t<300000;t++){const g=randomGrid();const w=evalGrid(g);if(test(w,g))return g}
   return null;
 }
 function demo(kind){
@@ -921,30 +1030,24 @@ function demo(kind){
     case 'lose':return{st:findStops(w=>w.length===0),r:null};
     case 'wild':return{st:findStops(w=>w.some(x=>x.syms.includes(WI)&&x.ci>=2)),r:5};
     case 'wild3':return{st:findStops(w=>w.some(x=>x.ci===8)),r:2};
+    case 'fs':return{st:findStops((w,g)=>fsTrig(g)&&w.length>=1&&g[0].filter(x=>x===FI).length===1),r:2};
+    case 'fsTease':return{st:findStops((w,g)=>fsTrig(g)&&w.length===0),r:null};
   }
   return null;
 }
 
 /* ================= spin ================= */
 function showPhone(){const ph=$('phone');const r=ph.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight+1)ph.scrollIntoView({behavior:reduce?'auto':'smooth',block:r.height>innerHeight?'start':'center'})}
-async function spin(kind){
-  if(busy)return;
-  au();
-  $('payLayer').hidden=true;showPhone();
-  const tb=totBet(),lb=lineBet();
-  if(points<tb){toast('Not enough points');return}
-  setBusy(true);clearWins();
-  points-=tb;setPts();$('lastWin').textContent='0';
-  const d=kind?demo(kind):null;
-  const target=(d&&d.st)||randomGrid();
+/* one round (paid or free): reels → lines → multiplier → payout display. Returns payout. */
+async function playRound(target,lb,rForce,free){
+  const tb=lb*NL;
   const wins=evalGrid(target);
-  const r=wins.length?((d&&d.r)||drawMult()):0;
+  const r=wins.length?(rForce||drawMult()):0;
   const pay=payout(wins,r)*lb;
-  setWin('GOOD LUCK!',null);
-  phase('spin','转动中');runNeedle(wins.length?6000:2500);
+  setWin(free?`FREE SPIN ${FS.i} / ${FS.n}`:'GOOD LUCK!',null);
+  phase('spin',free?`免费旋转 ${FS.i}/${FS.n}`:'转动中');runNeedle(wins.length?6000:2500);
   await animateReels(target);
-  if(!wins.length){setWin('NO WIN',null);phase('idle','未中奖');setBusy(false);return}
-  const Ls=wins.map(w=>w.L);
+  if(!wins.length){setWin('NO WIN',null);phase('idle','未中奖');return 0}
   phase('hold','逐条画出中奖线');
   await showLines(wins,lb);
   phase('stop','倍数抽取');
@@ -959,7 +1062,65 @@ async function spin(kind){
   else await smallWin(pay,p0);
   setPts();$('lastWin').textContent=fmt(pay);
   setWin('WIN',pay,xb>=1);
+  return pay;
+}
+const TODAY={sum:0,cnt:0};
+const FS={on:false,i:0,n:0,total:0};
+async function spin(kind){
+  if(busy)return;
+  au();
+  $('payLayer').hidden=true;showPhone();
+  const tb=totBet(),lb=lineBet();
+  if(points<tb){toast('Not enough points');return}
+  setBusy(true);clearWins();
+  points-=tb;setPts();$('lastWin').textContent='0';
+  TODAY.sum+=tb;TODAY.cnt++;
+  const d=kind?demo(kind):null;
+  const target=(d&&d.st)||randomGrid();
+  await playRound(target,lb,d&&d.r,false);
+  if(fsTrig(target)&&CFG.fsN>0)await freeSpins(tb);
   phase('idle','待旋转');setBusy(false);
+}
+function fsBetFor(trigTb){
+  const avg=TODAY.sum/Math.max(TODAY.cnt,1),cap=Math.min(avg,trigTb);
+  const tiers=CFG.bets.map(b=>b*NL).filter(t=>t<=cap+1e-9);
+  return{avg,trigTb,tb:tiers.length?tiers[tiers.length-1]:CFG.bets[0]*NL};
+}
+function fsPopup(title,num,sub1,sub2,tap,autoMs){
+  return new Promise(res=>{
+    const L=$('fsLayer');$('fsT').textContent=title;$('fsNum').textContent=num;$('fsSub').textContent=sub1;$('fsSub2').textContent=sub2||'';$('fsTap').textContent=tap;
+    $('fsT').classList.remove('up');void $('fsT').offsetWidth;$('fsT').classList.add('up');
+    L.hidden=false;const c=relPos($('fsNum'));
+    flash();shake();ring(c,'#7cf3ff');SFX.boom();SFX.fanfare();
+    starBurst(c.x,c.y,30,2,'#bff6ff');confetti(c.x,c.y,70,1.2);coinBurst(c.x,c.y,30,1.1);
+    let done=false;const close=()=>{if(done)return;done=true;L.hidden=true;L.onclick=null;res()};
+    L.onclick=close;setTimeout(close,reduce?300:autoMs);
+  });
+}
+function fsBar(){$('fsCnt').textContent=`${FS.i} / ${FS.n}`;$('fsWin').textContent=fmt(FS.total)}
+async function freeSpins(trigTb){
+  const B=fsBetFor(trigTb),lb=B.tb/NL;
+  /* highlight the FREE SPIN cells */
+  $('linesSvg').innerHTML='';hitCells([]);litMarks([]);$('lineBadge').hidden=true;
+  reels.forEach((s,reel)=>[...s.children].forEach(c=>{if(c.querySelector('.sym.fs'))c.classList.add('fsHit')}));
+  phase('hold','触发免费旋转');SFX.tierUp();
+  reels.forEach((s,reel)=>[...s.children].forEach((c,row)=>{if(c.classList.contains('fsHit')){const p=cellPos(reel,row);starBurst(p.x,p.y,14,1.4,'#bff6ff')}}));
+  await wait(1300);
+  await fsPopup('FREE SPINS',CFG.fsN,`今日平均 ${fmt(B.avg)} / 本次 ${fmt(B.trigTb)} → 免费旋转下注 ${fmt(B.tb)}`,'取较小值并向下取到档位 · 不扣积分','TAP TO START',2500);
+  clearWins();
+  FS.on=true;FS.n=CFG.fsN;FS.i=0;FS.total=0;$('phone').classList.add('fsmode');fsBar();
+  for(let i=1;i<=FS.n;i++){
+    FS.i=i;fsBar();clearWins();
+    const pay=await playRound(randomGrid(),lb,null,true);
+    FS.total+=pay;fsBar();
+    await wait(450);
+  }
+  clearWins();
+  const p0=points-FS.total;
+  await fsPopup('FREE SPINS COMPLETE',fmt(FS.total),`${FS.n} 次免费旋转累计赢分`,`下注 ${fmt(B.tb)} · 约 ${(FS.total/B.tb).toFixed(1)} 倍`,'TAP TO CONTINUE',3000);
+  coinFly(relPos($('winbar')),relPos($('myPts')),20);
+  setPts();$('lastWin').textContent=fmt(FS.total);setWin('FREE SPINS WIN',FS.total,FS.total>0);
+  FS.on=false;$('phone').classList.remove('fsmode');
 }
 
 /* ================= particle FX (canvas) ================= */
@@ -1075,7 +1236,7 @@ function winPopup(pay,tb,r,n,p0){
       coinBurst(center.x,center.y,50,1.2);confetti(center.x,center.y,60,1.2);starBurst(center.x,center.y,24,2);
       $('bigX').textContent=`×${(Math.round(x*10)/10).toLocaleString('en-US')} TOTAL BET`;$('bigX').hidden=false;
       coinFly(center,relPos($('myPts')),24);
-      if(x>=10){$('bigTap').hidden=false}else setTimeout(close,1300);
+      if(x>=10&&!FS.on){$('bigTap').hidden=false}else setTimeout(close,x>=10?2500:1300);
     };
     const close=()=>{if(L.hidden)return;L.hidden=true;N.classList.remove('final');L.onclick=null;clearInterval(fwT);res()};
     L.onclick=()=>{if(!finished)skip=true;else close()};
@@ -1110,7 +1271,8 @@ function renderAdmin(){
   $('admSyms').innerHTML=`<table class="adm-pt"><thead><tr><th>符号</th><th>第 1 轴</th><th>第 2 轴</th><th>第 3 轴</th></tr></thead><tbody>`+SYMS.map((s,i)=>`<tr><td><span class="cmb">${symHTML(i,'sm')}<strong style="margin-left:6px">${s.zh}</strong></span></td>${[0,1,2].map(r=>`<td><span class="adm-pct"><input type="number" min="0" max="99" step="1" data-c="${r},${i}" value="${draft.c[r][i]}" aria-label="第 ${r+1} 轴 ${s.zh} 概率"><i>%</i></span></td>`).join('')}</tr>`).join('')+`<tr><td><strong>合计</strong></td>${[0,1,2].map(r=>`<td class="num"><b id="admSum${r}">100%</b></td>`).join('')}</tr></tbody></table>`;
   $('admPay').innerHTML=COMBOS.map(c=>`<tr><td><span class="cmb">${c.sym!==undefined?symHTML(c.sym,'sm').repeat(3):''}<strong style="margin-left:4px">${c.zh}</strong></span></td><td class="num" data-sp="${c.k}"></td><td class="num" data-pr="${c.k}"></td><td><input type="number" min="0.5" step="0.5" data-m="${c.k}" value="${draft.m[c.k]}" aria-label="${c.zh} 赔率"> ×</td><td class="num" data-ct="${c.k}"></td></tr>`).join('');
   $('admW').innerHTML=MULTS.map((m,i)=>`<tr><td><strong>×${m}</strong></td><td><input type="number" min="0" max="100" step="0.1" data-w="${i}" value="${draft.w[i]}" aria-label="×${m} 权重"></td><td class="num" data-wp="${i}"></td></tr>`).join('');
-  $('admBets').value=draft.bets.join(', ');
+  $('admBets').value=draft.bets.join(', ');$('admFsN').value=draft.fsN;
+  $('admFsN').oninput=()=>{draft.fsN=+$('admFsN').value;updAdmin()};
   document.querySelectorAll('[data-c]').forEach(i=>i.oninput=()=>{const [r,k]=i.dataset.c.split(',').map(Number);draft.c[r][k]=+i.value;updAdmin()});
   document.querySelectorAll('[data-m]').forEach(i=>i.oninput=()=>{draft.m[i.dataset.m]=+i.value;updAdmin()});
   document.querySelectorAll('[data-w]').forEach(i=>i.oninput=()=>{draft.w[+i.dataset.w]=+i.value;updAdmin()});
@@ -1127,23 +1289,25 @@ function updAdmin(){
   $('admWSum').textContent=+wsum.toFixed(1);$('admWSum').classList.toggle('bad',Math.abs(wsum-100)>1e-9);
   MULTS.forEach((m,i)=>{document.querySelector(`[data-wp="${i}"]`).textContent=pct(P[i],1)});
   $('admER').textContent='×'+MULTS.reduce((a,m,i)=>a+m*P[i],0).toFixed(2);
-  draftStats=null;$('admRtp').textContent='计算中…';$('kRtp').className='kpi';
+  draftStats=null;['admFsF','admFsReel','admFsP','admFsV','admFsC','admBase'].forEach(id=>$(id).textContent='—');$('admRtp').textContent='计算中…';$('kRtp').className='kpi';
   clearTimeout(calcT);
   const msg=$('admMsg'),bad=t=>{msg.className='adm-msg bad';msg.textContent=t;$('admRtp').textContent='—'};
   const badReel=c.sums.findIndex(v=>v!==100);
   if(badReel>=0)return bad(`第 ${badReel+1} 轴概率合计需等于 100%，当前为 ${c.sums[badReel]}%`);
   if(!draft.c.every(r=>r.every(x=>Number.isInteger(x)&&x>=0&&x<=99)))return bad('每个概率为 0–99 的整数');
   if(Object.values(draft.m).some(x=>!(x>0&&Number.isInteger(x*2))))return bad('赔率需为 0.5 的倍数，且大于 0');
+  if(!(Number.isInteger(draft.fsN)&&draft.fsN>=1&&draft.fsN<=50))return bad('免费旋转次数需为 1–50 的整数');
   if(Math.abs(wsum-100)>1e-9||!draft.w.every(x=>x>=0&&Math.abs(x*10-Math.round(x*10))<1e-9))return bad(`摇杆权重最多一位小数，且合计等于 100，当前为 ${+wsum.toFixed(1)}`);
   msg.className='adm-msg';msg.textContent='计算中…';
   calcT=setTimeout(()=>{
-    const same=JSON.stringify([draft.c,draft.m,draft.w])===JSON.stringify([CFG.c,CFG.m,CFG.w]);
+    const same=JSON.stringify([draft.c,draft.m,draft.w,draft.fsN])===JSON.stringify([CFG.c,CFG.m,CFG.w,CFG.fsN]);
     draftStats=same?STATS:exactSpin(draft);judge();
   },300);
 }
 function judge(){
   const S=draftStats,r=S.rtp*100,msg=$('admMsg'),bets=parseBets();
   $('admRtp').textContent=r.toFixed(2)+'%';$('admAny').textContent=pct(S.any,1);$('admGe').textContent=pct(S.ge1,1);
+  const lc=lineCalc(draft);$('admFsF').textContent=freq(S.fsP);$('admFsReel').textContent=lc.reelFs.map(x=>pct(x,1)).join(' / ');$('admFsP').textContent=pctA(S.fsP,3);$('admFsV').textContent=(S.fsN*S.R0).toFixed(2)+' 倍';$('admFsC').textContent=pct(S.fsC);$('admBase').textContent=pct(S.R0);
   $('kRtp').className='kpi '+(r>=100?'bad':Math.abs(r-TARGET)<=TOL?'ok':'warn');
   if(r>=100){msg.className='adm-msg bad';msg.textContent='返还率不能达到或超过 100%'}
   else if(!bets){msg.className='adm-msg bad';msg.textContent='下注档位需为 1–6 个从小到大的正整数；赔率含 0.5 时必须是偶数'}
@@ -1157,7 +1321,7 @@ $('admSave').onclick=()=>{
   if(r>=100||!bets){judge();return}
   if(Math.abs(r-TARGET)>TOL&&!pendingWarn){pendingWarn=true;$('admSave').textContent='确认保存';msg.className='adm-msg warn';msg.textContent=`返还率为 ${r.toFixed(2)}%，偏离目标超过 ${TOL}%。再次点击「确认保存」`;return}
   draft.bets=bets;
-  CFG=clone({c:draft.c,m:draft.m,w:draft.w,bets:draft.bets});STATS=draftStats;
+  CFG=clone({c:draft.c,m:draft.m,w:draft.w,fsN:draft.fsN,bets:draft.bets});STATS=draftStats;
   draft=clone(CFG);
   clearWins();
   renderPay();renderSpec();refreshBet();pendingWarn=false;$('admSave').textContent='保存';
