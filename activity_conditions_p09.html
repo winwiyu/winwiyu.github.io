@@ -184,10 +184,11 @@
 <div class="row"><span class="lbl">跳转链接:</span><input class="ip w"></div>
 <div class="row"><span class="lbl">App跳转链接:</span><input class="ip w" placeholder="* 必须输入完整链接地址"></div>
 <div class="row"><span class="lbl"><span class="req">*</span>语系:</span><select><option>选择语系</option></select></div>
-<div class="row"><span class="lbl">弹窗条件:</span><label class="ck"><input type="checkbox">全部</label><label class="ck"><input type="checkbox">未登录</label><label class="ck"><input type="checkbox">全部已登录</label><label class="ck strike"><input type="checkbox" disabled>登录后且注册天数小于等于</label><label class="ck strike"><input type="checkbox" disabled>登录后且注册天数大于等于</label><span class="rmtag">移除，改用参与条件·注册天数</span></div>
 <div class="newblk" data-scope="p6">
         <span class="newtag">新增 · 参与条件配置</span>
         <p class="hint">不勾选表示不限制；勾选多个条件时需同时满足。不符合条件的用户看不到该弹窗。</p>
+        <div class="cond login"><span class="nm" style="width:auto">登录状态：</span><label class="ck"><input type="checkbox" class="lg-all" checked>全部</label><label class="ck"><input type="checkbox" class="lg" value="out" checked>未登录</label><label class="ck"><input type="checkbox" class="lg" value="in" checked>已登录</label><span class="ex" style="color:#999">勾选「已登录」后，以下条件对已登录用户生效</span></div>
+        <div class="condwrap">
         <div class="cond"><span class="badge">1</span><label class="ck"><input type="checkbox" class="c-en">注册天数</label>
           <input class="ip s" type="number" min="1" placeholder="最小"> 天 ≤ 注册天数 ≤ <input class="ip s" type="number" min="1" placeholder="最大"> 天<span class="warn">最小值不能大于最大值</span></div>
         <div class="cond"><span class="badge">2</span><label class="ck"><input type="checkbox" class="c-en">首存后天数</label>
@@ -195,7 +196,7 @@
         <div class="cond"><span class="badge">3</span><label class="ck"><input type="checkbox" class="c-en c-vip">VIP 等级</label>
           <span class="vipck"><label><input type="checkbox" class="v-all">全选</label><label><input type="checkbox" class="v" value="0">VIP0</label><label><input type="checkbox" class="v" value="1">VIP1</label><label><input type="checkbox" class="v" value="2">VIP2</label><label><input type="checkbox" class="v" value="3">VIP3</label><label><input type="checkbox" class="v" value="4">VIP4</label><label><input type="checkbox" class="v" value="5">VIP5</label><label><input type="checkbox" class="v" value="6">VIP6</label></span><span class="warn v-warn">请至少选择一个 VIP 等级</span></div>
         <div class="cond"><span class="badge">4</span><label class="ck"><input type="checkbox" class="c-en">未投注天数</label>
-          未投注天数 ≥ <input class="ip s" type="number" min="1" placeholder="N"> 天</div>
+          未投注天数 ≥ <input class="ip s" type="number" min="1" placeholder="N"> 天</div></div>
       </div>
 <div class="row"><span class="lbl"><span class="req">*</span>Google验证码:</span><input class="ip w"></div>
       </div><div class="mf"><button class="btn">确 定</button></div></div></div>
@@ -206,12 +207,9 @@
         <li><span class="badge">1</span> 注册天数：注册当天算第 1 天，最小值 ≤ 注册天数 ≤ 最大值</li>
         <li><span class="badge">2</span> 首存后天数：首存当天算第 1 天；没有首存的用户不符合</li>
         <li><span class="badge">3</span> VIP 等级：用户当前等级在勾选范围内</li>
-        <li><span class="badge">4</span> 未投注天数：距最后一笔有效投注 ≥ N 天；从未投注过的用户不符合</li>
-        </ul></div><div class="it2"><div class="t">与「弹窗条件」合并</div><ul>
-        <li>「登录后且注册天数小于等于 / 大于等于」两个选项移除，改用参与条件里的注册天数</li>
-        <li>「全部 / 未登录 / 全部已登录」保留</li>
-        <li>弹窗条件选了「全部」或「未登录」时，参与条件整块置灰不可勾选（未登录用户无法判断条件）</li>
-        <li>已有弹窗的注册天数配置，迁移为「全部已登录」+ 参与条件·注册天数</li></ul></div>
+        <li><span class="badge">4</span> 未投注天数：距最后一笔有效投注 ≥ N-1 天；从未投注过的用户不符合</li>
+        </ul></div><div class="it2"><div class="t">登录状态</div><ul>
+        <li>登录状态：全部 / 未登录 / 已登录，复选，默认全部勾选；「全部」= 同时勾选未登录和已登录</li><li>未登录、已登录分开配置：勾选「未登录」表示未登录用户可见；勾选「已登录」表示已登录用户可见</li><li>注册天数、首存后天数、VIP 等级、未投注天数只对已登录用户生效，勾选「已登录」后才可配置；只勾「未登录」时置灰</li><li>例：同时勾选未登录、已登录，并配置 VIP0–2 → 未登录用户可见，已登录用户只有 VIP0–2 可见</li><li>原「弹窗条件」移除；原「登录后且注册天数小于等于 / 大于等于」改用参与条件·注册天数，已有配置迁移为「已登录」+ 注册天数</li></ul></div>
   <div class="it2"><div class="t">通用规则</div><ul><li>不勾选 = 不限制；勾选多个条件需同时满足</li><li>不符合条件的用户看不到该弹窗</li></ul></div>
   </aside>
 </div>
@@ -273,13 +271,6 @@ document.querySelectorAll('.ver').forEach(v=>{
     view.querySelectorAll('.h5-only').forEach(e=>e.style.display=t==='h5'?'':'none');
   });
 });
-// 弹窗条件：选全部/未登录时参与条件置灰
-(function(){try{
-  const v=document.getElementById('p6');const blk=v.querySelector('.newblk');
-  const cks=[...v.querySelectorAll('.row .ck input:not([disabled])')].slice(0,3);
-  function sync(){const off=cks[0].checked||cks[1].checked;blk.style.opacity=off?.4:1;blk.style.pointerEvents=off?'none':'';}
-  cks.forEach(c=>c.addEventListener('change',sync));
-}catch(e){}})();
 
 document.querySelectorAll('.cond.login').forEach(r=>{
   const wrap=r.parentElement.querySelector('.condwrap');
