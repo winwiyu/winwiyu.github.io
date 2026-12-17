@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lucky Slots 3×3 五线版 PRD</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --page:#ffffff; --phone:#14173a; --panel:#f7f8fd; --line:#e3e6f3; --text:#1c2045; --muted:#5a6090;
+  --gold:#ffd23f; --gold-deep:#6b2a00;
+  --display:'Lilita One','Nunito',system-ui,sans-serif; --ui:'Nunito',system-ui,sans-serif; --cn:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--page);color:var(--text)}
+body{margin:0;font-family:var(--cn)}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;max-width:1240px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- game prototype ---------- */
+.phone{position:relative;width:100%;max-width:390px;height:844px;flex:none;border-radius:32px;overflow:hidden;font-family:var(--ui);color:#fff;box-shadow:0 0 0 1px #d9dcf0,0 24px 60px rgba(20,23,58,.3);display:flex;flex-direction:column;gap:10px;padding:18px 12px 20px;background:radial-gradient(120% 70% at 50% 38%,#b3122a 0%,#6d0716 45%,#2b020a 100%)}
+@media (min-width:900px){.phone{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}}
+.phone>*{position:relative;z-index:1}
+.phone.shake{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
+.phone.shake.hard{animation:shakeHard .6s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translate(-1px,1px)}20%,80%{transform:translate(3px,-2px)}30%,50%,70%{transform:translate(-5px,3px)}40%,60%{transform:translate(5px,-3px)}}
+@keyframes shakeHard{10%,90%{transform:translate(-2px,2px) rotate(-.3deg)}20%,80%{transform:translate(6px,-4px) rotate(.4deg)}30%,50%,70%{transform:translate(-9px,5px) rotate(-.6deg)}40%,60%{transform:translate(9px,-5px) rotate(.6deg)}}
+.g-bg{position:absolute!important;inset:0;z-index:0!important;pointer-events:none;overflow:hidden}
+.g-bg::before{content:"";position:absolute;left:50%;top:40%;width:1400px;height:1400px;margin:-700px 0 0 -700px;background:repeating-conic-gradient(from 0deg,rgba(255,200,80,.07) 0 6deg,transparent 6deg 18deg);animation:raysSpin 60s linear infinite}
+.phone.winning .g-bg::before{animation-duration:8s;background:repeating-conic-gradient(from 0deg,rgba(255,210,90,.16) 0 6deg,transparent 6deg 18deg)}
+.g-bg i{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffd86b;box-shadow:0 0 10px 3px rgba(255,200,80,.7);opacity:0;animation:float 7s linear infinite}
+.g-bg i:nth-child(1){left:8%;animation-delay:0s}.g-bg i:nth-child(2){left:22%;animation-delay:1.2s}.g-bg i:nth-child(3){left:38%;animation-delay:3s}.g-bg i:nth-child(4){left:52%;animation-delay:.6s}
+.g-bg i:nth-child(5){left:66%;animation-delay:2.2s}.g-bg i:nth-child(6){left:78%;animation-delay:4s}.g-bg i:nth-child(7){left:90%;animation-delay:1.8s}.g-bg i:nth-child(8){left:45%;animation-delay:5s}
+@keyframes float{0%{top:105%;opacity:0}10%{opacity:.9}90%{opacity:.6}100%{top:-5%;opacity:0}}
+.g-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center}
+.g-icon{width:44px;height:44px;border:0;border-radius:14px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1.5px rgba(255,215,120,.45);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.g-icon .mute{display:none}.g-icon.off .mute{display:inline}.g-icon.off .wave{display:none}
+.g-logo{display:flex;flex-direction:column;align-items:center;line-height:.9}
+.g-logo b{font-family:var(--display);font-weight:400;font-size:30px;letter-spacing:2px;background:linear-gradient(180deg,#fff6c9 0%,#ffd23f 45%,#e08a00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #6b1300) drop-shadow(0 0 10px rgba(255,190,60,.55))}
+.g-logo span{font-family:var(--display);font-size:14px;letter-spacing:4px;color:#ffe7a3;text-shadow:0 2px 0 #6b1300}
+.phone.winning .g-logo b{animation:logoGlow .5s ease-in-out infinite alternate}
+@keyframes logoGlow{to{filter:drop-shadow(0 3px 0 #6b1300) drop-shadow(0 0 22px rgba(255,220,90,1))}}
+
+/* multiplier bar */
+.g-mult{display:flex;flex-direction:column;align-items:center;gap:4px}
+.g-mult-cap{font-family:var(--display);font-size:12px;letter-spacing:3px;color:#ffe7a3;background:linear-gradient(180deg,#8a0f22,#5a0612);padding:2px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #ffcc55}
+.g-mult-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;padding:6px;border-radius:16px;background:linear-gradient(180deg,#3a0610,#1c0207);box-shadow:inset 0 0 0 2px #e8a92a,0 0 0 2px #5a0612,0 6px 16px rgba(0,0,0,.4)}
+.g-mult-row.flash{animation:rowFlash .5s ease-out}
+@keyframes rowFlash{0%{box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #5a0612,0 0 40px 16px rgba(255,220,90,1)}100%{box-shadow:inset 0 0 0 2px #e8a92a,0 0 0 2px #5a0612,0 6px 16px rgba(0,0,0,.4)}}
+.g-tile{height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:24px;color:#ffcf6a;background:linear-gradient(180deg,#5c0b1b,#350510);box-shadow:inset 0 0 0 1.5px rgba(255,200,90,.35);transition:transform .08s}
+.g-tile.x50{color:#ff8fb1}
+.g-tile.on{background:linear-gradient(180deg,#fff3b0,#ffc531 55%,#e28a00);color:#6b1300;box-shadow:0 0 0 2px #fff,0 0 18px 6px rgba(255,210,80,.85);transform:scale(1.08)}
+.g-tile.hit{animation:tileHit .3s ease-in-out infinite alternate}
+@keyframes tileHit{from{transform:scale(1.08);box-shadow:0 0 0 2px #fff,0 0 14px 4px rgba(255,210,80,.7)}to{transform:scale(1.16);box-shadow:0 0 0 3px #fff,0 0 34px 14px rgba(255,230,120,1)}}
+
+/* reel frame */
+.g-frame{padding:9px;border-radius:24px;background:linear-gradient(160deg,#fff1b8 0%,#e7a521 25%,#8e4a00 50%,#ffd75e 75%,#a85f00 100%);box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 30px rgba(255,180,40,.35)}
+.phone.winning .g-frame{animation:frameGlow .4s ease-in-out infinite alternate}
+@keyframes frameGlow{to{box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 50px 10px rgba(255,210,60,.85)}}
+.bulb{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff6c9;box-shadow:0 0 6px 2px rgba(255,230,140,.9);z-index:2;animation:bulb 1s steps(1) infinite;pointer-events:none}
+.bulb.b{animation-delay:-.5s}
+@keyframes bulb{0%{opacity:1}50%{opacity:.18;box-shadow:none}}
+.phone.winning .bulb{animation-duration:.22s}
+.phone.spinning .bulb{animation-duration:.45s}
+.g-frame-in{display:grid;grid-template-columns:20px minmax(0,1fr) 20px;gap:3px;padding:6px 4px;border-radius:17px;background:linear-gradient(180deg,#3d0711,#1a0206)}
+.lmarks{position:relative}
+.lm{position:absolute;left:0;width:20px;height:20px;margin-top:-10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:12px;color:#1a0206;opacity:.45;transition:opacity .2s,transform .2s;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.lm.on{opacity:1;transform:scale(1.25);box-shadow:0 0 12px 3px currentColor,inset 0 0 0 1.5px #fff;animation:lmPulse .35s ease-in-out infinite alternate}
+@keyframes lmPulse{to{transform:scale(1.4)}}
+.reels{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.reel{position:relative;height:390px;border-radius:10px;overflow:hidden;background:radial-gradient(120% 60% at 50% 50%,#fffaf0 0%,#f6e6c8 70%,#e1c48f 100%);box-shadow:inset 0 0 0 1.5px rgba(150,90,0,.35)}
+.reel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(60,5,15,.5),transparent 16%,transparent 84%,rgba(60,5,15,.5))}
+.reel.spinning .strip{filter:blur(3px) saturate(1.3) brightness(1.05)}
+.reel.spinning::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent 0,rgba(255,255,255,.55) 50%,transparent 100%) 0 0/100% 35% no-repeat;animation:streak .22s linear infinite;mix-blend-mode:screen}
+@keyframes streak{from{background-position:0 -60%}to{background-position:0 160%}}
+.reel.land{animation:land .35s ease-out}
+.reel.land .sym{animation:symLand .35s cubic-bezier(.3,1.8,.5,1)}
+@keyframes land{0%{box-shadow:inset 0 0 0 1.5px rgba(150,90,0,.35)}35%{box-shadow:inset 0 0 0 4px #fff2b0,0 0 26px 8px rgba(255,220,120,.9);filter:brightness(1.35)}100%{box-shadow:inset 0 0 0 1.5px rgba(150,90,0,.35)}}
+@keyframes symLand{0%{transform:scale(1.22,.78)}60%{transform:scale(.94,1.08)}100%{transform:none}}
+.reel.tease{box-shadow:inset 0 0 0 3px #ffe066,0 0 22px 8px rgba(255,200,60,.9);animation:tease .25s ease-in-out infinite alternate}
+@keyframes tease{to{box-shadow:inset 0 0 0 4px #fff,0 0 40px 16px rgba(255,220,90,1)}}
+.reels.teasing .reel:not(.tease){filter:brightness(.6)}
+.strip{position:absolute;left:0;right:0;top:0;will-change:transform}
+.cell{height:130px;display:flex;align-items:center;justify-content:center;position:relative}
+.cell.dim{opacity:.3;filter:grayscale(.7);transition:opacity .25s}
+.cell.hit::before{content:"";position:absolute;inset:6px;border-radius:12px;background:radial-gradient(circle,rgba(255,236,120,.95) 0 35%,rgba(255,236,120,0) 70%);animation:glowPulse .45s ease-in-out infinite alternate}
+.cell.hit::after{content:"";position:absolute;inset:4px;border-radius:14px;padding:3px;background:conic-gradient(from var(--a,0deg),#fff 0 10%,#ffd23f 20%,#ff7a00 35%,#fff 50%,#ffd23f 60%,#ff7a00 85%,#fff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 1s linear infinite;filter:drop-shadow(0 0 6px #ffb300)}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes rot{to{--a:360deg}}
+.cell.hit .sym{animation:pop .45s ease-in-out infinite alternate;position:relative;z-index:1}
+@keyframes glowPulse{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.05)}}
+@keyframes pop{from{transform:scale(1.02)}to{transform:scale(1.2) rotate(-4deg)}}
+.lines-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+.lines-svg polyline{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.lines-svg .lg{stroke-width:16;opacity:.28}
+.lines-svg .lc{stroke-width:6;stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw .28s ease-out forwards;filter:drop-shadow(0 0 5px currentColor) drop-shadow(0 0 2px #fff)}
+.lines-svg .lf{stroke:#fff;stroke-width:2.5;stroke-dasharray:10 28;opacity:0;animation:flow .55s linear infinite,fadeIn .2s .25s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes flow{to{stroke-dashoffset:-38}}
+@keyframes fadeIn{to{opacity:.95}}
+.g-float{position:absolute;z-index:6;transform:translate(-50%,-50%);font-family:var(--display);font-size:30px;color:#fff;-webkit-text-stroke:1.5px #6b1300;text-shadow:0 3px 0 #6b1300,0 0 14px currentColor;pointer-events:none;white-space:nowrap;animation:floatUp 1.1s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes floatUp{0%{transform:translate(-50%,-30%) scale(.3);opacity:0}25%{transform:translate(-50%,-60%) scale(1.25);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-170%) scale(1);opacity:0}}
+.sym{width:84px;height:84px;display:flex;align-items:center;justify-content:center;font-size:66px;line-height:1;user-select:none;filter:drop-shadow(0 3px 2px rgba(80,20,0,.35))}
+.sym.bar{width:86px;height:46px;border-radius:10px;background:linear-gradient(180deg,#3b3b4f,#101018);color:#ffe27a;font-family:var(--display);font-size:24px;letter-spacing:2px;box-shadow:inset 0 0 0 3px #ffd23f,0 3px 0 #6b4a00}
+.sym.seven{font-family:var(--display);font-size:88px;color:#ff2340;-webkit-text-stroke:2.5px #6b0010;text-shadow:0 4px 0 #6b0010,0 0 12px rgba(255,80,80,.6)}
+.sym.sm{width:24px;height:24px;font-size:19px;filter:none}
+.sym.sm.bar{width:30px;height:16px;font-size:9px;letter-spacing:1px;border-radius:4px;box-shadow:inset 0 0 0 2px #ffd23f}
+.sym.sm.seven{font-size:24px;-webkit-text-stroke:1px #6b0010;text-shadow:0 1px 0 #6b0010}
+.sym.wild{width:84px;height:52px;border-radius:12px;background:linear-gradient(160deg,#8b2bff,#ff2fa0 60%,#ffb02e);color:#fff;font-family:var(--display);font-size:24px;letter-spacing:1px;box-shadow:inset 0 0 0 3px #ffe27a,0 0 14px 3px rgba(255,80,200,.6);text-shadow:0 2px 0 #5a0b6e}
+.sym.sm.wild{width:34px;height:18px;font-size:9px;border-radius:5px;box-shadow:inset 0 0 0 1.5px #ffe27a;letter-spacing:0}
+.g-badge{position:absolute;z-index:7;transform:translate(-50%,-50%);font-family:var(--display);font-size:26px;color:#6b1300;background:linear-gradient(180deg,#fff3b0,#ffc531 60%,#e28a00);padding:6px 16px;border-radius:14px;box-shadow:0 0 0 3px #fff,0 0 0 6px #b35a00,0 0 26px 8px rgba(255,210,80,.95);white-space:nowrap;animation:stamp .45s cubic-bezier(.2,1.6,.4,1)}
+.g-badge.mega{font-size:40px;padding:8px 22px;background:linear-gradient(180deg,#fff,#ff9bd9 40%,#b42bff);color:#fff;text-shadow:0 3px 0 #4a0a6e;box-shadow:0 0 0 3px #fff,0 0 0 6px #6b1aa8,0 0 40px 14px rgba(255,120,230,.95)}
+@keyframes stamp{0%{transform:translate(-50%,-50%) scale(3) rotate(-12deg);opacity:0}60%{transform:translate(-50%,-50%) scale(.9) rotate(2deg);opacity:1}100%{transform:translate(-50%,-50%) scale(1) rotate(0)}}
+
+/* win bar & panel */
+.g-winbar{height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#1c0207,#3a0610);box-shadow:inset 0 0 0 1.5px rgba(255,200,90,.5);font-family:var(--display);letter-spacing:1px}
+.g-winbar span{font-size:16px;color:#ffcf6a}
+.g-winbar b{font-weight:400;font-size:24px;color:#fff;text-shadow:0 0 10px rgba(255,210,80,.8);font-variant-numeric:tabular-nums}
+.g-winbar.win{background:linear-gradient(180deg,#ffe78a,#ffb21f);box-shadow:0 0 18px 4px rgba(255,200,60,.6);animation:barWin .5s ease-out}
+@keyframes barWin{0%{transform:scale(1.08);filter:brightness(1.5)}100%{transform:none}}
+.g-winbar.win span{color:#6b1300}.g-winbar.win b{color:#6b1300;text-shadow:none}
+.wdots{display:inline-flex;gap:4px}
+.wdots i{width:18px;height:18px;border-radius:50%;font-style:normal;font-size:11px;color:#1a0206;display:flex;align-items:center;justify-content:center;box-shadow:0 0 8px 2px currentColor,inset 0 0 0 1.5px #fff;animation:dotIn .3s cubic-bezier(.2,1.8,.4,1)}
+@keyframes dotIn{from{transform:scale(0)}}
+.g-panel{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:10px;border-radius:20px;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.6));box-shadow:inset 0 0 0 1.5px rgba(255,200,90,.35)}
+.g-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g-stat{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.06)}
+.g-stat small{font-size:11px;font-weight:800;letter-spacing:1px;color:#ffcf6a}
+.g-stat b{font-family:var(--display);font-weight:400;font-size:18px;font-variant-numeric:tabular-nums}
+.g-stat.pulse b{animation:balPulse .25s ease-out}
+@keyframes balPulse{0%{color:#fff36b;transform:scale(1.25)}100%{transform:scale(1)}}
+.g-ctrl{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;align-items:center}
+.g-bet{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:6px;align-items:center}
+.g-step{height:44px;border:0;border-radius:12px;background:linear-gradient(180deg,#ffdd73,#e69a12);color:#6b1300;font-family:var(--display);font-size:24px;cursor:pointer;box-shadow:0 3px 0 #8a4a00}
+.g-step:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #8a4a00}
+.g-step:disabled{filter:grayscale(.8) brightness(.7);cursor:not-allowed}
+.g-betval{height:56px;border-radius:12px;background:rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.g-betval small{font-size:10px;font-weight:800;letter-spacing:1px;color:#ffcf6a}
+.g-betval b{font-family:var(--display);font-weight:400;font-size:22px;font-variant-numeric:tabular-nums}
+.g-betval em{font-style:normal;font-size:10px;font-weight:700;color:#e9c9a0}
+.g-spin{position:relative;width:92px;height:92px;border-radius:50%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#7dff8a 0%,#1fbf46 45%,#0a7a2a 100%);box-shadow:0 0 0 4px #ffd23f,0 0 0 7px #6b1300,0 0 26px 8px rgba(255,210,80,.55),inset 0 -6px 10px rgba(0,0,0,.3)}
+.g-spin:not(:disabled){animation:spinIdle 1.4s ease-in-out infinite}
+@keyframes spinIdle{50%{box-shadow:0 0 0 4px #fff3b0,0 0 0 7px #6b1300,0 0 40px 14px rgba(255,220,90,.85),inset 0 -6px 10px rgba(0,0,0,.3)}}
+.g-spin svg{transition:transform .3s}
+.g-spin.going svg{animation:spinIcon .45s linear infinite}
+@keyframes spinIcon{to{transform:rotate(360deg)}}
+.g-spin:disabled{cursor:not-allowed;filter:saturate(.6) brightness(.85)}
+.g-spin:active:not(:disabled){transform:scale(.92)}
+
+/* paytable overlay */
+.g-pay{position:absolute!important;inset:0;z-index:20!important;background:linear-gradient(180deg,#4a0612,#1c0207);display:flex;flex-direction:column;padding:18px 14px;gap:10px}
+.g-pay-hd{display:flex;align-items:center;justify-content:space-between}
+.g-pay-hd b{font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:2px;color:#ffd23f}
+.pay{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px}
+.pay h5{margin:6px 0 0;font-family:var(--display);font-weight:400;font-size:14px;letter-spacing:1px;color:#ffcf6a}
+.prow{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border-radius:10px;padding:6px 12px 6px 8px;min-height:40px}
+.prow .combo{display:flex;gap:2px;flex:none;width:92px;justify-content:center}
+.prow .nm{flex:1;min-width:0;font-size:13px;font-weight:800;line-height:1.2}
+.prow .nm small{display:block;font-size:11px;font-weight:700;color:#e9c9a0}
+.prow .mul{font-family:var(--display);font-size:17px;color:#ffd23f;font-variant-numeric:tabular-nums}
+.prow.mix{background:rgba(255,200,90,.12)}
+.prow.top{background:linear-gradient(90deg,rgba(255,210,80,.3),rgba(255,210,80,.08));box-shadow:inset 0 0 0 1.5px #ffd23f}
+.grp{font-size:10px;font-weight:900;border-radius:6px;padding:2px 6px;background:rgba(0,0,0,.35);color:#ffe7a3;width:92px;text-align:center}
+.pay-note{font-size:11px;color:#e9c9a0;text-align:center;padding:4px 0}
+.lmap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.lmap figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:800}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;width:100%;max-width:54px;aspect-ratio:1;background:rgba(0,0,0,.4);border-radius:5px;padding:3px}
+.mini i{border-radius:2px;background:rgba(255,255,255,.12)}
+.mini i.on{background:currentColor}
+
+/* ---------- big win popup ---------- */
+.g-big{position:absolute!important;inset:0;z-index:auto!important;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.g-big-bg{position:absolute;inset:0;z-index:30;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(140,10,25,.75),rgba(10,0,4,.94) 70%);animation:fadeBg .25s ease-out}
+.g-big-box{z-index:34}.g-tap{z-index:34}
+@keyframes fadeBg{from{opacity:0}}
+.g-big-rays{position:absolute;left:50%;top:44%;width:1000px;height:1000px;margin:-500px 0 0 -500px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,215,90,.4) 0 8deg,transparent 8deg 20deg);-webkit-mask:radial-gradient(circle,#000 0 8%,transparent 55%);mask:radial-gradient(circle,#000 0 8%,transparent 55%);animation:raysSpin 9s linear infinite}
+.g-big-rays.r2{width:700px;height:700px;margin:-350px 0 0 -350px;background:repeating-conic-gradient(from 5deg,rgba(255,255,220,.28) 0 3deg,transparent 3deg 15deg);animation:raysSpin 14s linear infinite reverse}
+@keyframes raysSpin{to{rotate:360deg}}
+.g-big-glow{position:absolute;left:50%;top:44%;width:380px;height:380px;margin:-190px 0 0 -190px;border-radius:50%;background:radial-gradient(circle,rgba(255,230,140,.75) 0,rgba(255,170,40,.35) 35%,transparent 68%);animation:glowBeat .6s ease-in-out infinite alternate}
+@keyframes glowBeat{to{transform:scale(1.15);opacity:.8}}
+.g-big.t-super .g-big-rays{background:repeating-conic-gradient(from 0deg,rgba(255,140,230,.45) 0 8deg,transparent 8deg 20deg)}
+.g-big.t-super .g-big-glow{background:radial-gradient(circle,rgba(255,170,240,.8) 0,rgba(180,43,255,.35) 35%,transparent 68%)}
+.g-big.t-mega .g-big-rays{background:repeating-conic-gradient(from 0deg,rgba(120,220,255,.45) 0 8deg,transparent 8deg 20deg)}
+.g-big.t-mega .g-big-glow{background:radial-gradient(circle,rgba(170,240,255,.8) 0,rgba(43,125,255,.35) 35%,transparent 68%)}
+.g-big.t-nice .g-big-rays,.g-big.t-great .g-big-rays{opacity:.65}
+.g-big-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;animation:bigIn .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes bigIn{from{transform:scale(.1) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+.g-big-stars{font-size:22px;letter-spacing:10px;color:#ffe27a;text-shadow:0 0 10px #ffb300;animation:starsTw .5s ease-in-out infinite alternate}
+@keyframes starsTw{to{transform:scale(1.15);text-shadow:0 0 18px #fff}}
+.g-big-t{font-family:var(--display);font-weight:400;font-size:62px;letter-spacing:2px;line-height:.95;background:linear-gradient(180deg,#fffbe0 0%,#ffd23f 45%,#ff8a00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #b35a00) drop-shadow(0 4px 0 #5a1000) drop-shadow(0 0 22px rgba(255,190,60,.9));text-align:center;max-width:340px}
+.g-big-t.up{animation:slam .55s cubic-bezier(.2,1.4,.4,1)}
+@keyframes slam{0%{transform:scale(2.8) rotate(-6deg);opacity:0}55%{transform:scale(.88);opacity:1}100%{transform:scale(1)}}
+.g-big-t.nice{background:linear-gradient(180deg,#fff 0%,#a8ff9e 45%,#1fbf46 100%);-webkit-background-clip:text;background-clip:text}
+.g-big-t.great{background:linear-gradient(180deg,#fff 0%,#ffe27a 45%,#ff9d00 100%);-webkit-background-clip:text;background-clip:text}
+.g-big-t.mega{background:linear-gradient(180deg,#fff 0%,#7cf3ff 45%,#2b7dff 100%);-webkit-background-clip:text;background-clip:text}
+.g-big-t.super{background:linear-gradient(180deg,#fff 0%,#ff9bd9 40%,#b42bff 100%);-webkit-background-clip:text;background-clip:text}
+.g-big-plate{position:relative;min-width:240px;padding:6px 28px 8px;border-radius:999px;text-align:center;background:linear-gradient(180deg,#6a0816,#2a0208);box-shadow:0 0 0 3px #ffe27a,0 0 0 7px #8a4a00,0 0 0 9px #ffd23f,0 0 36px 10px rgba(255,200,60,.65),inset 0 3px 10px rgba(255,255,255,.18)}
+.g-big-n{display:inline-block;font-family:var(--display);font-size:60px;line-height:1.05;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff 0%,#fff3b0 30%,#ffc531 60%,#ff9d00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #6b1300) drop-shadow(0 0 12px rgba(255,210,80,.9))}
+.g-big-n.bump{animation:bump .11s ease-out}
+@keyframes bump{0%{transform:scale(1.1)}100%{transform:scale(1)}}
+.g-big-n.final{animation:final .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes final{0%{transform:scale(1.7);filter:brightness(2.2) drop-shadow(0 0 30px #fff)}100%{transform:scale(1)}}
+.g-big-box small{font-size:13px;font-weight:800;color:#ffe7a3;letter-spacing:.5px}
+.g-big-x{font-family:var(--display);font-size:22px;letter-spacing:1px;color:#fff;background:linear-gradient(180deg,#ff5577,#c4103a);padding:4px 14px;border-radius:10px;box-shadow:0 0 0 2px #fff,0 0 18px 4px rgba(255,80,120,.8);transform:rotate(-5deg);animation:stampX .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stampX{0%{transform:rotate(-5deg) scale(3);opacity:0}100%{transform:rotate(-5deg) scale(1);opacity:1}}
+.g-tap{position:absolute;bottom:40px;font-size:12px;font-weight:800;letter-spacing:2px;color:rgba(255,231,163,.85);animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.3}}
+.g-flash{position:absolute!important;inset:0;z-index:36!important;background:radial-gradient(circle at 50% 45%,#fff 0,#fff6c9 40%,rgba(255,220,120,.6) 100%);opacity:0;pointer-events:none}
+.g-flash.go{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.g-ring{position:absolute!important;z-index:33!important;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;border:6px solid #fff3b0;box-shadow:0 0 20px 6px rgba(255,210,80,.9),inset 0 0 20px 6px rgba(255,210,80,.6);pointer-events:none;animation:ring .75s ease-out forwards}
+@keyframes ring{0%{transform:scale(.2);opacity:1}100%{transform:scale(8);opacity:0;border-width:1px}}
+.toast{position:absolute!important;left:50%;bottom:150px;transform:translateX(-50%);background:rgba(10,0,4,.92);color:#fff;font-size:14px;font-weight:800;padding:10px 16px;border-radius:12px;z-index:40!important;white-space:nowrap;box-shadow:inset 0 0 0 1.5px #ffcf6a}
+.fx{position:absolute!important;inset:0;width:100%;height:100%;z-index:33!important;pointer-events:none}
+
+/* ---------- spec ---------- */
+.spec{flex:1 1 420px;max-width:680px;min-width:0;display:flex;flex-direction:column;color:var(--text)}
+.doc-head{display:flex;flex-direction:column;gap:14px;padding-bottom:24px}
+.eyebrow{font-family:var(--display);font-size:15px;letter-spacing:2px;color:#a66b00}
+.doc-head h2{margin:0;font-size:28px;font-weight:900;line-height:1.25;color:#14173a;text-wrap:balance}
+.doc-head p{margin:0;font-size:14px;line-height:1.75;color:#3a3f66;max-width:66ch}
+.doc-meta{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.doc-meta div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.doc-meta dt{font-size:12px;color:var(--muted)}
+.doc-meta dd{margin:2px 0 0;font-size:14px;font-weight:700}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{min-height:32px;padding:0 12px;border-radius:16px;background:#eef0fb;color:#1c2045;text-decoration:none;font-size:13px;font-weight:700;display:inline-flex;align-items:center}
+.toc a:hover{background:#e0e4f8}
+.sec{display:flex;flex-direction:column;gap:12px;padding-block:28px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.sec-hd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.sec h3{margin:0;font-size:19px;font-weight:900;display:flex;align-items:center;gap:10px;color:#14173a}
+.fid{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:8px;background:var(--gold);color:var(--gold-deep);font-family:var(--display);font-weight:400;font-size:15px;letter-spacing:1px}
+.sec p,.sec li{margin:0;font-size:14px;line-height:1.7;color:#3a3f66}
+.sec strong{color:#14173a}
+.spec h4{margin:6px 0 0;font-size:15px;font-weight:700;color:#14173a}
+.spec ol,.spec ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px}
+.demo{min-height:36px;padding:0 14px;border-radius:10px;border:1px solid #4f63d8;background:#4f63d8;color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+.demo:hover{background:#3f52c4}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tbl table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}
+.tbl th,.tbl td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);color:#2a2f55}
+.tbl th{color:var(--muted);font-weight:700;background:#f5f6fc}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tfoot td{font-weight:800;background:#fafbff}
+.tbl .nowrap td,.tbl .nowrap th{white-space:nowrap}
+.note{font-size:12.5px;color:var(--muted)}
+.callout{border-radius:12px;padding:14px 16px;background:#fff8e1;border:1px solid #f0d78a;color:#6b4a00;font-size:14px;line-height:1.8}
+.callout.blue{background:#eef3ff;border-color:#c9d6ff;color:#23346e}
+.callout strong{color:inherit}
+.live{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.live-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.live h4{margin:0}
+.chip{height:28px;padding:0 12px;border-radius:14px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;background:#eef0fb;color:var(--muted)}
+.chip i{width:8px;height:8px;border-radius:4px;background:currentColor}
+.chip[data-p="spin"]{background:#e1f0ff;color:#1d5fa8}.chip[data-p="stop"]{background:#fff3cf;color:#8a5a00}.chip[data-p="hold"]{background:#dcf7e9;color:#17734a}
+.tlx{position:relative;display:flex;flex-direction:column;gap:6px}
+.tl-row{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;font-size:12px;font-weight:700;color:var(--muted)}
+.tl-bar{position:relative;height:24px;border-radius:6px;background:#eef0fb;overflow:hidden}
+.tl-bar span{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden}
+.s-acc{background:#ffe3ea;color:#b4234a}.s-uni{background:#e1f0ff;color:#1d5fa8}.s-dec{background:#fff3cf;color:#8a5a00}.s-hold{background:#dcf7e9;color:#17734a}
+.needle{position:absolute;top:0;bottom:0;width:2px;background:#14173a;left:52px;opacity:0;pointer-events:none}
+.tl-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;padding-left:52px}
+.dist{display:flex;flex-direction:column;gap:6px}
+.drow{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.drow .bar{height:16px;border-radius:4px;background:#eef0fb;overflow:hidden}
+.drow .bar i{display:block;height:100%;background:#4f63d8;border-radius:4px}
+.drow.ldw .bar i{background:#e0a400}
+.drow.zero .bar i{background:#c3c7dd}
+.drow b{font-variant-numeric:tabular-nums;text-align:right;font-weight:700;color:#14173a;white-space:nowrap}
+.drow span{color:#3a3f66}
+.lfig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.lfig figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#3a3f66;text-align:center}
+.lfig .mini{max-width:72px;background:#eef0fb}
+.lfig .mini i{background:#fff;border:1px solid #dfe2f2}
+.lfig .mini i.on{border-color:transparent}
+.wtbl input{width:72px!important}
+
+/* admin mock */
+.adm{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px;display:flex;flex-direction:column;gap:12px;font-size:13px;color:#2a2f55}
+.adm h5{margin:0;font-size:13px;font-weight:900;color:#14173a}
+.adm input[type=number],.adm input[type=text]{height:32px;border:1px solid #d5d9ea;border-radius:6px;padding:0 8px;font:inherit;font-size:16px;color:#1c2045;background:#fff;min-width:0;width:100%}
+.adm input:focus{outline:2px solid #4f63d8;outline-offset:0;border-color:#4f63d8}
+.adm-pct{display:flex;align-items:center}.adm-pct input{border-radius:6px 0 0 6px!important}.adm-pct i{font-style:normal;height:32px;display:flex;align-items:center;padding:0 6px;border:1px solid #d5d9ea;border-left:0;border-radius:0 6px 6px 0;background:#f5f6fc;color:var(--muted);font-size:12px}
+.adm-sub{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-weight:600}
+.adm-sub b{color:#14173a;font-variant-numeric:tabular-nums}
+.adm-sub b.bad,.adm b.bad{color:#d23b53}
+.adm-pt{width:100%;border-collapse:collapse;min-width:480px}
+.adm-pt th,.adm-pt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.adm-pt th{font-size:12px;color:var(--muted);font-weight:700}
+.adm-pt td.num{text-align:right;font-variant-numeric:tabular-nums}
+.adm-pt input{width:72px!important}
+.adm-pt .cmb{display:flex;gap:2px;align-items:center}
+.adm-bets{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.adm-bets input{width:280px!important;max-width:100%}
+.adm-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding-top:12px;border-top:1px solid var(--line)}
+.kpi{display:flex;flex-direction:column;gap:2px;padding:6px 12px;border-radius:8px;background:#f5f6fc;min-width:92px}
+.kpi small{font-size:11px;color:var(--muted);font-weight:700}
+.kpi b{font-size:16px;font-variant-numeric:tabular-nums;color:#14173a}
+.kpi.ok{background:#e6f7ee}.kpi.ok b{color:#17734a}
+.kpi.warn{background:#fff3cf}.kpi.warn b{color:#8a5a00}
+.kpi.bad{background:#ffe3ea}.kpi.bad b{color:#d23b53}
+.adm-msg{flex:1 1 200px;min-width:0;font-weight:600;line-height:1.5}
+.adm-msg.bad{color:#d23b53}.adm-msg.ok{color:#17734a}.adm-msg.warn{color:#8a5a00}
+.adm-btns{display:flex;gap:8px;margin-left:auto}
+.adm-save{height:34px;padding:0 18px;border:0;border-radius:8px;background:#4f63d8;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.adm-ghost{height:34px;padding:0 14px;border:1px solid #c9cde3;border-radius:8px;background:#fff;color:#3446b8;font:inherit;font-weight:700;cursor:pointer}
+@media (max-width:620px){.drow{grid-template-columns:96px minmax(0,1fr) 100px}.lfig{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:430px){.phone{border-radius:0;box-shadow:none;max-width:none;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)))}.wrap{padding-top:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= PROTOTYPE ================= -->
+<section class="phone" id="phone" aria-label="Lucky Fruits 5 prototype">
+  <div class="g-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="g-top">
+    <button class="g-icon" id="menuBtn" aria-label="Paytable"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="#ffe7a3" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <div class="g-logo"><b>LUCKY</b><span>FRUITS 5</span></div>
+    <button class="g-icon" id="sndBtn" aria-label="Sound" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3v10l-4-3H3z" fill="#ffe7a3"/><path class="wave" d="M13 7c1.5 1.5 1.5 4.5 0 6M15.5 5c3 3 3 7 0 10" stroke="#ffe7a3" stroke-width="1.8" fill="none" stroke-linecap="round"/><path class="mute" d="M13 7l5 6M18 7l-5 6" stroke="#ffe7a3" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </header>
+
+  <div class="g-mult" id="multBar">
+    <span class="g-mult-cap">MULTIPLIER</span>
+    <div class="g-mult-row" id="multTiles"></div>
+  </div>
+
+  <div class="g-frame" id="frame">
+    <div class="g-frame-in">
+      <div class="lmarks" id="lmL"></div>
+      <div class="reels" id="reels">
+        <div class="reel" id="reel0"><div class="strip"></div></div>
+        <div class="reel" id="reel1"><div class="strip"></div></div>
+        <div class="reel" id="reel2"><div class="strip"></div></div>
+        <svg class="lines-svg" id="linesSvg" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="g-badge" id="lineBadge" hidden></div>
+      </div>
+      <div class="lmarks" id="lmR"></div>
+    </div>
+  </div>
+
+  <div class="g-winbar" id="winbar" aria-live="polite"><span class="wdots" id="winDots"></span><span id="winLbl">GOOD LUCK!</span><b id="winAmt"></b></div>
+
+  <div class="g-panel">
+    <div class="g-stats">
+      <div class="g-stat"><small>BALANCE</small><b id="myPts">10,000</b></div>
+      <div class="g-stat"><small>WIN</small><b id="lastWin">0</b></div>
+    </div>
+    <div class="g-ctrl">
+      <div class="g-bet">
+        <button class="g-step" id="betDown" aria-label="Lower bet">−</button>
+        <div class="g-betval"><small>TOTAL BET</small><b id="totBet">10</b><em><span id="lineBet">2</span> × 5 LINES</em></div>
+        <button class="g-step" id="betUp" aria-label="Raise bet">+</button>
+      </div>
+      <button class="g-spin" id="spinBtn" aria-label="Spin"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M38 24a14 14 0 1 1-4.1-9.9" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M36 6v10H26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+
+  <div class="g-pay" id="payLayer" hidden>
+    <div class="g-pay-hd"><b>PAYTABLE</b><button class="g-icon" id="payClose" aria-label="Close paytable"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="#ffe7a3" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+    <div class="pay" id="payList"></div>
+  </div>
+
+  <div class="g-big" id="bigLayer" hidden>
+    <div class="g-big-bg"><div class="g-big-rays"></div><div class="g-big-rays r2"></div><div class="g-big-glow"></div></div>
+    <div class="g-big-box">
+      <span class="g-big-stars" aria-hidden="true">★★★</span>
+      <b class="g-big-t" id="bigT">BIG WIN</b>
+      <div class="g-big-plate"><span class="g-big-n" id="bigN">0</span></div>
+      <small id="bigSub"></small>
+      <span class="g-big-x" id="bigX" hidden></span>
+    </div>
+    <span class="g-tap" id="bigTap" hidden>TAP TO CONTINUE</span>
+  </div>
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+  <div class="g-flash" id="flash"></div>
+  <div class="toast" id="toast" hidden></div>
+</section>
+
+
+<!-- ================= SPEC ================= -->
+<aside class="spec" aria-label="需求说明">
+  <header class="doc-head">
+    <span class="eyebrow">LUCKY SLOTS · 3×3 · 5 LINES</span>
+    <h2>Lucky Slots 3×3 五线版 PRD</h2>
+    <p>3 个转轴、每轴显示 3 格（9 个格子各自独立按符号概率抽取），同时判断 5 条固定中奖线，下注为“单线下注 × 5”。盘面有可替代任意符号的 <strong>WILD</strong>（每轴概率单独配置）。只要有中奖线，就转一次<strong>倍数摇杆</strong>：随机 ×2 / ×5 / ×10 / ×50，<strong>本次所有中奖线的派彩都乘以这个倍数</strong>。RTP = 基础派彩 × 平均摇杆倍数，目标 97%。左侧为竖屏全屏游戏原型，可直接操作（带音效，右上角可关闭）；结果以服务端为准，前端只负责动画和展示。</p>
+    <dl class="doc-meta">
+      <div><dt>返还率</dt><dd id="hdRtp">96.96%</dd></div>
+      <div><dt>中奖率</dt><dd id="hdAny">84.0%</dd></div>
+      <div><dt>≥ 10 倍总下注</dt><dd id="hdB10">约 1/72</dd></div>
+      <div><dt>理论单次最高</dt><dd id="hdMax">1,202 倍总下注</dd></div>
+    </dl>
+    <nav class="toc" aria-label="目录">
+      <a href="#R">1 玩法规则</a><a href="#M">2 数学模型</a><a href="#ADM">3 后台配置</a><a href="#F">4 前台交互</a><a href="#LOG">5 旋转记录</a>
+    </nav>
+  </header>
+
+  <section class="sec" id="R">
+    <div class="sec-hd"><h3><span class="fid">1</span>玩法规则</h3><button class="demo" data-demo="pay">查看赔率表</button></div>
+    <h4>a. 中奖线</h4>
+    <div class="lfig" id="lineFig"></div>
+    <p>5 条线固定全开，不可选择。每条线取 3 格（每个转轴各一格），分别判定、分别派彩。</p>
+    <h4>b. 单线赔率</h4>
+    <div class="tbl"><table class="nowrap">
+      <thead><tr><th>中奖组合</th><th>条件</th><th class="num">符号概率（1 / 2 / 3 轴）</th><th class="num">单线出现概率</th><th class="num">出现频率</th><th class="num">赔率（× 单线下注）</th></tr></thead>
+      <tbody id="ruleRows"></tbody>
+    </table></div>
+    <div class="demo-row"><button class="demo" data-demo="wild">WILD 凑成三连</button><button class="demo" data-demo="wild3">WILD 三连</button></div>
+    <p class="note"><strong>WILD</strong>：可替代任意符号，按能组成的最高一档计算；三个 WILD 为 WILD 三连。例：🍒 WILD 🍒 = 樱桃三连；🍒 WILD 🍋 = 水果拼盘；WILD WILD 7 = 7 三连。WILD 在每个转轴的出现概率单独配置。</p>
+    <p class="note">水果组：樱桃、柠檬、橙子；高级组：铃铛、BAR、7。每条线只取一档。单线派彩 = 单线下注 × 赔率，含本金。赔率含 0.5，所以单线下注必须是偶数。</p>
+    <h4>c. 倍数摇杆</h4>
+    <div class="demo-row"><button class="demo" data-demo="one">中 1 条线</button><button class="demo" data-demo="two">中 2 条线</button><button class="demo" data-demo="five">中 5 条线</button><button class="demo" data-demo="x50">摇到 ×50</button></div>
+    <ol>
+      <li><strong>触发</strong>：只要有 1 条以上中奖线（包括水果拼盘、幸运组合）就触发，没中奖不触发。</li>
+      <li><strong>摇杆倍数</strong>：按权重随机抽一个（见下表），与盘面结果独立。</li>
+      <li><strong>所有中奖线都乘</strong>：本次每一条中奖线的派彩都乘以摇杆倍数，再相加。</li>
+      <li><strong>总派彩</strong> = 所有中奖线派彩之和 × 摇杆倍数。</li>
+    </ol>
+    <div class="tbl"><table>
+      <thead><tr><th>摇杆倍数</th><th class="num">权重</th><th class="num">出现频率</th></tr></thead>
+      <tbody id="wRows"></tbody>
+      <tfoot><tr><td>平均倍数</td><td class="num" id="wSum"></td><td class="num" id="wER"></td></tr></tfoot>
+    </table></div>
+    <h4>d. 派彩示例（单线下注 2，总下注 10）</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>中奖线</th><th class="num">摇杆</th><th class="num">总派彩</th></tr></thead>
+      <tbody>
+        <tr><td>L1 水果拼盘（派彩 1）</td><td class="num">×2</td><td class="num">1 × 2 = 2</td></tr>
+        <tr><td>L2 水果拼盘（1）+ L4 7 三连（60）</td><td class="num">×5</td><td class="num">1 × 5 + 60 × 5 = 305</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="sec" id="M">
+    <div class="sec-hd"><h3><span class="fid">2</span>数学模型（一步一步算 RTP）</h3></div>
+    <h4>第 0 步：每个格子怎么出符号</h4>
+    <p>盘面 9 个格子<strong>各自独立</strong>抽一个符号，按所在转轴的概率表抽取。同一转轴上、中、下三格用同一张表。转轴动画只是视觉效果。</p>
+    <div class="tbl"><table><thead><tr><th>符号</th><th class="num">第 1 轴</th><th class="num">第 2 轴</th><th class="num">第 3 轴</th><th>分组</th></tr></thead><tbody id="s0Rows"></tbody></table></div>
+
+    <h4>第 1 步：一条线中奖的概率</h4>
+    <p>一条线 3 格，每个转轴各出一格，用各自转轴的概率相乘。WILD 能当任意符号，所以：</p>
+    <ul><li><strong>WILD 三连</strong> = 三个轴的 WILD 概率相乘。</li><li><strong>某符号三连</strong> = 每轴“该符号 + WILD”的概率相乘，再扣掉 WILD 三连（三个都是 WILD 算 WILD 三连）。</li><li><strong>混合组合</strong> = 每轴“同组 + WILD”的概率相乘，再扣掉 WILD 三连和组内各三连。</li></ul>
+    <div class="tbl"><table class="nowrap"><thead><tr><th>组合</th><th>计算</th><th class="num">概率</th></tr></thead><tbody id="s1Rows"></tbody>
+      <tfoot><tr><td>一条线中奖</td><td>以上相加</td><td class="num" id="s1Tot"></td></tr></tfoot></table></div>
+
+    <h4>第 2 步：基础派彩（各线按赔率）</h4>
+    <div class="tbl"><table class="nowrap"><thead><tr><th>组合</th><th class="num">概率</th><th class="num">× 赔率</th><th class="num">= 贡献</th></tr></thead><tbody id="s2Rows"></tbody>
+      <tfoot><tr><td>基础派彩</td><td></td><td></td><td class="num" id="s2Tot"></td></tr></tfoot></table></div>
+    <p class="note">5 条线各派一次、总下注也是 5 份单线下注，两个 5 抵消，所以只看一条线。</p>
+
+    <h4>第 3 步：平均摇杆倍数</h4>
+    <p>每档“倍数 × 权重”相加：</p>
+    <div class="tbl"><table><thead><tr><th>倍数</th><th class="num">权重</th><th class="num">倍数 × 权重</th></tr></thead><tbody id="s3Rows"></tbody>
+      <tfoot><tr><td>平均摇杆倍数</td><td></td><td class="num" id="s3Tot"></td></tr></tfoot></table></div>
+
+    <h4>第 4 步：RTP = 基础派彩 × 平均摇杆倍数</h4>
+    <p class="callout blue" style="margin:0"><strong id="s4Calc"></strong></p>
+    <p>原因：每次旋转的总派彩 = 所有中奖线的派彩之和 × 摇杆倍数，而摇杆倍数和盘面无关，所以“平均派彩”直接等于“平均基础派彩 × 平均倍数”。线和线共用格子不影响这个结果。</p>
+
+    <h4>每次旋转的结果分布（模拟 100 万次，用于判断手感，不影响 RTP）</h4>
+    <div class="dist" id="dist"></div>
+    <div class="callout"><strong>待确认：单次派彩上限。</strong>理论最高 <b id="maxTxt"></b> 倍总下注。建议设上限（如 1,000 倍），超出部分不派发；设定后 RTP 需重算。</div>
+    <h4>上线验收</h4>
+    <p>服务端模拟 1,000 万次旋转：RTP 与理论值偏差 ≤ ±1%，中奖率和“赢 ≥ 总下注”的频率偏差 ≤ ±1%。每次改配置都要重新验收。</p>
+  </section>
+
+  <section class="sec" id="ADM">
+    <div class="sec-hd"><h3><span class="fid">3</span>后台配置</h3></div>
+    <p>入口：积分商城 › 游戏管理 › Lucky Slots 5。下方示意可直接操作，RTP 按第 2 节的步骤精确计算，停止输入约 0.3 秒后自动更新，保存后左侧原型同步更新。</p>
+    <div class="adm" id="adm">
+      <h5>符号概率（每个转轴单独配置，各轴合计 100%）</h5>
+      <div class="tbl" style="border:0;border-radius:0" id="admSyms"></div>
+      <h5>赔率（× 单线下注，0.5 的倍数）</h5>
+      <div class="tbl" style="border:0;border-radius:0"><table class="adm-pt">
+        <thead><tr><th>中奖组合</th><th class="num">符号概率（1 / 2 / 3 轴）</th><th class="num">单线出现概率</th><th>赔率</th><th class="num">返还率贡献（不含摇杆）</th></tr></thead>
+        <tbody id="admPay"></tbody>
+      </table></div>
+      <h5>摇杆权重（合计 100，可到 0.1）</h5>
+      <div class="tbl" style="border:0;border-radius:0"><table class="adm-pt wtbl">
+        <thead><tr><th>倍数</th><th>权重</th><th class="num">出现频率</th></tr></thead>
+        <tbody id="admW"></tbody>
+      </table></div>
+      <div class="adm-sub"><span>权重合计 <b id="admWSum">100</b></span><span>平均倍数 <b id="admER">×3.10</b></span></div>
+      <h5>单线下注档位</h5>
+      <div class="adm-bets"><input type="text" id="admBets" value="2, 4, 10, 20, 40" aria-label="单线下注档位"><span class="note">正偶数，逗号分隔，1–6 档，从小到大；总下注 = 单线下注 × 5</span></div>
+      <div class="adm-foot">
+        <div class="kpi" id="kRtp"><small>返还率</small><b id="admRtp">—</b></div>
+        <div class="kpi"><small>中奖率</small><b id="admAny">—</b></div>
+        <div class="kpi"><small>赢 ≥ 总下注</small><b id="admGe">—</b></div>
+        <span class="adm-msg" id="admMsg" role="status"></span>
+        <div class="adm-btns"><button class="adm-ghost" id="admReset">恢复默认</button><button class="adm-save" id="admSave">保存</button></div>
+      </div>
+    </div>
+    <h4>校验规则</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>配置项</th><th>规则</th></tr></thead>
+      <tbody>
+        <tr><td>符号概率</td><td>每个转轴单独配置 7 个符号（含 WILD）的概率，0–99 的整数，每轴合计必须等于 100%</td></tr>
+        <tr><td>赔率</td><td>大于 0，0.5 的倍数</td></tr>
+        <tr><td>摇杆权重</td><td>0–100，最多一位小数，合计必须等于 100</td></tr>
+        <tr><td>下注档位</td><td>1–6 档，从小到大；赔率含 0.5 时必须全部为偶数</td></tr>
+        <tr><td>返还率</td><td>96%–98% 绿色，直接保存；其他低于 100% 的值黄色，需二次确认；≥ 100% 红色，禁止保存</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">保存后生成新的配置版本号（各轴符号概率、赔率、权重、档位），只对之后的旋转生效。</p>
+  </section>
+
+  <section class="sec" id="F">
+    <div class="sec-hd"><h3><span class="fid">4</span>前台交互</h3><button class="demo" data-demo="spin">试一次</button></div>
+    <div class="callout blue">版式与动效参考 JILI、FA CHAI、PG 等厂商竖屏老虎机的通用做法：全屏游戏、顶部倍数条、跑马灯边框转轴、底部圆形旋转按钮、分级爆奖全屏动画。<strong>美术、图标、字体、音效须原创或已授权</strong>，不得使用上述厂商的商标、角色或素材。原型中的音效为程序合成的占位音。</div>
+    <h4>a. 页面布局（竖屏全屏，从上到下）</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>区域</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>顶栏</td><td>左：菜单（打开赔率表）；中：游戏标题（中奖时发光）；右：声音开关</td></tr>
+        <tr><td>倍数条</td><td>固定展示 ×2 / ×5 / ×10 / ×50 四格。有中奖时跑灯，停在抽中的倍数并持续闪光</td></tr>
+        <tr><td>转轴区</td><td>金色边框一圈跑马灯（待机慢闪、转动中加快、中奖时快闪），框内 3×3 盘面，左右两侧 1–5 号线标，中奖时点亮跳动</td></tr>
+        <tr><td>赢分条</td><td>待旋转显示 GOOD LUCK!；中奖时左侧逐个弹出中奖线号彩色圆点，显示“N LINES WIN”和滚动的赢分；赢分 ≥ 总下注时变金底</td></tr>
+        <tr><td>控制区</td><td>余额、本次赢分；总下注（下方小字“单线 × 5 LINES”）与 −/+；右侧圆形 SPIN 按钮待机呼吸发光，旋转中图标转动并禁用</td></tr>
+        <tr><td>赔率表</td><td>菜单打开的全屏页：5 条线示意、赔率（从高到低）、倍数摇杆说明，不显示概率 <button class="demo" data-demo="pay" style="margin-left:6px">打开</button></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">积分不足时点 SPIN 弹出 toast “Not enough points”，不扣分不转动 <button class="demo" data-demo="poor" style="margin-left:6px">演示</button>。从点击 SPIN 到展示结束，SPIN、下注 −/+、菜单全部禁用。</p>
+    <h4>b. 动画流程</h4>
+    <div class="live" aria-live="polite">
+      <div class="live-top"><h4>时间轴（中奖时）</h4><span class="chip" id="phase" data-p="idle"><i></i><span id="phaseTxt">待旋转</span></span></div>
+      <div class="tlx" id="tlx">
+        <div class="tl-row"><span>转轴</span><div class="tl-bar"><span class="s-uni" style="left:0;width:25%">1 轴 1.5s</span><span class="s-uni" style="left:25%;width:6.7%;opacity:.8">2 轴</span><span class="s-uni" style="left:31.7%;width:6.6%;opacity:.6">3 轴</span></div></div>
+        <div class="tl-row"><span>中奖</span><div class="tl-bar"><span class="s-hold" style="left:38.3%;width:14%">逐条画线</span><span class="s-dec" style="left:52.3%;width:22.7%">倍数跑灯</span><span class="s-acc" style="left:75%;width:13%">倍数生效</span><span class="s-hold" style="left:88%;width:12%">赢分</span></div></div>
+        <span class="needle" id="needle"></span>
+      </div>
+      <div class="tl-scale"><span>0s</span><span>2.3s</span><span>3.1s</span><span>4.5s</span><span>6.0s</span></div>
+    </div>
+    <ol>
+      <li><strong>转轴</strong>：三轴同时起转，起转时先回拉一下再加速；转动中符号带动态模糊和光带拖影，伴随滴答声。1.5s / 1.9s / 2.3s 依次停下，每轴停下时符号压扁回弹、转轴闪光、“咚”一声。</li>
+      <li><strong>悬念</strong>：前两轴在同一条线上出现两个 7 或两个 BAR 时，第 3 轴加长到 3.8s，持续金色闪烁，其余两轴压暗，播放上升音 <button class="demo" data-demo="tease" style="margin-left:6px">演示</button></li>
+      <li><strong>逐条画线</strong>：中奖线按线号逐条点亮，每条约 0.26s：霓虹线描出后线上持续流光，两侧线标点亮跳动，线上 3 格出现旋转金框并放大摇摆，中格飘出该线派彩“+N”，每条线音调逐级升高；其余格变暗。边框跑马灯转为快闪，背景光芒加速旋转。</li>
+      <li><strong>倍数</strong>：倍数条跑灯，先快后慢，每跳一格有提示音，约 1.5s 停在抽中的倍数上，整条倍数条闪光。抽中 ×10 / ×50 时全屏闪白并震屏。</li>
+      <li><strong>倍数生效</strong>：盘面盖章式砸下“ALL LINES ×R”（只中 1 条时显示“×R”；×50 为紫色大号），约 0.9s。</li>
+      <li><strong>赢分</strong>：爆金币展示（见 c），结束后赢分条定格。</li>
+      <li>没中奖：转轴停下后显示 NO WIN，立即可以再转。</li>
+    </ol>
+    <h4>c. 赢分展示：爆奖弹窗</h4>
+    <div class="demo-row"><button class="demo" data-demo="small">小奖</button><button class="demo" data-demo="nice">NICE WIN</button><button class="demo" data-demo="big">BIG WIN</button><button class="demo" data-demo="mega">MEGA WIN</button><button class="demo" data-demo="super">SUPER WIN</button><button class="demo" data-demo="lose">未中奖</button></div>
+    <ol>
+      <li><strong>赢分 ≥ 总下注</strong>：弹出全屏爆奖弹窗。打开瞬间全屏闪白 + 震屏 + 金色冲击波，金币和星光从中心炸开，之后金币持续向上喷射；双层光芒反向旋转，中间金框数字牌从 0 一路往上滚，每跳一下轻微放大并有计数音，<strong>余额和赢分同步上涨</strong>。</li>
+      <li><strong>边滚边升级</strong>：所有大于 1 倍的赢分都从 NICE WIN 开始，数字越过门槛时标题从大到小“砸”下来，同时闪白、震屏、冲击波、彩纸炸开，喷射更密、更高；升到 BIG WIN 起两侧加喷、顶部下金币雨；MEGA WIN 起背景持续放烟花。</li>
+      <li><strong>收尾</strong>：数字定格时放大闪光，最后炸开一次并盖章显示“×N 总下注”，金币飞向余额，余额闪一下。10 倍以下 1.3 秒后自动关闭；10 倍及以上显示 TAP TO CONTINUE，点击关闭。滚动过程中点击直接跳到最终金额。</li>
+      <li><strong>赢分 &lt; 总下注</strong>（约 <b id="ldwTxt">66.1%</b> 的旋转）：不弹窗，盘面炸出一小把金币和星光，赢分条数字滚动 0.8 秒，金币飞进余额。</li>
+    </ol>
+    <div class="tbl"><table>
+      <thead><tr><th>赢分 ÷ 总下注</th><th>标题（依次升级）</th><th>加料</th><th class="num">滚动时长</th><th class="num">出现频率</th></tr></thead>
+      <tbody>
+        <tr><td>&lt; 1 倍</td><td>不弹窗，小把金币</td><td>—</td><td class="num">0.8s</td><td class="num" id="fLdw"></td></tr>
+        <tr><td>1–10 倍</td><td>NICE WIN（绿）→ 5 倍起 GREAT WIN（橙）</td><td>中心喷泉</td><td class="num">2.0–2.8s</td><td class="num" id="fNice"></td></tr>
+        <tr><td>≥ 10 倍</td><td>→ BIG WIN（金）</td><td>两侧喷泉 + 金币雨</td><td class="num">4.2s</td><td class="num" id="bigF"></td></tr>
+        <tr><td>≥ 25 倍</td><td>→ MEGA WIN（蓝）</td><td>+ 烟花</td><td class="num">5.6s</td><td class="num" id="megaF"></td></tr>
+        <tr><td>≥ 50 倍</td><td>→ SUPER WIN（紫）</td><td>+ 烟花加密、强震屏</td><td class="num">7.0s</td><td class="num" id="superF"></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">数字滚动的前 85% 时间匀速上涨，最后 15% 减速到最终金额，保证“一直在加钱”的节奏。系统开启“减少动态效果”时，闪白、震屏、粒子全部关闭，只保留数字结果。</p>
+  </section>
+
+  <section class="sec" id="LOG">
+    <div class="sec-hd"><h3><span class="fid">5</span>旋转记录（后台）</h3></div>
+    <div class="tbl"><table class="nowrap">
+      <thead><tr><th>订单号</th><th>会员名</th><th>时间</th><th class="num">总下注</th><th>盘面（上/中/下）</th><th>中奖线</th><th class="num">摇杆</th><th class="num">派彩</th><th class="num">净输赢</th><th>版本</th></tr></thead>
+      <tbody>
+        <tr><td>SL5-001</td><td>okbet_88</td><td>12-15 14:21:35</td><td class="num">10</td><td>橙樱橙 / 樱铃樱 / BAR BAR 铃</td><td>L1 水果拼盘</td><td class="num">×2</td><td class="num">2</td><td class="num">−8</td><td>v1</td></tr>
+        <tr><td>SL5-002</td><td>okbet_88</td><td>12-15 14:21:41</td><td class="num">10</td><td>樱铃柠 / BAR 橙 7 / 柠樱铃</td><td>—</td><td class="num">—</td><td class="num">0</td><td class="num">−10</td><td>v1</td></tr>
+        <tr><td>SL5-003</td><td>okbet_88</td><td>12-15 14:22:03</td><td class="num">10</td><td>铃 BAR 樱 / 樱柠铃 / BAR BAR BAR</td><td>L2 水果拼盘<br>L4 7 三连</td><td class="num">×5</td><td class="num">305</td><td class="num">+295</td><td>v1</td></tr>
+      </tbody>
+    </table></div>
+    <p>记录 9 格盘面、摇杆倍数和配置版本，可完整还原派彩。汇总行显示总下注、总派彩、实际返还率和各摇杆倍数的实际次数。前台积分记录（Slots 分类）每次旋转一条。<span class="note">表格为示例数据。</span></p>
+  </section>
+</aside>
+</div>
+
+<script>
+{
+/* ================= data ================= */
+const SYMS=[
+  {k:'cherry',zh:'樱桃',en:'Cherry',g:'fruit',art:'🍒'},
+  {k:'lemon', zh:'柠檬',en:'Lemon', g:'fruit',art:'🍋'},
+  {k:'orange',zh:'橙子',en:'Orange',g:'fruit',art:'🍊'},
+  {k:'bell',  zh:'铃铛',en:'Bell',  g:'high', art:'🔔'},
+  {k:'bar',   zh:'BAR', en:'BAR',   g:'high', art:'BAR'},
+  {k:'seven', zh:'7',   en:'Seven', g:'high', art:'7'},
+  {k:'wild',  zh:'WILD',en:'Wild',  g:'wild', art:'WILD'}
+];
+const NS=SYMS.length,WI=6;
+const COMBOS=[
+  {k:'fruitMix',zh:'水果拼盘',en:'FRUIT PLATTER',desc:'任意三个水果'},
+  {k:'highMix', zh:'幸运组合',en:'LUCKY COMBO',  desc:'任意三个高级'},
+  {k:'cherry3',zh:'樱桃三连',en:'CHERRY ×3',sym:0},
+  {k:'bell3',  zh:'铃铛三连',en:'BELL ×3',  sym:3},
+  {k:'lemon3', zh:'柠檬三连',en:'LEMON ×3', sym:1},
+  {k:'bar3',   zh:'BAR 三连',en:'BAR ×3',   sym:4},
+  {k:'orange3',zh:'橙子三连',en:'ORANGE ×3',sym:2},
+  {k:'seven3', zh:'7 三连',  en:'SEVEN ×3', sym:5},
+  {k:'wild3',  zh:'WILD 三连',en:'WILD ×3', sym:6}
+];
+const MULTS=[2,5,10,50];
+const LINES=[[1,1,1],[0,0,0],[2,2,2],[0,1,2],[2,1,0]];
+const LHEX=['#ff3b5c','#ffd23f','#3ee07a','#38c8ff','#ff6bf0'];
+const DEFAULT={c:[[29,17,10,22,13,8,1],[28,17,10,22,13,8,2],[29,17,10,22,13,8,1]],m:{fruitMix:0.5,highMix:0.5,cherry3:1,bell3:2,lemon3:3.5,bar3:8,orange3:15,seven3:30,wild3:50},w:[75,16,7.5,1.5],bets:[2,4,10,20,40]};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let CFG=clone(DEFAULT);
+const NL=5, TARGET=97, TOL=1;
+
+/* ================= helpers ================= */
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const pct=(x,d=2)=>(x*100).toFixed(d)+'%';
+const pctA=(x,d=2)=>x>0&&x<0.0001?(x*100).toFixed(4)+'%':pct(x,d);
+const freq=x=>x>0?'约 1/'+(1/x<10?(1/x).toFixed(1):fmt(1/x)):'—';
+function symHTML(i,size){const s=SYMS[i];const cls='sym'+(size?' '+size:'')+(s.k==='bar'?' bar':'')+(s.k==='seven'?' seven':'')+(s.k==='wild'?' wild':'');return `<span class="${cls}" aria-label="${s.en}">${s.art}</span>`;}
+const T=(a,b,c)=>a*49+b*7+c;
+function comboTable(){
+  const t=new Int8Array(343).fill(-1);
+  for(let a=0;a<NS;a++)for(let b=0;b<NS;b++)for(let c=0;c<NS;c++){
+    const nw=[a,b,c].filter(x=>x!==WI);let k=-1;
+    if(!nw.length)k=COMBOS.findIndex(x=>x.sym===WI);
+    else if(nw.every(x=>x===nw[0]))k=COMBOS.findIndex(x=>x.sym===nw[0]);
+    else{const g=nw.map(i=>SYMS[i].g);if(g.every(x=>x==='fruit'))k=0;else if(g.every(x=>x==='high'))k=1;}
+    t[T(a,b,c)]=k;
+  }
+  return t;
+}
+const CT=comboTable();
+function lineCalc(cfg){
+  const P=cfg.c.map(r=>r.map(x=>(+x||0)/100));
+  const prob=new Array(COMBOS.length).fill(0);
+  for(let a=0;a<NS;a++)for(let b=0;b<NS;b++)for(let c=0;c<NS;c++){const ci=CT[T(a,b,c)];if(ci>=0)prob[ci]+=P[0][a]*P[1][b]*P[2][c]}
+  let hit=0,rtp=0;const rows=COMBOS.map((c,i)=>{const pr=prob[i],m=+cfg.m[c.k]||0;hit+=pr;rtp+=pr*m;return{...c,prob:pr,m,contrib:pr*m}});
+  const sums=cfg.c.map(r=>r.reduce((a,x)=>a+(+x||0),0));
+  const F=cfg.c.map(r=>r[0]+r[1]+r[2]),G=cfg.c.map(r=>r[3]+r[4]+r[5]),W=cfg.c.map(r=>r[WI]);
+  return{rows,hit,rtp,F,G,W,sums};
+}
+function wProbs(cfg){const s=cfg.w.reduce((a,x)=>a+(+x||0),0)||1;return cfg.w.map(x=>(+x||0)/s)}
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function exactSpin(cfg,N=1000000){
+  const lc=lineCalc(cfg),P=wProbs(cfg),ER=MULTS.reduce((a,m,i)=>a+m*P[i],0);
+  const M=COMBOS.map(c=>+cfg.m[c.k]||0),rnd=mulberry(20261216);
+  const cum=cfg.c.map(r=>{let s=0;const t=r.reduce((a,x)=>a+x,0);return r.map(x=>(s+=x)/t)});
+  const pick=r=>{const u=rnd(),c=cum[r];for(let i=0;i<NS;i++)if(u<c[i])return i;return NS-1};
+  const TH=[1,2,5,10,25,50,100],ge=new Float64Array(TH.length),nl=[0,0,0,0,0,0];let any=0,ldw=0;
+  const g=[[0,0,0],[0,0,0],[0,0,0]];
+  for(let n=0;n<N;n++){
+    for(let r=0;r<3;r++){g[r][0]=pick(r);g[r][1]=pick(r);g[r][2]=pick(r)}
+    let S=0,cnt=0;
+    for(let L=0;L<5;L++){const l=LINES[L];const ci=CT[T(g[0][l[0]],g[1][l[1]],g[2][l[2]])];if(ci>=0){S+=M[ci];cnt++}}
+    nl[cnt]++;if(!cnt)continue;any++;
+    for(let q=0;q<4;q++){const pq=P[q];if(!pq)continue;const x=S*MULTS[q]/NL;if(x<1)ldw+=pq;for(let t=0;t<TH.length;t++)if(x>=TH[t])ge[t]+=pq}
+  }
+  const maxPay=Math.max(...M),maxMult=Math.max(...MULTS.filter((m,i)=>P[i]>0));
+  return{rtp:lc.rtp*ER,base:lc.rtp,ER,any:any/N,ldw:ldw/N,zero:1-any/N,ge1:ge[0]/N,b2:ge[1]/N,b5:ge[2]/N,b10:ge[3]/N,b25:ge[4]/N,b50:ge[5]/N,b100:ge[6]/N,max:maxPay*maxMult,nl:nl.map(x=>x/N)};
+}
+
+/* ================= spec rendering ================= */
+let STATS=exactSpin(CFG);
+const miniFig=L=>{let cells='';for(let r=0;r<3;r++)for(let c=0;c<3;c++){const on=LINES[L][c]===r;cells+=`<i class="${on?'on':''}" style="${on?'color:'+LHEX[L]+';background:'+LHEX[L]:''}"></i>`}return `<div class="mini">${cells}</div>`};
+function renderLineFig(){const names=['中线','上线','下线','左上→右下','左下→右上'];$('lineFig').innerHTML=LINES.map((_,L)=>`<figure>${miniFig(L)}<figcaption>线 ${L+1} · ${names[L]}</figcaption></figure>`).join('')}
+const BYK=i=>SYMS[i].zh;
+function renderSpec(){
+  const c=lineCalc(CFG),S=STATS,P=wProbs(CFG),ER=MULTS.reduce((a,m,i)=>a+m*P[i],0);
+  const pc=CFG.c,per=i=>pc.map(r=>r[i]).join(' / ')+'%';
+  $('ruleRows').innerHTML=c.rows.map(r=>`<tr><td><strong>${r.zh}</strong></td><td>${r.k==='wild3'?'三个 WILD':r.desc?r.desc+'，不全相同（可含 WILD）':BYK(r.sym)+' × 3（可含 WILD）'}</td><td class="num">${r.sym!==undefined?per(r.sym):(r.k==='fruitMix'?'水果组 '+c.F.join(' / ')+'%':'高级组 '+c.G.join(' / ')+'%')}</td><td class="num">${pctA(r.prob)}</td><td class="num">${freq(r.prob)}</td><td class="num">${r.m}×</td></tr>`).join('')+`<tr><td><strong>合计</strong></td><td>一条线中奖</td><td></td><td class="num"><strong>${pct(c.hit)}</strong></td><td class="num">${freq(c.hit)}</td><td></td></tr>`;
+  $('wRows').innerHTML=MULTS.map((m,i)=>`<tr><td><strong>×${m}</strong></td><td class="num">${CFG.w[i]}</td><td class="num">${pct(P[i],1)}</td></tr>`).join('');
+  $('wSum').textContent='合计 '+(+CFG.w.reduce((a,x)=>a+x,0).toFixed(1));$('wER').textContent='×'+ER.toFixed(2);
+  const rows=[
+    {t:'未中奖',v:S.zero,cls:'zero'},
+    {t:'中奖但 &lt; 总下注',v:S.ldw,cls:'ldw'},
+    {t:'≥ 1 倍总下注',v:S.ge1},
+    {t:'≥ 5 倍',v:S.b5},
+    {t:'≥ 10 倍',v:S.b10},
+    {t:'≥ 100 倍',v:S.b100}
+  ];
+  $('dist').innerHTML=rows.map(r=>`<div class="drow ${r.cls||''}"><span>${r.t}</span><div class="bar"><i style="width:${Math.max(r.v*100,.4)}%"></i></div><b>${pct(r.v,2)}（${freq(r.v)}）</b></div>`).join('');
+  $('maxTxt').textContent=fmt(S.max);
+  [['fLdw',S.ldw],['fNice',S.ge1-S.b10],['bigF',S.b10],['megaF',S.b25],['superF',S.b50]].forEach(([id,v])=>{$(id).textContent=pct(v,2)+'（'+freq(v)+'）'});
+  $('ldwTxt').textContent=pct(S.ldw,1);
+  $('hdRtp').textContent=pct(S.rtp);$('hdAny').textContent=pct(S.any,1);$('hdB10').textContent=freq(S.b10);$('hdMax').textContent=fmt(S.max)+' 倍总下注';
+  renderSteps();
+}
+function renderSteps(){
+  const c=lineCalc(CFG),P=wProbs(CFG),ER=MULTS.reduce((a,m,i)=>a+m*P[i],0),pc=CFG.c;
+  $('s0Rows').innerHTML=SYMS.map((s,i)=>`<tr><td>${s.zh}</td>${pc.map(r=>`<td class="num">${r[i]}%</td>`).join('')}<td>${s.g==='fruit'?'水果组':s.g==='high'?'高级组':'可替代任意符号'}</td></tr>`).join('')+`<tr><td><strong>合计</strong></td>${c.sums.map(v=>`<td class="num"><strong>${v}%</strong></td>`).join('')}<td></td></tr>`;
+  const W=c.W,ww=`${W[0]}% × ${W[1]}% × ${W[2]}%`;
+  const calc=r=>{
+    if(r.k==='wild3')return ww;
+    if(r.sym!==undefined)return pc.map((rr,i)=>`(${rr[r.sym]}+${W[i]})%`).join(' × ')+' − WILD 三连';
+    const g=r.k==='fruitMix'?c.F:c.G,tri=r.k==='fruitMix'?'樱桃、柠檬、橙子':'铃铛、BAR、7';
+    return g.map((v,i)=>`(${v}+${W[i]})%`).join(' × ')+` − WILD 三连 − ${tri}三连`};
+  $('s1Rows').innerHTML=c.rows.map(r=>`<tr><td>${r.zh}</td><td>${calc(r)}</td><td class="num">${pctA(r.prob,3)}</td></tr>`).join('');
+  $('s1Tot').textContent=pct(c.hit);
+  $('s2Rows').innerHTML=c.rows.map(r=>`<tr><td>${r.zh}</td><td class="num">${pctA(r.prob,3)}</td><td class="num">× ${r.m}</td><td class="num">${pctA(r.contrib)}</td></tr>`).join('');
+  $('s2Tot').textContent=pct(c.rtp);
+  $('s3Rows').innerHTML=MULTS.map((m,i)=>`<tr><td>×${m}</td><td class="num">${+(P[i]*100).toFixed(1)}%</td><td class="num">${(m*P[i]).toFixed(3)}</td></tr>`).join('');
+  $('s3Tot').textContent='×'+ER.toFixed(3);
+  $('s4Calc').textContent=`${pct(c.rtp)} × ${ER.toFixed(3)} = ${pct(c.rtp*ER)}`;
+}
+function renderPay(){
+  const c=lineCalc(CFG);const rows=[...c.rows].sort((a,b)=>b.m-a.m);
+  const lm=`<div class="lmap">${LINES.map((_,L)=>`<figure style="color:${LHEX[L]}">${miniFig(L)}<span>LINE ${L+1}</span></figure>`).join('')}</div>`;
+  $('payList').innerHTML=`<h5>5 PAYLINES</h5>${lm}<h5>LINE PAYS (× LINE BET)</h5>`+rows.map((r,i)=>{
+    let combo,cls='prow';
+    if(r.k==='fruitMix'){combo=`<span class="grp">ANY 3 FRUITS</span>`;cls+=' mix'}
+    else if(r.k==='highMix'){combo=`<span class="grp">ANY 3 HIGH</span>`;cls+=' mix'}
+    else combo=symHTML(r.sym,'sm').repeat(3);
+    if(i===0)cls+=' top';
+    const sub=r.k==='fruitMix'?'🍒 🍋 🍊 mixed':r.k==='highMix'?'🔔 BAR 7 mixed':'';
+    return `<div class="${cls}"><span class="combo">${combo}</span><span class="nm">${r.en}${sub?`<small>${sub}</small>`:''}</span><span class="mul">×${r.m}</span></div>`;
+  }).join('')+`<h5>MULTIPLIER</h5><div class="prow top"><span class="combo"><span class="grp">ANY WIN</span></span><span class="nm">Random ×2 / ×5 / ×10 / ×50<small>every winning line is multiplied</small></span><span class="mul">×50</span></div><div class="pay-note">WILD substitutes for any symbol · Each line pays separately · Highest win per line only</div>`;
+}
+$('menuBtn').onclick=()=>{if(!busy)$('payLayer').hidden=false};
+$('payClose').onclick=()=>{$('payLayer').hidden=true};
+
+/* ================= sound (synth placeholders) ================= */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SND={on:true,ctx:null,out:null,nbuf:null};
+function au(){
+  if(!SND.on)return null;
+  if(!SND.ctx){try{const C=window.AudioContext||window.webkitAudioContext;SND.ctx=new C();SND.out=SND.ctx.createGain();SND.out.gain.value=.4;SND.out.connect(SND.ctx.destination);
+    const len=SND.ctx.sampleRate;SND.nbuf=SND.ctx.createBuffer(1,len,SND.ctx.sampleRate);const d=SND.nbuf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1}catch(e){SND.on=false;return null}}
+  if(SND.ctx.state==='suspended')SND.ctx.resume();
+  return SND.ctx;
+}
+function tone(f,dur,o={}){const c=au();if(!c)return;const{type='sine',vol=.2,at=0,slide=0,attack=.005}=o;const t=c.currentTime+at;const osc=c.createOscillator(),g=c.createGain();osc.type=type;osc.frequency.setValueAtTime(f,t);if(slide)osc.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),t+dur);g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+attack);g.gain.exponentialRampToValueAtTime(.0001,t+dur);osc.connect(g);g.connect(SND.out);osc.start(t);osc.stop(t+dur+.05)}
+function noise(dur,o={}){const c=au();if(!c)return;const{vol=.15,at=0,f0=800,f1=3000,type='bandpass',q=1.2}=o;const t=c.currentTime+at;const s=c.createBufferSource();s.buffer=SND.nbuf;const f=c.createBiquadFilter();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);const g=c.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(SND.out);s.start(t);s.stop(t+dur+.05)}
+const SFX={
+  spin(){noise(.45,{f0:250,f1:3200,vol:.18});tone(220,.3,{type:'triangle',vol:.08,slide:2})},
+  tick(){tone(1500+Math.random()*300,.025,{type:'square',vol:.025})},
+  stop(){tone(150,.22,{type:'triangle',vol:.32,slide:.45});noise(.09,{f0:2500,f1:500,vol:.14})},
+  tease(){tone(260,1.5,{type:'sawtooth',vol:.05,slide:3.2});tone(390,1.5,{type:'sine',vol:.06,slide:3.2})},
+  line(n){const f=[523,659,784,988,1175][n%5];tone(f,.3,{type:'triangle',vol:.2});tone(f*2,.22,{vol:.07,at:.03});tone(f*1.5,.2,{type:'sine',vol:.05,at:.06})},
+  multTick(){tone(990,.035,{type:'square',vol:.04})},
+  multLand(m){const k=m>=10?1.335:1;[523,659,784,1047].forEach((f,i)=>tone(f*k,.55,{type:'triangle',vol:.15,at:i*.05}))},
+  coin(){tone(2000+Math.random()*900,.07,{vol:.05});tone(2900+Math.random()*500,.06,{vol:.03,at:.025})},
+  count(){tone(1700,.02,{type:'square',vol:.018})},
+  boom(){tone(95,.7,{vol:.45,slide:.35});noise(.55,{f0:1500,f1:90,vol:.22,type:'lowpass',q:.7})},
+  fanfare(){[523,659,784,1047,1319].forEach((f,i)=>{tone(f,.4,{type:'sawtooth',vol:.05,at:i*.08});tone(f/2,.4,{type:'triangle',vol:.09,at:i*.08})});tone(1568,.9,{type:'triangle',vol:.1,at:.42})},
+  tierUp(){tone(330,.35,{type:'sawtooth',vol:.07,slide:3});[784,988,1175,1568].forEach((f,i)=>tone(f,.5,{type:'triangle',vol:.1,at:.25+i*.05}))},
+  pop(){noise(.25,{f0:3000,f1:400,vol:.12});tone(600+Math.random()*400,.2,{vol:.04,slide:.5})}
+};
+$('sndBtn').onclick=()=>{SND.on=!SND.on;$('sndBtn').classList.toggle('off',!SND.on);$('sndBtn').setAttribute('aria-pressed',SND.on);if(SND.on)SFX.coin()};
+
+/* ================= screen FX ================= */
+function shake(hard){if(reduce)return;const p=$('phone');p.classList.remove('shake','hard');void p.offsetWidth;p.classList.add('shake');if(hard)p.classList.add('hard');setTimeout(()=>p.classList.remove('shake','hard'),650)}
+function flash(){if(reduce)return;const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
+function ring(pt,color){if(reduce)return;const r=document.createElement('div');r.className='g-ring';r.style.left=pt.x+'px';r.style.top=pt.y+'px';if(color)r.style.borderColor=color;$('phone').appendChild(r);setTimeout(()=>r.remove(),800)}
+function setWinning(on){$('phone').classList.toggle('winning',on)}
+function buildBulbs(){
+  const f=$('frame'),pts=[],nx=11,ny=14;
+  for(let i=0;i<nx;i++)pts.push([(i+.5)/nx*100,0]);
+  for(let i=0;i<ny;i++)pts.push([100,(i+.5)/ny*100]);
+  for(let i=nx-1;i>=0;i--)pts.push([(i+.5)/nx*100,100]);
+  for(let i=ny-1;i>=0;i--)pts.push([0,(i+.5)/ny*100]);
+  f.insertAdjacentHTML('beforeend',pts.map(([x,y],i)=>`<i class="bulb${i%2?' b':''}" style="left:calc(${x}% + ${x===0?4.5:x===100?-4.5:0}px);top:calc(${y}% + ${y===0?4.5:y===100?-4.5:0}px)"></i>`).join(''));
+}
+
+/* ================= multiplier tiles ================= */
+function renderTiles(){$('multTiles').innerHTML=MULTS.map(m=>`<div class="g-tile${m===50?' x50':''}" data-m="${m}">×${m}</div>`).join('')}
+function tiles(){return [...document.querySelectorAll('.g-tile')]}
+function tileOn(i,hit){tiles().forEach((t,j)=>{t.classList.toggle('on',j===i);t.classList.toggle('hit',!!hit&&j===i)})}
+
+/* ================= line marks ================= */
+const CELL=130;
+function renderMarks(){
+  const place=(el,side)=>{el.innerHTML=LINES.map((ln,i)=>{const row=side==='L'?ln[0]:ln[2];const same=LINES.filter((x,j)=>j<i&&(side==='L'?x[0]:x[2])===row).length;const top=(row*CELL+CELL/2)+(same?(row===0?24:row===2?-24:0):0);return `<span class="lm" id="lm${side}${i}" style="top:${top}px;background:${LHEX[i]};color:${LHEX[i]}">${i+1}</span>`}).join('')};
+  place($('lmL'),'L');place($('lmR'),'R');
+}
+function litMarks(set){for(let i=0;i<5;i++)['L','R'].forEach(s=>{const e=$('lm'+s+i);if(e)e.classList.toggle('on',set.includes(i))})}
+
+/* ================= reels ================= */
+const reels=[0,1,2].map(i=>$('reel'+i).querySelector('.strip'));
+const reelEls=[0,1,2].map(i=>$('reel'+i));
+let cur=null;
+function drawCell(r){const p=CFG.c[r];let x=Math.random()*p.reduce((a,v)=>a+v,0);for(let i=0;i<NS;i++){x-=p[i];if(x<0)return i}return NS-1}
+const randomGrid=()=>[0,1,2].map(r=>[drawCell(r),drawCell(r),drawCell(r)]);
+function evalGrid(g){
+  const wins=[];
+  LINES.forEach((r,L)=>{const syms=[g[0][r[0]],g[1][r[1]],g[2][r[2]]];const ci=CT[T(syms[0],syms[1],syms[2])];if(ci>=0)wins.push({L,ci,syms,m:+CFG.m[COMBOS[ci].k]})});
+  return wins;
+}
+function bestLine(wins){return [...wins].sort((a,b)=>b.m-a.m||a.L-b.L)[0]}
+const cellsHTML=arr=>arr.map(k=>`<div class="cell">${symHTML(k)}</div>`).join('');
+function drawStatic(g){reels.forEach((s,i)=>{s.getAnimations().forEach(a=>a.cancel());s.style.transform='translateY(0)';s.innerHTML=cellsHTML(g[i])})}
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,150):ms));
+function teaseFor(g){return LINES.some(r=>{const a=g[0][r[0]],b=g[1][r[1]];return a===b&&(a===5||a===4)})}
+function cellPos(reel,row){const p=$('phone').getBoundingClientRect(),r=$('reels').getBoundingClientRect();return{x:r.left-p.left+(reel+.5)*r.width/3,y:r.top-p.top+(row+.5)*r.height/3}}
+function spinReel(i,to,dur){
+  const s=reels[i],el=reelEls[i];
+  const from=cur[i];
+  const n=Math.max(6,Math.round(dur/55));
+  const seq=[...from];for(let j=0;j<n;j++)seq.push(Math.floor(Math.random()*NS));seq.push(...to);
+  s.innerHTML=cellsHTML(seq);
+  const end=-(seq.length-3)*CELL;
+  el.classList.add('spinning');
+  const a=s.animate([
+    {transform:'translateY(0)',offset:0,easing:'ease-out'},
+    {transform:'translateY(34px)',offset:Math.min(140/dur,.1),easing:'ease-in'},
+    {transform:`translateY(${end*0.05}px)`,offset:Math.min(330/dur,.22),easing:'linear'},
+    {transform:`translateY(${end*0.86}px)`,offset:Math.max((dur-560)/dur,.5),easing:'cubic-bezier(.25,.7,.4,1)'},
+    {transform:`translateY(${end-22}px)`,offset:0.92,easing:'ease-out'},
+    {transform:`translateY(${end}px)`,offset:1}
+  ],{duration:dur,fill:'forwards'});
+  setTimeout(()=>el.classList.remove('spinning'),Math.max(dur-450,0));
+  return a.finished.then(()=>{
+    s.getAnimations().forEach(x=>x.cancel());s.style.transform='translateY(0)';s.innerHTML=cellsHTML(to);
+    el.classList.remove('tease');el.classList.add('land');setTimeout(()=>el.classList.remove('land'),380);
+    SFX.stop();const p=cellPos(i,2);starBurst(p.x,p.y+40,6,.7);
+  });
+}
+async function animateReels(target){
+  const g=target,tease=!reduce&&teaseFor(g);
+  const D=reduce?[400,550,700]:[1500,1900,tease?3800:2300];
+  $('phone').classList.add('spinning');
+  SFX.spin();const tk=setInterval(SFX.tick,80);
+  const p0=spinReel(0,g[0],D[0]),p1=spinReel(1,g[1],D[1]);
+  if(tease){p1.then(()=>{reelEls[2].classList.add('tease');$('reels').classList.add('teasing');SFX.tease();phase('stop','第 3 轴悬念加长')})}
+  await Promise.all([p0,p1,spinReel(2,g[2],D[2])]);
+  clearInterval(tk);$('reels').classList.remove('teasing');$('phone').classList.remove('spinning');
+  cur=target.map(c=>c.slice());
+}
+function linePts(L){const X=[50,150,250],Y=[50,150,250];return [0,...X,300].map((x,c)=>{const col=c===0?0:c===4?2:c-1;return x+','+Y[LINES[L][col]]}).join(' ')}
+function lineG(L){const p=linePts(L),c=LHEX[L];return `<g style="color:${c}"><polyline class="lg" points="${p}" stroke="${c}"/><polyline class="lc" points="${p}" stroke="${c}"/><polyline class="lf" points="${p}"/></g>`}
+function hitCells(wins,dimOthers){
+  const on=new Set();wins.forEach(w=>LINES[w.L].forEach((row,reel)=>on.add(reel*3+row)));
+  reels.forEach((s,reel)=>[...s.children].forEach((c,row)=>{c.classList.toggle('hit',on.has(reel*3+row));c.classList.toggle('dim',!!dimOthers&&wins.length>0&&!on.has(reel*3+row))}));
+}
+function floatScore(L,text){
+  const f=document.createElement('span');f.className='g-float';f.textContent=text;f.style.color=LHEX[L];
+  f.style.left='50%';f.style.top=((LINES[L][1]+.5)/3*100)+'%';$('reels').appendChild(f);setTimeout(()=>f.remove(),1200);
+}
+function clearWins(){$('linesSvg').innerHTML='';hitCells([]);litMarks([]);$('lineBadge').hidden=true;tileOn(-1);$('winDots').innerHTML='';setWinning(false)}
+function badgeOnLine(L,text,big){
+  const b=$('lineBadge'),row=LINES[L][1];
+  b.className='g-badge'+(big?' mega':'');
+  b.style.left='50%';b.style.top=((row*CELL+CELL/2)/(3*CELL)*100)+'%';b.textContent=text;b.hidden=false;
+  b.style.animation='none';void b.offsetWidth;b.style.animation='';
+}
+async function showLines(wins,lb){
+  const order=[...wins].sort((a,b)=>a.L-b.L),svg=$('linesSvg');svg.innerHTML='';$('winDots').innerHTML='';
+  setWinning(true);
+  for(let i=0;i<order.length;i++){
+    const w=order[i];
+    svg.insertAdjacentHTML('beforeend',lineG(w.L));
+    const sofar=order.slice(0,i+1);hitCells(sofar,true);litMarks(sofar.map(x=>x.L));
+    $('winDots').insertAdjacentHTML('beforeend',`<i style="background:${LHEX[w.L]};color:${LHEX[w.L]}">${w.L+1}</i>`);
+    setWin(`${i+1} LINE${i?'S':''} WIN`,null);
+    floatScore(w.L,'+'+fmt(w.m*lb));SFX.line(i);
+    LINES[w.L].forEach((row,reel)=>{const p=cellPos(reel,row);starBurst(p.x,p.y,5,.8,LHEX[w.L])});
+    await wait(i===order.length-1?420:260);
+  }
+}
+
+/* ================= multiplier spin ================= */
+async function spinMult(r){
+  const idx=MULTS.indexOf(r),steps=(reduce?4:16)+idx;let i=0;
+  for(let s=0;s<=steps;s++){
+    i=s%MULTS.length;tileOn(i);SFX.multTick();
+    const t=s/steps;await new Promise(res=>setTimeout(res,reduce?30:40+Math.pow(t,3)*260));
+  }
+  tileOn(idx,true);
+  const row=$('multTiles');row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash');
+  const tp=relPos(tiles()[idx]);starBurst(tp.x,tp.y,r>=10?24:12,1.2);SFX.multLand(r);
+  if(r>=10){flash();shake(r>=50);SFX.boom();ring(tp,r>=50?'#ff9bd9':null);coinBurst(tp.x,tp.y,r>=50?40:20,.9)}
+}
+
+/* ================= state ================= */
+let points=10000,betIdx=0,busy=false;
+const lineBet=()=>CFG.bets[Math.min(betIdx,CFG.bets.length-1)];
+const totBet=()=>lineBet()*NL;
+function refreshBet(){
+  betIdx=Math.min(betIdx,CFG.bets.length-1);
+  $('lineBet').textContent=fmt(lineBet());$('totBet').textContent=fmt(totBet());
+  $('betDown').disabled=busy||betIdx===0;$('betUp').disabled=busy||betIdx===CFG.bets.length-1;
+}
+const setPts=()=>$('myPts').textContent=fmt(points);
+function setBusy(b){busy=b;$('spinBtn').disabled=b;$('spinBtn').classList.toggle('going',b);$('menuBtn').disabled=b;refreshBet()}
+function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,1600)}
+function setWin(label,amt,gold){$('winLbl').textContent=label;$('winAmt').textContent=amt==null?'':fmt(amt);const wb=$('winbar');if(!!gold&&!wb.classList.contains('win')){wb.classList.add('win')}else if(!gold)wb.classList.remove('win')}
+function countUp(el,to,ms,onTick){
+  return new Promise(res=>{const t0=performance.now();let lt=0;const step=now=>{const k=Math.min((now-t0)/(reduce?1:ms),1);const v=to*(1-Math.pow(1-k,3));el.textContent=fmt(v);if(onTick)onTick(v);if(now-lt>70){lt=now;SFX.count()}if(k<1)requestAnimationFrame(step);else{el.textContent=fmt(to);if(onTick)onTick(to);res()}};requestAnimationFrame(step)});
+}
+function phase(p,t){const ph=$('phase');if(!ph)return;ph.dataset.p=p;$('phaseTxt').textContent=t}
+let needleRaf;
+function runNeedle(total){
+  const nd=$('needle'),box=$('tlx');if(!nd)return;cancelAnimationFrame(needleRaf);const t0=performance.now();nd.style.opacity=1;
+  const step=now=>{const e=now-t0;const w=box.clientWidth-52;nd.style.left=(52+Math.min(e/6000,1)*w)+'px';if(e<total)needleRaf=requestAnimationFrame(step);else nd.style.opacity=0};
+  needleRaf=requestAnimationFrame(step);
+}
+function drawMult(){const P=wProbs(CFG);let x=Math.random(),i=0;for(;i<3;i++){x-=P[i];if(x<0)break}return MULTS[i]}
+function payout(wins,r){return wins.reduce((a,w)=>a+w.m,0)*r}
+
+/* demo helpers */
+function findStops(test){
+  for(let t=0;t<300000;t++){const g=randomGrid();const w=evalGrid(g);if(test(w))return g}
+  return null;
+}
+function demo(kind){
+  const tb=NL;
+  switch(kind){
+    case 'one':return{st:findStops(w=>w.length===1&&w[0].ci>=2),r:5};
+    case 'two':return{st:findStops(w=>w.length===2&&w.some(x=>x.ci>=2)),r:5};
+    case 'five':return{st:findStops(w=>w.length===5),r:2};
+    case 'x50':return{st:findStops(w=>w.length===1&&w[0].m>=1),r:50};
+    case 'small':return{st:findStops(w=>w.length===1&&w[0].m*2<tb),r:2};
+    case 'nice':return{st:findStops(w=>w.length===1&&w[0].m>=2&&w[0].m*5<10*tb&&w[0].m*5>=tb),r:5};
+    case 'big':return{st:findStops(w=>w.length>=1&&bestLine(w).m>=8),r:10};
+    case 'mega':return{st:findStops(w=>w.length===1&&w[0].m>=15),r:10};
+    case 'super':return{st:findStops(w=>w.length>=1&&bestLine(w).m>=8),r:50};
+    case 'tease':return{st:findStops(w=>w.some(x=>x.ci===7)),r:10};
+    case 'lose':return{st:findStops(w=>w.length===0),r:null};
+    case 'wild':return{st:findStops(w=>w.some(x=>x.syms.includes(WI)&&x.ci>=2)),r:5};
+    case 'wild3':return{st:findStops(w=>w.some(x=>x.ci===8)),r:2};
+  }
+  return null;
+}
+
+/* ================= spin ================= */
+function showPhone(){const ph=$('phone');const r=ph.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight+1)ph.scrollIntoView({behavior:reduce?'auto':'smooth',block:r.height>innerHeight?'start':'center'})}
+async function spin(kind){
+  if(busy)return;
+  au();
+  $('payLayer').hidden=true;showPhone();
+  const tb=totBet(),lb=lineBet();
+  if(points<tb){toast('Not enough points');return}
+  setBusy(true);clearWins();
+  points-=tb;setPts();$('lastWin').textContent='0';
+  const d=kind?demo(kind):null;
+  const target=(d&&d.st)||randomGrid();
+  const wins=evalGrid(target);
+  const r=wins.length?((d&&d.r)||drawMult()):0;
+  const pay=payout(wins,r)*lb;
+  setWin('GOOD LUCK!',null);
+  phase('spin','转动中');runNeedle(wins.length?6000:2500);
+  await animateReels(target);
+  if(!wins.length){setWin('NO WIN',null);phase('idle','未中奖');setBusy(false);return}
+  const Ls=wins.map(w=>w.L);
+  phase('hold','逐条画出中奖线');
+  await showLines(wins,lb);
+  phase('stop','倍数抽取');
+  await spinMult(r);
+  badgeOnLine(bestLine(wins).L,`${wins.length>1?'ALL LINES ':''}×${r}`,r>=50);
+  setWin(`${fmt(payout(wins,1)*lb)} × ${r}`,null);
+  phase('hold',`所有中奖线 ×${r}`);
+  await wait(900);
+  const xb=pay/tb,p0=points;points+=pay;
+  phase('hold',xb>=1?'爆奖弹窗':'小奖金币');
+  if(xb>=1)await winPopup(pay,tb,r,wins.length,p0);
+  else await smallWin(pay,p0);
+  setPts();$('lastWin').textContent=fmt(pay);
+  setWin('WIN',pay,xb>=1);
+  phase('idle','待旋转');setBusy(false);
+}
+
+/* ================= particle FX (canvas) ================= */
+const FX={cv:null,ctx:null,ps:[],emit:null,rain:0,raf:0,w:0,h:0};
+const CONF=['#ff3b5c','#ffd23f','#3ee07a','#38c8ff','#ff6bf0','#ffffff','#ff9d00'];
+function fxInit(){
+  const ph=$('phone');FX.cv=$('fx');FX.ctx=FX.cv.getContext('2d');
+  const size=()=>{const r=ph.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);FX.w=r.width;FX.h=r.height;FX.cv.width=r.width*d;FX.cv.height=r.height*d;FX.ctx.setTransform(d,0,0,d,0,0)};
+  size();new ResizeObserver(size).observe(ph);
+}
+function relPos(el){const p=$('phone').getBoundingClientRect(),r=el.getBoundingClientRect();return{x:r.left-p.left+r.width/2,y:r.top-p.top+r.height/2}}
+const room=()=>FX.ps.length<460;
+function coinBurst(x,y,n,power){
+  if(reduce)return;
+  for(let i=0;i<n&&room();i++){const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.3,v=(6+Math.random()*8)*(power||1);
+    FX.ps.push({k:'coin',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.38,r:7+Math.random()*7,ph:Math.random()*6,spin:.15+Math.random()*.25,life:0,max:150})}
+  fxRun();
+}
+function starBurst(x,y,n,power,col){
+  if(reduce)return;
+  for(let i=0;i<n&&room();i++){const a=Math.random()*Math.PI*2,v=(1.5+Math.random()*4)*(power||1);
+    FX.ps.push({k:'star',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.05,drag:.95,r:5+Math.random()*7,ph:Math.random()*6,spin:.2,life:0,max:34+Math.random()*16,col:col||(Math.random()<.5?'#fff6c9':'#ffd23f')})}
+  fxRun();
+}
+function confetti(x,y,n,power){
+  if(reduce)return;
+  for(let i=0;i<n&&room();i++){const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.6,v=(5+Math.random()*9)*(power||1);
+    FX.ps.push({k:'conf',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.16,drag:.975,r:4+Math.random()*4,ph:Math.random()*6,spin:.15+Math.random()*.3,life:0,max:170,col:CONF[i%CONF.length]})}
+  fxRun();
+}
+function firework(x,y){
+  if(reduce)return;
+  const hue=Math.floor(Math.random()*360),n=46;
+  for(let i=0;i<n&&room();i++){const a=i/n*Math.PI*2,v=3+Math.random()*3.5;
+    FX.ps.push({k:'spark',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.06,drag:.965,r:2.6,life:0,max:55+Math.random()*20,col:`hsl(${hue+Math.random()*40},100%,${60+Math.random()*20}%)`})}
+  SFX.pop();fxRun();
+}
+function coinFly(from,to,n){
+  if(reduce)return;
+  for(let i=0;i<n;i++)FX.ps.push({k:'coin',x:from.x+(Math.random()-.5)*80,y:from.y+(Math.random()-.5)*60,vx:(Math.random()-.5)*6,vy:-3-Math.random()*4,g:0,r:7+Math.random()*4,ph:Math.random()*6,spin:.3,life:-i*1.5,max:90,tgt:to});
+  fxRun();
+}
+function fxRun(){if(FX.raf)return;const step=()=>{fxTick();FX.raf=(FX.ps.length||FX.emit||FX.rain)?requestAnimationFrame(step):0;if(!FX.raf)FX.ctx.clearRect(0,0,FX.w,FX.h)};FX.raf=requestAnimationFrame(step)}
+function drawCoin(c,x,y,r,ph){
+  const sx=Math.max(Math.abs(Math.cos(ph)),.12);
+  c.save();c.translate(x,y);c.scale(sx,1);
+  c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fillStyle='#b86e00';c.fill();
+  c.beginPath();c.arc(0,0,r*.82,0,Math.PI*2);c.fillStyle=Math.cos(ph)>0?'#ffd23f':'#f2b31b';c.fill();
+  c.fillStyle='#c27800';c.font=`900 ${r*1.1}px Nunito,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('$',0,r*.05);
+  c.beginPath();c.arc(-r*.3,-r*.32,r*.22,0,Math.PI*2);c.fillStyle='rgba(255,250,210,.85)';c.fill();
+  c.restore();
+}
+function drawStar(c,x,y,r,a,col){c.save();c.globalAlpha=a;c.translate(x,y);c.fillStyle=col;c.shadowColor=col;c.shadowBlur=8;c.beginPath();for(let i=0;i<8;i++){const rr=i%2?r*.26:r,an=i*Math.PI/4;c.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}c.closePath();c.fill();c.restore()}
+function fxTick(){
+  const c=FX.ctx;c.clearRect(0,0,FX.w,FX.h);
+  if(FX.emit&&room()){const e=FX.emit;const srcs=[[e.x,e.y]];if(e.sides)srcs.push([18,FX.h-60],[FX.w-18,FX.h-60]);
+    srcs.forEach(([sx,sy],si)=>{for(let i=0;i<(si?1:e.rate);i++){if(si&&Math.random()<.4)continue;const side=si===0?0:(si===1?1:-1);
+      FX.ps.push({k:Math.random()<.85?'coin':'conf',x:sx+(Math.random()-.5)*(si?10:40),y:sy,vx:si?side*(2+Math.random()*5):(Math.random()-.5)*e.spread,vy:-(7+Math.random()*9)*e.power*(si?1.15:1),g:.36,drag:1,r:7+Math.random()*8,ph:Math.random()*6,spin:.15+Math.random()*.25,life:0,max:160,col:CONF[i%CONF.length]})}});
+    if(Math.random()<.08)SFX.coin()}
+  if(FX.rain&&room()){for(let i=0;i<FX.rain;i++)if(Math.random()<.45)FX.ps.push({k:'coin',x:Math.random()*FX.w,y:-20,vx:(Math.random()-.5)*1.5,vy:2+Math.random()*4,g:.18,r:7+Math.random()*7,ph:Math.random()*6,spin:.2+Math.random()*.2,life:0,max:200})}
+  FX.ps=FX.ps.filter(p=>{
+    p.life++;if(p.life<0)return true;
+    if(p.tgt){const dx=p.tgt.x-p.x,dy=p.tgt.y-p.y,d=Math.hypot(dx,dy);if(d<14){const s=$('myPts').parentElement;s.classList.remove('pulse');void s.offsetWidth;s.classList.add('pulse');if(Math.random()<.4)SFX.coin();return false}
+      const k=Math.min(.06+p.life*.004,.35);p.vx=p.vx*.85+dx*k*.25;p.vy=p.vy*.85+dy*k*.25}
+    else{p.vy+=p.g;if(p.drag){p.vx*=p.drag;p.vy*=p.drag}}
+    p.x+=p.vx;p.y+=p.vy;if(p.spin)p.ph+=p.spin;
+    if(p.y>FX.h+40||p.life>p.max+(p.k==='coin'?60:0))return false;
+    const a=Math.max(0,1-p.life/p.max);
+    if(p.k==='coin')drawCoin(c,p.x,p.y,p.r,p.ph);
+    else if(p.k==='star')drawStar(c,p.x,p.y,p.r*(.6+.4*Math.sin(p.life*.4)),a,p.col);
+    else if(p.k==='conf'){c.save();c.globalAlpha=Math.min(1,a*2);c.translate(p.x+Math.sin(p.life*.12+p.ph)*2,p.y);c.rotate(p.ph);c.scale(1,Math.cos(p.ph*1.7));c.fillStyle=p.col;c.fillRect(-p.r,-p.r*.45,p.r*2,p.r*.9);c.restore()}
+    else if(p.k==='spark'){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=a;c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.r*(.4+a),0,Math.PI*2);c.fill();c.globalAlpha=a*.35;c.beginPath();c.arc(p.x-p.vx*2,p.y-p.vy*2,p.r*.8,0,Math.PI*2);c.fill();c.restore()}
+    return true;
+  });
+}
+
+/* ================= win popup ================= */
+const TIERS=[{x:50,t:'SUPER WIN',c:'super'},{x:25,t:'MEGA WIN',c:'mega'},{x:10,t:'BIG WIN',c:'big'},{x:5,t:'GREAT WIN',c:'great'},{x:1,t:'NICE WIN',c:'nice'}];
+function tierOf(x){return TIERS.findIndex(t=>x>=t.x)}
+function durFor(x){return x>=50?7000:x>=25?5600:x>=10?4200:x>=5?2800:2000}
+function winPopup(pay,tb,r,n,p0){
+  return new Promise(res=>{
+    const L=$('bigLayer'),Tt=$('bigT'),N=$('bigN'),x=pay/tb;
+    let tier=TIERS.length-1;Tt.textContent=TIERS[tier].t;Tt.className='g-big-t up '+TIERS[tier].c;N.textContent='0';
+    $('bigSub').textContent=`${n} LINE${n>1?'S':''} × MULTIPLIER ×${r}`;
+    $('bigTap').hidden=true;$('bigX').hidden=true;
+    L.hidden=false;L.className='g-big t-'+TIERS[tier].c;
+    const center=relPos(N);
+    flash();shake();ring(center);SFX.boom();SFX.fanfare();
+    FX.emit={x:center.x,y:center.y+10,rate:2,spread:9,power:1,sides:false};FX.rain=0;fxRun();
+    coinBurst(center.x,center.y,40,1.1);starBurst(center.x,center.y,20,1.6);
+    let skip=false,finished=false,lastBump=0,lastCnt=0,fwT=null;
+    const startFireworks=(gap)=>{clearInterval(fwT);if(reduce)return;fwT=setInterval(()=>firework(40+Math.random()*(FX.w-80),80+Math.random()*FX.h*.35),gap)};
+    const D=reduce?200:durFor(x),t0=performance.now();
+    const ease=k=>k<.85?k/.85*.92:.92+(1-Math.pow(1-(k-.85)/.15,2))*.08;
+    const step=now=>{
+      const k=skip?1:Math.min((now-t0)/D,1),v=Math.round(pay*ease(k));
+      N.textContent=fmt(v);$('winAmt').textContent=fmt(v);$('lastWin').textContent=fmt(v);$('myPts').textContent=fmt(p0+v);
+      if(now-lastBump>110&&k<1){lastBump=now;N.classList.remove('bump');void N.offsetWidth;N.classList.add('bump')}
+      if(now-lastCnt>65&&k<1){lastCnt=now;SFX.count()}
+      const ti=tierOf(v/tb);
+      if(ti>=0&&ti<tier){tier=ti;Tt.textContent=TIERS[ti].t;Tt.className='g-big-t '+TIERS[ti].c;void Tt.offsetWidth;Tt.classList.add('up');L.className='g-big t-'+TIERS[ti].c;
+        FX.emit.rate=[2,2,2,2,2][ti];FX.emit.power=[1.5,1.35,1.2,1.05,1][ti];FX.emit.spread=[16,14,12,10,9][ti];FX.emit.sides=ti<=2;
+        FX.rain=ti<=2?[2,2,1][ti]:0;
+        if(ti<=1)startFireworks(ti===0?380:650);
+        flash();shake(ti===0);ring(center,ti===0?'#ff9bd9':ti===1?'#7cf3ff':null);SFX.tierUp();if(ti<=2)SFX.boom();
+        coinBurst(center.x,center.y,30+(4-ti)*10,1.3);confetti(center.x,center.y,40+(4-ti)*10,1.1)}
+      if(k<1)requestAnimationFrame(step);else end();
+    };
+    const end=()=>{
+      finished=true;FX.emit=null;FX.rain=0;clearInterval(fwT);N.classList.remove('bump');N.classList.add('final');
+      flash();ring(center);SFX.boom();
+      coinBurst(center.x,center.y,50,1.2);confetti(center.x,center.y,60,1.2);starBurst(center.x,center.y,24,2);
+      $('bigX').textContent=`×${(Math.round(x*10)/10).toLocaleString('en-US')} TOTAL BET`;$('bigX').hidden=false;
+      coinFly(center,relPos($('myPts')),24);
+      if(x>=10){$('bigTap').hidden=false}else setTimeout(close,1300);
+    };
+    const close=()=>{if(L.hidden)return;L.hidden=true;N.classList.remove('final');L.onclick=null;clearInterval(fwT);res()};
+    L.onclick=()=>{if(!finished)skip=true;else close()};
+    requestAnimationFrame(step);
+  });
+}
+function smallWin(pay,p0){
+  return new Promise(async res=>{
+    const from=relPos($('reels')),bar=relPos($('winbar'));
+    coinBurst(from.x,from.y,26,.9);starBurst(from.x,from.y,12,1.2);SFX.coin();
+    setWin('WIN',null);
+    await countUp($('winAmt'),pay,800,v=>{$('lastWin').textContent=fmt(v);$('myPts').textContent=fmt(p0+v)});
+    coinFly(bar,relPos($('myPts')),10);
+    res();
+  });
+}
+
+/* ================= controls ================= */
+$('betDown').onclick=()=>{if(betIdx>0){betIdx--;refreshBet();SFX.tick()}};
+$('betUp').onclick=()=>{if(betIdx<CFG.bets.length-1){betIdx++;refreshBet();SFX.tick()}};
+$('spinBtn').onclick=()=>spin();
+document.querySelectorAll('.demo[data-demo]').forEach(b=>b.onclick=()=>{
+  const d=b.dataset.demo;
+  if(d==='pay'){if(!busy){$('payLayer').hidden=false;showPhone()}return}
+  if(d==='poor'){if(busy)return;const keep=points;points=Math.min(points,totBet()-1);setPts();spin();setTimeout(()=>{points=keep;setPts()},1700);return}
+  spin(d==='spin'?null:d);
+});
+
+/* ================= admin mock ================= */
+let draft=clone(CFG),pendingWarn=false,calcT=null,draftStats=null;
+function renderAdmin(){
+  $('admSyms').innerHTML=`<table class="adm-pt"><thead><tr><th>符号</th><th>第 1 轴</th><th>第 2 轴</th><th>第 3 轴</th></tr></thead><tbody>`+SYMS.map((s,i)=>`<tr><td><span class="cmb">${symHTML(i,'sm')}<strong style="margin-left:6px">${s.zh}</strong></span></td>${[0,1,2].map(r=>`<td><span class="adm-pct"><input type="number" min="0" max="99" step="1" data-c="${r},${i}" value="${draft.c[r][i]}" aria-label="第 ${r+1} 轴 ${s.zh} 概率"><i>%</i></span></td>`).join('')}</tr>`).join('')+`<tr><td><strong>合计</strong></td>${[0,1,2].map(r=>`<td class="num"><b id="admSum${r}">100%</b></td>`).join('')}</tr></tbody></table>`;
+  $('admPay').innerHTML=COMBOS.map(c=>`<tr><td><span class="cmb">${c.sym!==undefined?symHTML(c.sym,'sm').repeat(3):''}<strong style="margin-left:4px">${c.zh}</strong></span></td><td class="num" data-sp="${c.k}"></td><td class="num" data-pr="${c.k}"></td><td><input type="number" min="0.5" step="0.5" data-m="${c.k}" value="${draft.m[c.k]}" aria-label="${c.zh} 赔率"> ×</td><td class="num" data-ct="${c.k}"></td></tr>`).join('');
+  $('admW').innerHTML=MULTS.map((m,i)=>`<tr><td><strong>×${m}</strong></td><td><input type="number" min="0" max="100" step="0.1" data-w="${i}" value="${draft.w[i]}" aria-label="×${m} 权重"></td><td class="num" data-wp="${i}"></td></tr>`).join('');
+  $('admBets').value=draft.bets.join(', ');
+  document.querySelectorAll('[data-c]').forEach(i=>i.oninput=()=>{const [r,k]=i.dataset.c.split(',').map(Number);draft.c[r][k]=+i.value;updAdmin()});
+  document.querySelectorAll('[data-m]').forEach(i=>i.oninput=()=>{draft.m[i.dataset.m]=+i.value;updAdmin()});
+  document.querySelectorAll('[data-w]').forEach(i=>i.oninput=()=>{draft.w[+i.dataset.w]=+i.value;updAdmin()});
+  $('admBets').oninput=updAdmin;
+  updAdmin();
+}
+function parseBets(){const a=$('admBets').value.split(/[,，\s]+/).filter(Boolean).map(Number);const half=Object.values(draft.m).some(x=>!Number.isInteger(x));return a.length>=1&&a.length<=6&&a.every((x,i)=>Number.isInteger(x)&&x>0&&(!half||x%2===0)&&(i===0||x>a[i-1]))?a:null}
+function updAdmin(){
+  pendingWarn=false;$('admSave').textContent='保存';
+  const c=lineCalc(draft);
+  c.rows.forEach(r=>{document.querySelector(`[data-sp="${r.k}"]`).textContent=r.sym!==undefined?draft.c.map(x=>x[r.sym]).join(' / ')+'%':(r.k==='fruitMix'?'水果组 '+c.F.join(' / '):'高级组 '+c.G.join(' / '))+'%';document.querySelector(`[data-pr="${r.k}"]`).textContent=pctA(r.prob);document.querySelector(`[data-ct="${r.k}"]`).textContent=pctA(r.contrib)});
+  c.sums.forEach((v,r)=>{const e=$('admSum'+r);e.textContent=v+'%';e.classList.toggle('bad',v!==100)});
+  const wsum=draft.w.reduce((a,x)=>a+(+x||0),0),P=wProbs(draft);
+  $('admWSum').textContent=+wsum.toFixed(1);$('admWSum').classList.toggle('bad',Math.abs(wsum-100)>1e-9);
+  MULTS.forEach((m,i)=>{document.querySelector(`[data-wp="${i}"]`).textContent=pct(P[i],1)});
+  $('admER').textContent='×'+MULTS.reduce((a,m,i)=>a+m*P[i],0).toFixed(2);
+  draftStats=null;$('admRtp').textContent='计算中…';$('kRtp').className='kpi';
+  clearTimeout(calcT);
+  const msg=$('admMsg'),bad=t=>{msg.className='adm-msg bad';msg.textContent=t;$('admRtp').textContent='—'};
+  const badReel=c.sums.findIndex(v=>v!==100);
+  if(badReel>=0)return bad(`第 ${badReel+1} 轴概率合计需等于 100%，当前为 ${c.sums[badReel]}%`);
+  if(!draft.c.every(r=>r.every(x=>Number.isInteger(x)&&x>=0&&x<=99)))return bad('每个概率为 0–99 的整数');
+  if(Object.values(draft.m).some(x=>!(x>0&&Number.isInteger(x*2))))return bad('赔率需为 0.5 的倍数，且大于 0');
+  if(Math.abs(wsum-100)>1e-9||!draft.w.every(x=>x>=0&&Math.abs(x*10-Math.round(x*10))<1e-9))return bad(`摇杆权重最多一位小数，且合计等于 100，当前为 ${+wsum.toFixed(1)}`);
+  msg.className='adm-msg';msg.textContent='计算中…';
+  calcT=setTimeout(()=>{
+    const same=JSON.stringify([draft.c,draft.m,draft.w])===JSON.stringify([CFG.c,CFG.m,CFG.w]);
+    draftStats=same?STATS:exactSpin(draft);judge();
+  },300);
+}
+function judge(){
+  const S=draftStats,r=S.rtp*100,msg=$('admMsg'),bets=parseBets();
+  $('admRtp').textContent=r.toFixed(2)+'%';$('admAny').textContent=pct(S.any,1);$('admGe').textContent=pct(S.ge1,1);
+  $('kRtp').className='kpi '+(r>=100?'bad':Math.abs(r-TARGET)<=TOL?'ok':'warn');
+  if(r>=100){msg.className='adm-msg bad';msg.textContent='返还率不能达到或超过 100%'}
+  else if(!bets){msg.className='adm-msg bad';msg.textContent='下注档位需为 1–6 个从小到大的正整数；赔率含 0.5 时必须是偶数'}
+  else if(Math.abs(r-TARGET)>TOL){msg.className='adm-msg warn';msg.textContent=`返还率偏离目标 ${TARGET}% 超过 ${TOL}%`}
+  else{msg.className='adm-msg ok';msg.textContent='校验通过'}
+}
+$('admSave').onclick=()=>{
+  const msg=$('admMsg'),bets=parseBets();
+  if(!draftStats){msg.className='adm-msg';msg.textContent='请等待计算完成';return}
+  const r=draftStats.rtp*100;
+  if(r>=100||!bets){judge();return}
+  if(Math.abs(r-TARGET)>TOL&&!pendingWarn){pendingWarn=true;$('admSave').textContent='确认保存';msg.className='adm-msg warn';msg.textContent=`返还率为 ${r.toFixed(2)}%，偏离目标超过 ${TOL}%。再次点击「确认保存」`;return}
+  draft.bets=bets;
+  CFG=clone({c:draft.c,m:draft.m,w:draft.w,bets:draft.bets});STATS=draftStats;
+  draft=clone(CFG);
+  clearWins();
+  renderPay();renderSpec();refreshBet();pendingWarn=false;$('admSave').textContent='保存';
+  msg.className='adm-msg ok';msg.textContent='已保存，规则、数学模型和左侧原型已同步更新';
+};
+$('admReset').onclick=()=>{draft=clone(DEFAULT);renderAdmin()};
+
+/* ================= init ================= */
+cur=findStops(w=>w.length===0)||randomGrid();
+drawStatic(cur);fxInit();buildBulbs();renderTiles();renderMarks();renderLineFig();renderPay();renderSpec();renderAdmin();refreshBet();setPts();
+}
+</script>
+</body>
+</html>
