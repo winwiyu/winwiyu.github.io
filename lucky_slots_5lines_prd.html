@@ -1106,7 +1106,7 @@ async function freeSpins(trigTb){
   phase('hold','触发免费旋转');SFX.tierUp();
   reels.forEach((s,reel)=>[...s.children].forEach((c,row)=>{if(c.classList.contains('fsHit')){const p=cellPos(reel,row);starBurst(p.x,p.y,14,1.4,'#bff6ff')}}));
   await wait(1300);
-  await fsPopup('FREE SPINS',CFG.fsN,`今日平均 ${fmt(B.avg)} / 本次 ${fmt(B.trigTb)} → 免费旋转下注 ${fmt(B.tb)}`,'取较小值并向下取到档位 · 不扣积分','TAP TO START',2500);
+  await fsPopup('FREE SPINS',CFG.fsN,`TODAY AVG ${fmt(B.avg)} / THIS BET ${fmt(B.trigTb)} → FREE SPIN BET ${fmt(B.tb)}`,'LOWER OF THE TWO, ROUNDED DOWN TO A BET LEVEL · NO POINTS DEDUCTED','TAP TO START',2500);
   clearWins();
   FS.on=true;FS.n=CFG.fsN;FS.i=0;FS.total=0;$('phone').classList.add('fsmode');fsBar();
   for(let i=1;i<=FS.n;i++){
@@ -1117,7 +1117,7 @@ async function freeSpins(trigTb){
   }
   clearWins();
   const p0=points-FS.total;
-  await fsPopup('FREE SPINS COMPLETE',fmt(FS.total),`${FS.n} 次免费旋转累计赢分`,`下注 ${fmt(B.tb)} · 约 ${(FS.total/B.tb).toFixed(1)} 倍`,'TAP TO CONTINUE',3000);
+  await fsPopup('FREE SPINS COMPLETE',fmt(FS.total),`TOTAL WIN FROM ${FS.n} FREE SPINS`,`BET ${fmt(B.tb)} · ${(FS.total/B.tb).toFixed(1)}× BET`,'TAP TO CONTINUE',3000);
   coinFly(relPos($('winbar')),relPos($('myPts')),20);
   setPts();$('lastWin').textContent=fmt(FS.total);setWin('FREE SPINS WIN',FS.total,FS.total>0);
   FS.on=false;$('phone').classList.remove('fsmode');
