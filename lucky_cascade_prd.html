@@ -443,7 +443,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   </header>
 
   <div class="g-frame c5" id="frame">
-    <div class="ctrail" id="comboTiles" aria-label="Cascade multiplier"></div>
+    <div class="ctrail" id="comboTiles" hidden></div>
     <div class="cgrid" id="cgrid">
       <div class="ccol" id="col0"></div><div class="ccol" id="col1"></div><div class="ccol" id="col2"></div><div class="ccol" id="col3"></div><div class="ccol" id="col4"></div>
     </div>
@@ -725,14 +725,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 
   <section class="sec" id="F">
     <div class="sec-hd"><h3><span class="fid">4</span>前台交互</h3><button class="demo" data-demo="spin">试一次</button></div>
-    <div class="callout blue">版式与动效参考市面上常见的竖屏消除类老虎机：全屏游戏、顶部连击倍数条、跑马灯边框盘面、底部圆形旋转按钮、分级爆奖全屏动画。<strong>美术、图标、字体、音效须原创或已授权</strong>，不得使用其他厂商的商标、角色或素材。原型中的音效为程序合成的占位音。</div>
+    <div class="callout blue">版式与动效参考市面上常见的竖屏消除类老虎机：全屏游戏、跑马灯边框盘面、底部圆形旋转按钮、分级爆奖全屏动画。<strong>美术、图标、字体、音效须原创或已授权</strong>，不得使用其他厂商的商标、角色或素材。原型中的音效为程序合成的占位音。</div>
     <h4>a. 页面布局（竖屏全屏，从上到下）</h4>
     <div class="tbl"><table>
       <thead><tr><th>区域</th><th>内容</th></tr></thead>
       <tbody>
         <tr><td>顶栏</td><td>左：菜单（打开赔率表）；中：游戏标题，免费旋转中换成剩余次数和累计赢分；右：声音开关</td></tr>
         <tr><td>盘面（铺满）</td><td>5×4 格子撑满顶栏与赢分条之间的全部空间，格子高度按屏幕自适应；每个符号是一张竖长牌面，金框符号整张牌变成金色并持续闪光。盘面外圈是跑马灯边框</td></tr>
-        <tr><td>连击倍数</td><td>不单独做转轴或倍数条，只在盘面顶部一行显示 4 个倍数（普通 ×1 ×2 ×3 ×5，免费 ×2 ×4 ×6 ×10），当前档位高亮，每消除一轮高亮右移一格</td></tr>
+        <tr><td>连击倍数</td><td>盘面上不常驻显示倍数条或倍数转轴。连消到第 2 轮起，在盘面上方弹出“COMBO ×N”，赢分条同步显示当前倍数；各档倍数写在赔率表里</td></tr>
         <tr><td>赢分条</td><td>待旋转 GOOD LUCK!；消除中显示“COMBO ×N”和本次累计赢分；赢分 ≥ 总下注时变金底</td></tr>
         <tr><td>控制区</td><td>余额、本次赢分；左：紫色 BUY 按钮（显示购买价格）；中：总下注与 −/+（下方小字 1024 WAYS）；右：圆形 SPIN 按钮</td></tr>
       </tbody>
@@ -741,11 +741,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <ol>
       <li><strong>转动</strong>：5 列同时开始滚动（模糊），0.9s 起每隔 0.18s 依次停一列，停下时符号从上方掉落并回弹。已出现 2 个 FREE SPIN 时，后面的列加长转动并金色闪烁。</li>
       <li><strong>中奖展示</strong>：所有中奖格子放大闪光，其余格子变暗；盘面中央弹出本轮派彩和“符号 × 列数 · N WAYS”，约 0.8s。</li>
-      <li><strong>连击</strong>：从第 2 轮起，倍数条点亮下一格，盘面上方弹出“COMBO ×N”（×5 / ×10 时为紫色大号），并有逐级升高的音效。</li>
+      <li><strong>连击</strong>：从第 2 轮起，盘面上方弹出“COMBO ×N”（×5 / ×10 时为紫色大号），并有逐级升高的音效。</li>
       <li><strong>消除</strong>：中奖格子缩小消失并迸出星光；金框格子翻面变成 WILD（大 WILD 带“BIG”角标）。</li>
       <li><strong>补位</strong>：剩余符号下落，新符号从顶部掉入，约 0.35s；大 WILD 随后把 1–3 个格子变成 WILD，被选中的格子闪光翻面。</li>
       <li>重复 2–5 直到没有新的中奖；之后按本次总赢分展示爆奖弹窗或小奖金币（与五线版相同的分级：NICE / GREAT / BIG / MEGA / SUPER WIN）。</li>
-      <li><strong>免费旋转</strong>：FREE SPIN 格子发光 → 全屏闪白、震屏，弹出“FREE SPINS 10” → 背景切换为蓝紫色，倍数条换成免费旋转档位，顶栏显示剩余次数和累计赢分，自动连续旋转；再触发时弹出“+5 FREE SPINS”；结束后弹出累计赢分总结。</li>
+      <li><strong>免费旋转</strong>：FREE SPIN 格子发光 → 全屏闪白、震屏，弹出“FREE SPINS 10” → 背景切换为蓝紫色，连击倍数换成免费旋转档位，顶栏显示剩余次数和累计赢分，自动连续旋转；再触发时弹出“+5 FREE SPINS”；结束后弹出累计赢分总结。</li>
       <li><strong>购买</strong>：点 BUY → 确认框（BUY FREE SPINS / 10 / 花费与下注说明 / CANCEL · BUY）→ 扣积分、余额跳动 → 全屏闪白，弹出“FREE SPINS 10” → 进入免费旋转，之后与自然触发相同。</li>
     </ol>
     <div class="demo-row"><button class="demo" data-demo="nice">NICE WIN</button><button class="demo" data-demo="bigwin">BIG WIN</button><button class="demo" data-demo="mega">MEGA WIN</button><button class="demo" data-demo="lose">未中奖</button></div>
@@ -1140,7 +1140,7 @@ async function playSeq(seq,bet,fs){
     const st=seq.steps[i],pay=st.stepWin*bet;
     setWinning(true);tileOn(Math.min(i,3),true);
     if(i>=1){comboBadge(st.mult,i>=3);SFX.line(i)}else SFX.line(0);
-    if(i>=3){const tp=relPos(tiles()[3]);starBurst(tp.x,tp.y,14,1.2)}
+    if(i>=3){const tp=relPos($('cgrid'));starBurst(tp.x,tp.y-CH*1.6,14,1.2)}
     markWin(st.mark);
     const top=[...st.wins].sort((a,b)=>b.pay-a.pay)[0];
     floatWin('+'+fmt(pay),`${SYMS[top.s].en.toUpperCase()} ×${top.L} · ${top.ways} WAY${top.ways>1?'S':''}${st.wins.length>1?` +${st.wins.length-1}`:''}${st.mult>1?` · ×${st.mult}`:''}`);
