@@ -532,7 +532,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <ol>
       <li>盘面 5 列 × 4 行，20 个格子各自按所在列的符号权重独立抽取。</li>
       <li>某个符号从<strong>第 1 列开始、连续 3 列及以上</strong>每列都至少出现 1 个（WILD 可替代），就算中奖。不要求在同一行。</li>
-      <li><strong>中奖方式数</strong> = 中奖范围内每列该符号（含 WILD）的个数相乘。例：🍬 在第 1/2/3 列分别有 2/1/2 个 → 2×1×2 = 4 种方式。</li>
+      <li><strong>中奖方式数</strong> = 中奖范围内每列该符号（含 WILD）的个数相乘。例：🍒 在第 1/2/3 列分别有 2/1/2 个 → 2×1×2 = 4 种方式。</li>
       <li><strong>单个符号派彩</strong> = 总下注 × 赔率（按连续列数取 3/4/5 列的赔率）× 中奖方式数。同一轮多个符号同时中奖时分别计算再相加。</li>
       <li>一轮的派彩再乘以当前<strong>连击倍数</strong>（见 c）。</li>
     </ol>
@@ -593,9 +593,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <div class="tbl"><table>
       <thead><tr><th>过程</th><th>计算</th><th class="num">派彩</th></tr></thead>
       <tbody>
-        <tr><td>第 1 轮：🍬 第 1–3 列各 2/1/2 个</td><td>100 × 0.03 × (2×1×2) × 连击 ×1</td><td class="num">12</td></tr>
-        <tr><td>第 2 轮：⭐ 连续 4 列，方式 1×2×1×1</td><td>100 × 0.25 × 2 × 连击 ×2</td><td class="num">100</td></tr>
-        <tr><td>第 3 轮：🎅 连续 5 列，方式 1×1×2×1×1，同时 🧦 3 列 1 种</td><td>(100 × 1.00 × 2 + 100 × 0.03 × 1) × 连击 ×3</td><td class="num">609</td></tr>
+        <tr><td>第 1 轮：🍒 第 1–3 列各 2/1/2 个</td><td>100 × 0.03 × (2×1×2) × 连击 ×1</td><td class="num">12</td></tr>
+        <tr><td>第 2 轮：💎 连续 4 列，方式 1×2×1×1</td><td>100 × 0.25 × 2 × 连击 ×2</td><td class="num">100</td></tr>
+        <tr><td>第 3 轮：7 连续 5 列，方式 1×1×2×1×1，同时 🍋 3 列 1 种</td><td>(100 × 1.00 × 2 + 100 × 0.03 × 1) × 连击 ×3</td><td class="num">609</td></tr>
         <tr><td colspan="2"><strong>本次合计</strong></td><td class="num"><strong>721</strong></td></tr>
       </tbody>
     </table></div>
@@ -733,7 +733,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         <tr><td>顶栏</td><td>左：菜单（打开赔率表）；中：游戏标题，免费旋转中换成剩余次数和累计赢分；右：声音开关</td></tr>
         <tr><td>盘面（铺满）</td><td>5×4 格子撑满顶栏与赢分条之间的全部空间，格子高度按屏幕自适应；每个符号是一张竖长牌面，金框符号整张牌变成金色并持续闪光。盘面外圈是跑马灯边框</td></tr>
         <tr><td>连击倍数</td><td>盘面上不常驻显示倍数条或倍数转轴。连消到第 2 轮起，在盘面上方弹出“COMBO ×N”，赢分条同步显示当前倍数；各档倍数写在赔率表里</td></tr>
-        <tr><td>圣诞主题</td><td>只换皮，规则、赔率和返还率不变。松绿色背景加飘雪；盘面金框顶部积雪，边框跑马灯改成红绿彩灯；符号换成糖果、圣诞袜、饼干、雪人、铃铛、星星、礼物、圣诞老人；SPIN 红色、BUY 绿色；待机文案 MERRY CHRISTMAS!；免费旋转切换为雪夜蓝；爆奖彩纸为红、绿、白、金。活动结束后可整体换回常规皮肤</td></tr><tr><td>赢分条</td><td>待旋转 MERRY CHRISTMAS!；消除中显示“COMBO ×N”和本次累计赢分；赢分 ≥ 总下注时变金底</td></tr>
+        <tr><td>圣诞主题</td><td>只换皮，规则、赔率和返还率不变。松绿色背景加飘雪；盘面金框顶部积雪，边框跑马灯改成红绿彩灯；符号不换，仍是水果、铃铛、钻石、BAR、7；SPIN 红色、BUY 绿色；待机文案 MERRY CHRISTMAS!；免费旋转切换为雪夜蓝；爆奖彩纸为红、绿、白、金。活动结束后可整体换回常规皮肤</td></tr><tr><td>赢分条</td><td>待旋转 MERRY CHRISTMAS!；消除中显示“COMBO ×N”和本次累计赢分；赢分 ≥ 总下注时变金底</td></tr>
         <tr><td>控制区</td><td>余额、本次赢分；左：紫色 BUY 按钮（显示购买价格）；中：总下注与 −/+（下方小字 1024 WAYS）；右：圆形 SPIN 按钮</td></tr>
       </tbody>
     </table></div>
@@ -774,14 +774,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 {
 /* ================= data ================= */
 const SYMS=[
-  {k:'candy',zh:'糖果',en:'Candy',art:'🍬',grp:'低分'},
-  {k:'sock',zh:'圣诞袜',en:'Stocking',art:'🧦',grp:'低分'},
-  {k:'cookie',zh:'饼干',en:'Cookie',art:'🍪',grp:'低分'},
-  {k:'snowman',zh:'雪人',en:'Snowman',art:'⛄',grp:'低分'},
+  {k:'cherry',zh:'樱桃',en:'Cherry',art:'🍒',grp:'低分'},
+  {k:'lemon', zh:'柠檬',en:'Lemon', art:'🍋',grp:'低分'},
+  {k:'orange',zh:'橙子',en:'Orange',art:'🍊',grp:'低分'},
+  {k:'grape', zh:'葡萄',en:'Grape', art:'🍇',grp:'低分'},
   {k:'bell',  zh:'铃铛',en:'Bell',  art:'🔔',grp:'高分'},
-  {k:'gem',zh:'星星',en:'Star',art:'⭐',grp:'高分'},
-  {k:'gift',zh:'礼物',en:'Gift',art:'🎁',grp:'高分'},
-  {k:'santa',zh:'圣诞老人',en:'Santa',art:'🎅',grp:'高分'},
+  {k:'gem',   zh:'钻石',en:'Gem',   art:'💎',grp:'高分'},
+  {k:'bar',   zh:'BAR', en:'BAR',   art:'BAR',grp:'高分'},
+  {k:'seven', zh:'7',   en:'Seven', art:'7', grp:'高分'},
   {k:'wild',  zh:'WILD',en:'Wild',  art:'WILD'},
   {k:'fs',    zh:'FREE SPIN',en:'Free Spin',art:'FREE<br>SPIN'}
 ];
