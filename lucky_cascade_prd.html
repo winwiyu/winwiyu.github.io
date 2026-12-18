@@ -443,6 +443,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .g-qty span{display:flex;flex-direction:column;align-items:center;line-height:1.1;background:rgba(0,0,0,.25);border-radius:12px;padding:5px 0}
 .g-qty small{font-size:10px;font-weight:800;letter-spacing:1px;color:#ffe7a3}
 .g-qty b{font-family:var(--display);font-weight:400;font-size:22px;color:#fff;font-variant-numeric:tabular-nums}
+.ctrail{margin-top:9px}.ctrail .ct{background:linear-gradient(180deg,#0f5a30,#04200f)}
 </style>
 </head>
 <body>
@@ -459,7 +460,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   </header>
 
   <div class="g-frame c5" id="frame">
-    <div class="ctrail" id="comboTiles" hidden></div>
+    <div class="ctrail" id="comboTiles" aria-label="Combo multiplier"></div>
     <div class="cgrid" id="cgrid">
       <div class="ccol" id="col0"></div><div class="ccol" id="col1"></div><div class="ccol" id="col2"></div><div class="ccol" id="col3"></div><div class="ccol" id="col4"></div>
     </div>
@@ -750,14 +751,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 
   <section class="sec" id="F">
     <div class="sec-hd"><h3><span class="fid">4</span>前台交互</h3><button class="demo" data-demo="spin">试一次</button></div>
-    <div class="callout blue">版式与动效参考市面上常见的竖屏消除类老虎机：全屏游戏、跑马灯边框盘面、底部圆形旋转按钮、分级爆奖全屏动画。<strong>美术、图标、字体、音效须原创或已授权</strong>，不得使用其他厂商的商标、角色或素材。原型中的牌面和音效都是占位。</div>
+    <div class="callout blue">版式与动效参考市面上常见的竖屏消除类老虎机：全屏游戏、盘面上方的连击倍数条、跑马灯边框盘面、底部圆形旋转按钮、分级爆奖全屏动画。<strong>美术、图标、字体、音效须原创或已授权</strong>，不得使用其他厂商的商标、角色或素材。原型中的牌面和音效都是占位。</div>
     <h4>a. 页面布局（竖屏全屏，从上到下）</h4>
     <div class="tbl"><table>
       <thead><tr><th>区域</th><th>内容</th></tr></thead>
       <tbody>
         <tr><td>顶栏</td><td>左：菜单（打开赔率表）；中：游戏标题，免费旋转中换成剩余次数和累计赢分；右：声音开关</td></tr>
         <tr><td>盘面（铺满）</td><td>5×4 格子撑满顶栏与赢分条之间的全部空间，格子高度按屏幕自适应；每个符号是一张竖长扑克牌（A、K、Q、J 和四种花色），金牌整张牌变成金色并持续闪光，Joker 是红绿色的 JOKER 牌（大 Joker 带“BIG”角标），SCATTER 是金币。盘面外圈是跑马灯边框</td></tr>
-        <tr><td>连击倍数</td><td>盘面上不常驻显示倍数条。连消到第 2 轮起，在盘面上方弹出“COMBO ×N”，赢分条同步显示当前倍数；各档倍数写在赔率表里。（Super Ace 原版在盘面上方有一条 ×1 ×2 ×3 ×5 的倍数条，本版按之前的要求不显示，需要时可以加回）</td></tr>
+        <tr><td>连击倍数</td><td>盘面上方常驻一条倍数条，4 格显示各档倍数（普通 ×1 ×2 ×3 ×5，免费旋转 ×2 ×4 ×6 ×10），与 Super Ace 相同。每次旋转从第 1 格开始高亮，每多消除一轮，高亮右移一格并闪光，到第 4 格后保持；同时盘面上方弹出“COMBO ×N”，赢分条同步显示当前倍数</td></tr>
         <tr><td>圣诞主题</td><td>只换皮，规则、赔率和返还率不变。松绿色背景，整屏飘大片雪花；顶部每隔十几秒有麋鹿拉着圣诞老人飞过；标题两侧是麋鹿和圣诞树，赢分条两侧也有；屏幕底部有积雪；盘面金框顶部积雪，边框跑马灯改成红绿彩灯；牌面符号不随主题更换；SPIN 红色、BUY 绿色；待机文案 MERRY CHRISTMAS!；免费旋转切换为雪夜蓝；爆奖彩纸为红、绿、白、金。活动结束后可整体换回常规皮肤</td></tr>
         <tr><td>赢分条</td><td>待旋转 MERRY CHRISTMAS!；消除中显示“COMBO ×N”和本次累计赢分；赢分 ≥ 总下注时变金底</td></tr>
         <tr><td>控制区</td><td>余额、本次赢分；左：绿色 BUY BONUS 按钮（显示购买单价）；中：总下注与 −/+（下方小字 1024 WAYS）；右：圆形 SPIN 按钮</td></tr>
@@ -767,11 +768,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <ol>
       <li><strong>转动</strong>：5 列同时开始滚动（模糊），0.9s 起每隔 0.18s 依次停一列，停下时牌从上方掉落并回弹。已出现 2 个 SCATTER 时，后面的列加长转动并金色闪烁。</li>
       <li><strong>中奖展示</strong>：所有中奖的牌放大闪光，其余变暗；盘面中央弹出本轮派彩和“符号 × 列数 · N WAYS”，约 0.8s。</li>
-      <li><strong>连击</strong>：从第 2 轮起，盘面上方弹出“COMBO ×N”（×5 / ×10 时为紫色大号），并有逐级升高的音效。</li>
+      <li><strong>连击</strong>：从第 2 轮起，倍数条高亮右移一格，盘面上方弹出“COMBO ×N”（×5 / ×10 时为紫色大号），并有逐级升高的音效。</li>
       <li><strong>消除</strong>：中奖的牌缩小消失并迸出星光；金牌翻面变成 Joker（大 Joker 带“BIG”角标）。</li>
       <li><strong>补位</strong>：剩余的牌下落，新牌从顶部掉入，约 0.35s；大 Joker 随后把 1–4 张牌变成 Joker，被选中的牌闪光翻面。</li>
       <li>重复 2–5 直到没有新的中奖；之后按本次总赢分展示爆奖弹窗或小奖金币（分级：NICE / GREAT / BIG / MEGA / SUPER WIN）。</li>
-      <li><strong>免费旋转</strong>：SCATTER 发光 → 全屏闪白、震屏，弹出“FREE GAME 10” → 背景切换为雪夜蓝，连击倍数换成免费旋转档位，顶栏显示剩余次数和累计赢分，自动连续旋转；再触发时弹出“+5 FREE GAMES”；结束后弹出累计赢分总结；达到最高赢分时总结里显示“MAX WIN”。</li>
+      <li><strong>免费旋转</strong>：SCATTER 发光 → 全屏闪白、震屏，弹出“FREE GAME 10” → 背景切换为雪夜蓝，倍数条换成免费旋转档位（×2 ×4 ×6 ×10），顶栏显示剩余次数和累计赢分，自动连续旋转；再触发时弹出“+5 FREE GAMES”；结束后弹出累计赢分总结；达到最高赢分时总结里显示“MAX WIN”。</li>
       <li><strong>购买</strong>：点 BUY → 确认框（BUY BONUS / 10 / 单价说明 / 数量 −、+ / CANCEL · BUY 总价）→ 扣一局的积分、余额跳动 → 全屏闪白，弹出“FREE GAME 10”（买多局时显示 ROUND 1 / N）→ 进入免费旋转；一局结束后自动扣费开始下一局，直到买的局数全部玩完。</li>
     </ol>
     <div class="demo-row"><button class="demo" data-demo="nice">NICE WIN</button><button class="demo" data-demo="bigwin">BIG WIN</button><button class="demo" data-demo="mega">MEGA WIN</button><button class="demo" data-demo="lose">未中奖</button></div>
@@ -1170,7 +1171,7 @@ async function playSeq(seq,bet,fs){
     const st=seq.steps[i],pay=st.stepWin*bet;
     setWinning(true);tileOn(Math.min(i,3),true);
     if(i>=1){comboBadge(st.mult,i>=3);SFX.line(i)}else SFX.line(0);
-    if(i>=3){const tp=relPos($('cgrid'));starBurst(tp.x,tp.y-CH*1.6,14,1.2)}
+    if(i>=3){const tp=relPos(tiles()[3]);starBurst(tp.x,tp.y,14,1.2)}
     markWin(st.mark);
     const top=[...st.wins].sort((a,b)=>b.pay-a.pay)[0];
     floatWin('+'+fmt(pay),`${SYMS[top.s].en.toUpperCase()} ×${top.L} · ${top.ways} WAY${top.ways>1?'S':''}${st.wins.length>1?` +${st.wins.length-1}`:''}${st.mult>1?` · ×${st.mult}`:''}`);
